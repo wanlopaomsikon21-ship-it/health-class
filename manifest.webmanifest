@@ -1,0 +1,20 @@
+{
+  "name": "ห้องเรียนสุขภาพดี · สุขศึกษา ป.1–ม.3",
+  "short_name": "สุขศึกษา",
+  "description": "สื่อการสอนสุขศึกษา ป.1–ม.3 แผนการสอน สไลด์ เกม ใบงาน คลิป และ Prompt GPT ใช้ได้แม้ไม่มีอินเทอร์เน็ต",
+  "lang": "th",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#FFF8EE",
+  "theme_color": "#1FA85B",
+  "categories": ["education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

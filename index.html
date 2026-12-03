@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1FA85B">
+<meta name="description" content="สื่อการสอนสุขศึกษา ป.1–ม.3 สไลด์ เกม ใบงาน คลิป ใช้ได้แม้ไม่มีอินเทอร์เน็ต">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="สุขศึกษา">
+<title>ห้องเรียนสุขภาพดี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: เป็นมิตร สดใส ชัดเจนแบบสื่อหน้าห้องเรียน ครูหยิบใช้ได้ทันที
+   IDEA: สมุดสุขภาพประจำชั้น — แต่ละชั้นมีสีประจำ เหมือนแถบสีบนสันหนังสือเรียน
+   PICTURE: แผ่นป้ายวงกลมรวมภาพแทนสาระสุขศึกษา และสไลด์/เกมขนาดใหญ่สำหรับโปรเจกเตอร์
+   COLOUR+TYPE: พื้นครีมอุ่น ตัวอักษรกรมท่าเข้ม สีประจำชั้น 9 สี; Mitr หัวเรื่อง Sarabun เนื้อหา
+   LAYOUT: หน้าแรกเลือกชั้น → การ์ดหน่วย → แท็บ แผน/สไลด์/เกม/ใบงาน/คลิป/Prompt */
+:root{color-scheme:light;--bg:#FFF8EE;--ink:#1D2348;--mut:#5E6488;--card:#fff;--line:#EFE5D6;--c:#4B7BEC;--sh:0 12px 30px -14px rgba(29,35,72,.28);--r:20px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Sarabun','Leelawadee UI','Tahoma',sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.mitr{font-family:'Mitr','Leelawadee UI','Tahoma',sans-serif;font-weight:500;line-height:1.25;margin:0}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.noscroll{overflow:hidden}
+.tint{background:color-mix(in srgb,var(--c) 13%,#fff)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) max(3vw,14px,env(safe-area-inset-right)) 10px max(3vw,14px,env(safe-area-inset-left));background:rgba(255,248,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;margin-right:auto;background:none;border:0;padding:0}
+.logo b{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#20BF6B,#0FB9B1);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:var(--sh)}
+.logo span{font-family:Mitr,sans-serif;font-size:20px;line-height:1.1;text-align:left}
+.logo small{display:block;font-family:Sarabun,sans-serif;font-size:13px;color:var(--mut)}
+.tbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:500;font-size:15px;text-decoration:none}
+.tbtn:hover,.tbtn:focus-visible{border-color:var(--ink);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:14px;border:0;background:var(--c);color:#fff;font-family:Mitr,sans-serif;font-size:17px;text-decoration:none;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:34px 0 18px}
+.pill{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--mut)}
+.hero h1{font-size:clamp(36px,5.4vw,58px);margin:14px 0 10px;line-height:1.08;text-wrap:balance}
+.hero p{margin:0 0 18px;color:var(--mut);max-width:60ch}
+.search input{width:100%;min-height:54px;border-radius:16px;border:2px solid var(--line);padding:10px 18px;font-size:17px;background:#fff}
+.search input:focus{outline:none;border-color:#20BF6B}
+.sres{display:grid;gap:8px;margin-top:10px}
+.sres button{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.sres button b{background:var(--c);color:#fff;border-radius:10px;padding:2px 10px;font-family:Mitr;font-weight:500;flex:none}
+.art{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}
+.art .disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#FFE7C2 19% 45%,#FFD39A 46%);box-shadow:inset 0 -18px 0 rgba(0,0,0,.06),var(--sh)}
+.art .em{position:absolute;display:grid;place-items:center;width:23%;aspect-ratio:1;border-radius:28%;background:#fff;box-shadow:var(--sh);font-size:clamp(28px,4.6vw,50px);animation:bob 5s ease-in-out infinite}
+.art .mid{position:absolute;inset:32%;border-radius:50%;background:#20BF6B;color:#fff;display:grid;place-items:center;text-align:center;font-family:Mitr;font-size:clamp(16px,2.2vw,24px);line-height:1.2;box-shadow:0 10px 0 #148A4C}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.art .em{animation:none}}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.how div{background:#fff;border-radius:18px;padding:16px;border:1.5px solid var(--line)}
+.how b{font-family:Mitr;font-weight:500;display:block;font-size:17px;margin-bottom:2px}
+.how span{color:var(--mut);font-size:15px}
+.how i{font-style:normal;font-size:26px}
+.bandt{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}
+.bandt h2{font-size:26px}
+.bandt span{color:var(--mut)}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gcard{position:relative;display:block;text-align:left;border:0;border-radius:24px;padding:20px 22px;background:var(--c);color:#fff;overflow:hidden;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 68%,#000);transition:transform .12s}
+.gcard:hover,.gcard:focus-visible{transform:translateY(-3px);outline:none}
+.gcard .big{font-family:Mitr;font-size:54px;line-height:1}
+.gcard .nm{font-size:16px;opacity:.95}
+.gcard .meta{margin-top:12px;font-size:14px;background:rgba(255,255,255,.2);display:inline-block;border-radius:999px;padding:2px 12px}
+.gcard .ic{position:absolute;right:-6px;bottom:-14px;font-size:96px;opacity:.9;transform:rotate(-8deg)}
+/* grade page */
+.ghead{margin:22px 0 8px;border-radius:28px;padding:26px;background:var(--c);color:#fff;display:flex;gap:22px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 68%,#000)}
+.ghead .big{font-family:Mitr;font-size:clamp(56px,8vw,88px);line-height:.9}
+.ghead h2{font-size:clamp(24px,3vw,32px)}
+.ghead p{margin:4px 0 0;opacity:.95}
+.ghead .acts{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.ghead .btn{background:#fff;color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.crumb{display:flex;gap:6px;align-items:center;margin-top:16px;color:var(--mut);font-size:15px;flex-wrap:wrap}
+.crumb button{background:none;border:0;padding:4px 2px;color:var(--mut);text-decoration:underline}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 40px}
+.ucard{background:#fff;border-radius:24px;padding:20px;border:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ucard .row{display:flex;align-items:center;gap:14px}
+.ucard .emo{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;font-size:38px;flex:none}
+.ucard .no{font-family:Mitr;color:var(--c);font-size:15px}
+.ucard h3{font-size:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;border-radius:999px;padding:2px 10px;background:#F4EFE6;color:var(--mut);white-space:nowrap}
+.ucard ul{margin:0;padding-left:20px;color:var(--mut);font-size:15px}
+.uacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.uacts button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#FFFCF7;font-size:15px;font-weight:500}
+.uacts button:hover,.uacts button:focus-visible{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);outline:none}
+/* unit page */
+.uhead{margin:20px 0 0;border-radius:28px;padding:22px 26px;background:var(--c);color:#fff;display:flex;gap:20px;align-items:center;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 68%,#000)}
+.uhead .emo{width:92px;height:92px;flex:none;border-radius:26px;background:#fff;display:grid;place-items:center;font-size:54px}
+.uhead .no{opacity:.9;font-size:15px}
+.uhead h2{font-size:clamp(24px,3.4vw,36px)}
+.tabs{display:flex;gap:8px;margin:22px 0 16px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;min-height:46px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;font-family:Mitr;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.card{background:#fff;border-radius:22px;padding:22px;border:2px solid var(--line)}
+.card h3{font-size:20px;margin-bottom:10px}
+.card h3+*{margin-top:0}
+.card ol,.card ul{padding-left:22px;margin:0 0 6px}
+.std{display:flex;gap:10px;align-items:center;background:#F7F2EA;border-radius:14px;padding:10px 14px;margin-top:10px}
+.std b{background:var(--c);color:#fff;border-radius:10px;padding:2px 10px;font-family:Mitr;font-weight:500;white-space:nowrap}
+.tl{display:grid;gap:10px}
+.tl .st{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:#FBF7F0}
+.tl .min{font-family:Mitr;font-size:20px;text-align:center;color:var(--c);line-height:1}
+.tl .min small{display:block;font-size:12px;color:var(--mut);font-family:Sarabun}
+.tl b{font-family:Mitr;font-weight:500}
+.tl p{margin:0;font-size:15px;color:var(--mut)}
+.keys{display:grid;gap:10px}
+.keys div{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
+.keys i{font-style:normal;font-size:28px;line-height:1.2}
+.keys b{font-family:Mitr;font-weight:500}
+.keys p{margin:0;color:var(--mut);font-size:15.5px}
+.field{display:grid;gap:6px;margin-top:8px}
+.field input,.field textarea{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:#FFFCF7;width:100%}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--c)}
+.saved{font-size:13px;color:#20BF6B;min-height:18px}
+.check{list-style:none;padding:0!important}
+.check li{padding:4px 0}
+.check li::before{content:'☐ ';color:var(--c)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.thumb .stage{transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none}
+.thumb em{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;font-style:normal;border-radius:8px;padding:0 8px;font-size:13px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.game{background:#fff;border-radius:22px;border:2px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:8px}
+.game .gi{font-size:44px;line-height:1}
+.game h3{font-size:21px}
+.game p{margin:0;color:var(--mut);font-size:15px}
+.game .tag{font-size:13px;color:var(--c);font-weight:700}
+.game .btn{margin-top:auto}
+.note{background:#FFF3D6;border-radius:14px;padding:12px 16px;font-size:15px;margin:12px 0}
+.prompt textarea{width:100%;min-height:220px;border:2px solid var(--line);border-radius:14px;padding:12px;font-size:15px;line-height:1.55;background:#FFFCF7;resize:vertical}
+.vlist{display:grid;gap:10px}
+.vrow{text-decoration:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#FBF7F0;border-radius:14px;padding:10px 14px}
+.vrow span{flex:1 1 220px}
+.footer{color:var(--mut);font-size:14px;text-align:center;padding:30px 14px 40px}
+/* worksheet preview */
+.wsbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.paper{background:#fff;box-shadow:var(--sh);border-radius:6px;margin:0 auto;width:210mm;max-width:100%;padding:12mm;overflow:hidden}
+/* worksheet */
+.ws{font-family:'Sarabun','Leelawadee UI','Tahoma',sans-serif;color:#1D2348;font-size:13pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ws-h{display:grid;grid-template-columns:1fr auto;align-items:center;border-radius:14px;padding:10px 16px;background:color-mix(in srgb,var(--c) 14%,#fff);border:2px solid var(--c)}
+.ws-h .k{font-family:Mitr;font-size:11pt;color:var(--c)}
+.ws-h h1{font-size:20pt;line-height:1.15}
+.ws-h .s{font-size:11pt;color:#555}
+.ws-h .e{font-size:40pt;line-height:1}
+.ws-i{display:grid;grid-template-columns:3fr 1fr 1fr;gap:10px;margin:8px 0 4px;font-size:12.5pt}
+.ws-i span{border-bottom:1.5px dotted #999;padding-top:6px}
+.ws h2{font-size:13.5pt;margin:8px 0 3px;display:flex;align-items:center;gap:8px}
+.ws h2 b{background:var(--c);color:#fff;border-radius:8px;padding:0 10px;font-weight:500;font-size:12pt}
+.ws h2 small{font-family:Sarabun;font-weight:400;color:#666;font-size:11pt}
+.ws-m{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}
+.ws-m div{display:flex;gap:6px;align-items:baseline;border-bottom:1px dashed #ddd;padding:2px 0}
+.ws-m .bx{display:inline-block;min-width:34px;text-align:center;border:1.5px solid #999;border-radius:6px;font-weight:700}
+.ws-t div{display:flex;gap:10px;align-items:center;padding:2px 0;border-bottom:1px dashed #ddd}
+.ws-t .bx{flex:none;width:28px;height:24px;border:1.5px solid #999;border-radius:6px;text-align:center;font-weight:700;line-height:22px}
+.ws-q{margin:3px 0 4px}
+.ws-q .o{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding-left:22px;font-size:12.5pt}
+.ws-a{border:2px dashed var(--c);border-radius:14px;height:40mm;margin-top:4px;position:relative}
+.ws-f{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12pt;gap:10px}
+.ws-f>span{display:flex;gap:10px;align-items:center}
+.ws-f .face{display:flex;gap:14px}
+.ws .ans{color:#E0245E;font-weight:700}
+.ws .okc{outline:2px solid #E0245E;border-radius:6px}
+/* overlay */
+.ov{position:fixed;inset:0;z-index:50;display:none;background:#14183A;color:#fff}
+.ov.show{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.tbtn.inst{background:#1FA85B;color:#fff;border-color:#1FA85B}
+.steps{display:grid;gap:12px;text-align:left;max-width:640px;margin:0 auto}
+.steps div{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 18px}
+.steps b{font-family:Mitr;font-weight:500;color:#FFD166}
+.steps .cur{outline:3px solid #3DDC84}
+.swrap,.mem,.gbody{touch-action:pan-y}
+body{-webkit-tap-highlight-color:transparent}
+.footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.ov-bar{display:flex;gap:8px;align-items:center;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:rgba(0,0,0,.25);flex-wrap:wrap}
+.ov-bar .t{font-family:Mitr;font-size:18px;margin-right:auto}
+.ob{min-height:44px;min-width:44px;padding:6px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:16px}
+.ob:hover,.ob:focus-visible{background:rgba(255,255,255,.28);outline:none}
+.ob.hi{background:#fff;color:#14183A;font-family:Mitr}
+.ov-body{flex:1;position:relative;overflow:auto;display:flex;flex-direction:column}
+/* slides */
+.swrap{flex:1;position:relative;overflow:hidden}
+.stage{width:1280px;height:720px;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;color:#1D2348;overflow:hidden;font-family:'Sarabun','Leelawadee UI',sans-serif}
+.pfill{height:6px;background:rgba(255,255,255,.15)}
+.pfill i{display:block;height:100%;background:var(--c);transition:width .3s}
+.sl{position:absolute;inset:0;padding:64px 80px}
+.sl h1{font-size:72px;line-height:1.1}
+.sl h2{font-size:52px;line-height:1.15;margin-bottom:28px}
+.sl .lab{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:6px 22px;font-family:Mitr;font-size:24px;margin-bottom:22px}
+.sl .ft{position:absolute;left:80px;right:80px;bottom:28px;display:flex;justify-content:space-between;color:#8A8FB0;font-size:20px}
+.sl-cover{display:grid;grid-template-columns:480px 1fr;padding:0}
+.sl-cover .l{background:var(--c);display:grid;place-items:center;position:relative;overflow:hidden}
+.sl-cover .l .e{font-size:230px;position:relative}
+.sl-cover .l::before,.sl-cover .l::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.18)}
+.sl-cover .l::before{width:420px;height:420px;left:30px;top:150px}
+.sl-cover .l::after{width:160px;height:160px;right:-40px;top:-30px}
+.sl-cover .r{padding:90px 70px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.sl-cover .k{font-family:Mitr;font-size:30px;color:var(--c)}
+.sl-cover .chips span{font-size:22px;background:#F4EFE6;border-radius:999px;padding:6px 20px;margin-right:10px}
+.olist{display:grid;gap:22px}
+.olist div{display:grid;grid-template-columns:80px 1fr;gap:24px;align-items:center;font-size:36px;line-height:1.35}
+.olist b{width:80px;height:80px;border-radius:24px;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);font-family:Mitr;font-size:42px;display:grid;place-items:center}
+.sl-hook{background:color-mix(in srgb,var(--c) 12%,#fff);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.bubble{background:#fff;border-radius:48px;padding:56px 70px;font-family:Mitr;font-size:54px;line-height:1.3;box-shadow:0 18px 0 color-mix(in srgb,var(--c) 25%,#fff);max-width:1050px;position:relative}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-40px;border:24px solid transparent;border-top:24px solid #fff;transform:translateX(-50%)}
+.sl-hook p{font-size:30px;margin-top:70px;color:var(--mut)}
+.sl-key{display:grid;grid-template-columns:400px 1fr;gap:60px;align-items:center}
+.sl-key .ic{width:400px;height:400px;border-radius:50%;background:color-mix(in srgb,var(--c) 15%,#fff);display:grid;place-items:center;font-size:200px;box-shadow:inset 0 -24px 0 color-mix(in srgb,var(--c) 22%,#fff)}
+.sl-key h2{font-size:64px;color:var(--c);margin-bottom:22px}
+.sl-key p{font-size:40px;line-height:1.5;margin:0}
+.sl-q h2{font-size:44px;margin-bottom:34px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.qopts div{border-radius:24px;padding:24px 28px;font-size:34px;color:#fff;display:flex;gap:18px;align-items:center;min-height:130px;transition:opacity .3s,transform .3s}
+.qopts b{font-family:Mitr;font-size:40px;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.25);display:grid;place-items:center;flex:none}
+.rev .qopts div.no{opacity:.25}
+.rev .qopts div.yes{transform:scale(1.04);box-shadow:0 0 0 8px #fff,0 0 0 14px #20BF6B}
+.sumg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sumg div{background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:28px;padding:26px;font-family:Mitr;font-size:32px;line-height:1.25;display:flex;flex-direction:column;gap:10px}
+.sumg i{font-style:normal;font-size:64px}
+.mis{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.mis div{border-radius:32px;padding:36px;font-size:32px;line-height:1.4;border:4px solid color-mix(in srgb,var(--c) 30%,#fff)}
+.mis b{display:block;font-family:Mitr;font-weight:500;font-size:44px;color:var(--c);margin-bottom:10px}
+/* games */
+.gbody{flex:1;display:flex;flex-direction:column;padding:18px clamp(14px,3vw,40px);gap:16px;overflow:auto}
+.teams{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.team{display:flex;align-items:center;gap:10px;border-radius:18px;padding:8px 10px 8px 18px;background:var(--tc);box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.team.on{outline:5px solid #fff}
+.team .nm{font-family:Mitr;font-size:20px}
+.team .sc{font-family:Mitr;font-size:38px;min-width:54px;text-align:center;line-height:1}
+.team button{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:22px}
+.gq{background:#fff;color:#1D2348;border-radius:28px;padding:clamp(18px,3vw,36px);font-family:Mitr;font-size:clamp(24px,3.6vw,46px);line-height:1.3;text-align:center}
+.gq small{display:block;font-family:Sarabun;font-size:18px;color:#8A8FB0;margin-bottom:6px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gopts div{border-radius:22px;padding:18px 22px;font-size:clamp(20px,2.6vw,32px);display:flex;gap:14px;align-items:center;min-height:96px;transition:opacity .3s,transform .3s}
+.gopts b{font-family:Mitr;font-size:clamp(24px,3vw,36px);width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;flex:none}
+.rev .gopts div.no{opacity:.22}
+.rev .gopts div.yes{transform:scale(1.03);box-shadow:0 0 0 6px #fff}
+.gctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cnt{font-family:Mitr;font-size:30px;min-width:80px;text-align:center}
+.ox{display:flex;justify-content:center;gap:40px;font-size:clamp(90px,16vw,200px);line-height:1}
+.ox span{opacity:.25;transition:.3s}
+.ox span.on{opacity:1;transform:scale(1.1)}
+.mem{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;flex:1}
+.mc{border-radius:20px;border:0;min-height:110px;font-family:Mitr;font-size:clamp(18px,2.2vw,28px);padding:10px;background:#3B4380;color:#fff;box-shadow:0 6px 0 #232955;transition:transform .2s}
+.mc.up{background:#fff;color:#1D2348}
+.mc.done{color:#fff}
+.mc .n{font-size:clamp(34px,5vw,60px)}
+.wheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;flex:1}
+.wbox{position:relative;width:min(70vh,100%);aspect-ratio:1;justify-self:center}
+.wbox canvas{width:100%;height:100%}
+.wbox .ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:22px solid transparent;border-top:38px solid #fff;filter:drop-shadow(0 4px 2px rgba(0,0,0,.4))}
+.wres{background:#fff;color:#1D2348;border-radius:28px;padding:28px;text-align:center;font-family:Mitr;font-size:clamp(22px,3vw,40px)}
+.wres .n{font-size:clamp(80px,14vw,170px);line-height:1;color:#E84393}
+.hint{display:grid;gap:10px}
+.hint div{background:rgba(255,255,255,.12);border-radius:18px;padding:14px 20px;font-size:clamp(20px,2.6vw,32px)}
+.hint div b{font-family:Mitr;margin-right:10px;color:#FFD166}
+.word{font-family:Mitr;font-size:clamp(48px,9vw,110px);text-align:center;color:#FFD166}
+.setup{max-width:720px;margin:auto;text-align:center;display:grid;gap:18px}
+.setup h2{font-size:34px}
+.setup p{color:#C9CCE6;margin:0}
+.bigtxt{font-family:Mitr;font-size:clamp(90px,22vw,280px);line-height:1;text-align:center}
+.tool{display:grid;place-items:center;gap:18px;flex:1;padding:20px;text-align:center}
+.tool input{width:120px;min-height:48px;border-radius:12px;border:0;text-align:center;font-size:22px;color:#1D2348}
+.vid{flex:1;display:grid;place-items:center;padding:16px}
+.vid video,.vid iframe{width:min(100%,160vh);aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+#printArea{display:none}
+@media print{
+ @page{size:A4;margin:10mm}
+ body{background:#fff}
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block}
+ .pg{page-break-after:always;break-after:page}
+ .pg .ws{height:275mm;display:flex;flex-direction:column;overflow:hidden}
+ .pg .ws-a{flex:1 1 auto;height:auto;min-height:20mm}
+ .pg .ws-f{margin-top:auto;padding-top:6px}
+ .pg:last-child{page-break-after:auto;break-after:auto}
+}
+.card4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:270mm;gap:4mm}
+.card4 div{border-radius:8mm;display:grid;place-items:center;color:#fff;font-family:Mitr;font-size:150pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card2{display:grid;grid-template-rows:1fr 1fr;height:270mm;gap:4mm}
+.card2 div{border:3mm solid;border-radius:10mm;display:grid;place-items:center;font-size:230pt;line-height:1;font-family:Mitr}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.art{max-width:300px}.how{grid-template-columns:1fr 1fr}.grades{grid-template-columns:1fr 1fr}.units,.grid2{grid-template-columns:1fr}.wheel{grid-template-columns:1fr}}
+@media (max-width:600px){.grades{grid-template-columns:1fr}.how{grid-template-columns:1fr}.uacts{grid-template-columns:1fr 1fr}.gopts{grid-template-columns:1fr}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.uhead{flex-direction:column;align-items:flex-start}.top .tbtn span{display:none}.paper{padding:5mm}}
+</style>
+</head>
+<body>
+<header class="top">
+ <button class="logo" id="home" aria-label="หน้าแรก"><b>✚</b><span>ห้องเรียนสุขภาพดี<small>สื่อสอนสุขศึกษา ป.1–ม.3</small></span></button>
+ <button class="tbtn" data-tool="pick">🎲 <span>สุ่มเลขที่</span></button>
+ <button class="tbtn" data-tool="timer">⏱️ <span>จับเวลา</span></button>
+ <button class="tbtn" data-tool="cards">🖨️ <span>บัตรตอบ O/X</span></button>
+ <button class="tbtn" data-tool="fs">⛶ <span>เต็มจอ</span></button>
+ <button class="tbtn inst" data-tool="install" id="instBtn">⬇️ <span>ติดตั้งแอพ</span></button>
+</header>
+<main id="app"></main>
+<div class="footer">เนื้อหาเรียบเรียงใหม่ตามสาระและมาตรฐานการเรียนรู้ หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) ใช้ประกอบหนังสือเรียนสุขศึกษาและพลศึกษา อจท. — ครูควรตรวจทานก่อนใช้สอน</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"></div>
+<div id="printArea"></div>
+<script>
+const DATA = {};
+DATA.p1 = [
+{e:'👀',t:'ร่างกายของเรา',std:['พ 1.1'],h:4,
+hook:'ถ้าเราหลับตาแล้วเดินไปหยิบดินสอ จะเป็นอย่างไรนะ?',
+obj:['บอกชื่อและหน้าที่ของอวัยวะภายนอกได้','บอกวิธีดูแลอวัยวะภายนอกได้','ปฏิบัติตนดูแลร่างกายได้ถูกต้อง'],
+key:[['👁️','ตา','ใช้มองเห็นสิ่งต่าง ๆ ไม่ขยี้ตา ไม่ดูจอใกล้หรือนานเกินไป อ่านหนังสือในที่ที่มีแสงสว่างพอ'],
+['👂','หู','ใช้ฟังเสียง ไม่แคะหูด้วยของแข็ง ไม่ฟังเสียงที่ดังมาก ๆ'],
+['👃','จมูก','ใช้หายใจและดมกลิ่น ไม่แคะจมูก สั่งน้ำมูกเบา ๆ ทีละข้าง'],
+['👄','ปากและฟัน','ใช้กิน พูด และยิ้ม แปรงฟันวันละ 2 ครั้ง ตอนเช้าและก่อนนอน'],
+['✋','ผิวหนัง มือ และเท้า','ผิวหนังห่อหุ้มร่างกาย อาบน้ำวันละ 2 ครั้ง ล้างมือก่อนกินอาหาร และตัดเล็บให้สั้น']],
+think:'อวัยวะไหนที่หนูคิดว่าสำคัญที่สุด เพราะอะไร?',
+act:'วาดภาพตัวเอง แล้วโยงเส้นบอกชื่ออวัยวะภายนอก 5 อย่าง',
+q:[['เราใช้อวัยวะใดในการมองเห็น','ตา','หู','จมูก','ปาก'],
+['ควรแปรงฟันวันละกี่ครั้ง','2 ครั้ง','1 ครั้ง','ไม่ต้องแปรง','5 ครั้ง'],
+['ข้อใดเป็นการดูแลหูที่ถูกต้อง','ไม่นำสิ่งของแหย่หู','ใช้ไม้แหลมแคะหู','ฟังเพลงเสียงดังมาก','ตะโกนใส่หูเพื่อน'],
+['จมูกมีหน้าที่อะไร','หายใจและดมกลิ่น','มองเห็น','ฟังเสียง','เคี้ยวอาหาร'],
+['ก่อนกินอาหารควรทำอย่างไร','ล้างมือให้สะอาด','วิ่งเล่น','นอนหลับ','ดูโทรทัศน์']],
+tf:[['เราควรขยี้ตาแรง ๆ เมื่อมีฝุ่นเข้าตา',0],['การตัดเล็บให้สั้นช่วยให้มือสะอาด',1],['ผิวหนังช่วยห่อหุ้มร่างกายของเรา',1],['ดูโทรศัพท์ใกล้ ๆ นาน ๆ ดีต่อดวงตา',0],['เราใช้หูในการฟังเสียง',1]],
+pr:[['ตา','มองเห็น'],['หู','ฟังเสียง'],['จมูก','ดมกลิ่น'],['ลิ้น','รับรส'],['ผิวหนัง','รับสัมผัส ร้อน–เย็น']],
+hw:[['ฟัน',['อยู่ในปาก','ใช้เคี้ยวอาหาร','ต้องแปรงวันละ 2 ครั้ง']],['ตา',['มีสองข้าง','อยู่บนใบหน้า','ใช้มองเห็น']],['เล็บ',['อยู่ที่ปลายนิ้ว','งอกยาวได้','ควรตัดให้สั้นเสมอ']]],
+vq:['การ์ตูน อวัยวะภายนอก ป.1 สุขศึกษา','เพลง อวัยวะของเรา เด็ก']},
+
+{e:'👨‍👩‍👧',t:'ครอบครัวของฉัน',std:['พ 2.1'],h:4,
+hook:'ใครบ้างที่อยู่ในบ้านของหนู?',
+obj:['บอกชื่อและบทบาทของสมาชิกในครอบครัวได้','บอกสิ่งที่ชื่นชอบและภูมิใจในตนเองได้','แสดงความรักและช่วยเหลือครอบครัวได้'],
+key:[['🏠','ครอบครัวคืออะไร','ครอบครัวคือคนที่อยู่ด้วยกัน รักและดูแลกัน เช่น พ่อ แม่ ปู่ ย่า ตา ยาย พี่ น้อง'],
+['🧹','หน้าที่ของสมาชิก','ทุกคนมีหน้าที่ พ่อแม่ทำงานและดูแลลูก ลูกช่วยงานบ้านง่าย ๆ เช่น เก็บของเล่น พับผ้า'],
+['💗','แสดงความรักต่อกัน','กอด ไหว้ พูดขอบคุณ ขอโทษ และพูดจาไพเราะกับคนในบ้าน'],
+['⭐','ฉันภูมิใจในตัวเอง','ทุกคนมีสิ่งที่ทำได้ดี เช่น วาดรูป ร้องเพลง ช่วยเหลือผู้อื่น บอกสิ่งที่ภูมิใจได้อย่างมั่นใจ']],
+think:'วันนี้หนูจะช่วยงานบ้านอะไรได้บ้าง?',
+act:'วาดภาพครอบครัวของฉัน และเขียนชื่อสมาชิกในครอบครัว',
+q:[['ข้อใดเป็นการช่วยงานบ้านที่เหมาะกับเด็ก ป.1','เก็บของเล่นเข้าที่','ขับรถ','ซ่อมไฟฟ้า','ใช้เตาแก๊สคนเดียว'],
+['เมื่อทำผิดต่อพ่อแม่ ควรทำอย่างไร','พูดขอโทษ','หนีออกจากบ้าน','โกหก','ร้องไห้เสียงดัง'],
+['ข้อใดแสดงความรักต่อคุณยาย','ไหว้และกอดคุณยาย','แกล้งคุณยาย','ไม่พูดด้วย','ตะโกนใส่'],
+['คำพูดใดสุภาพที่สุด','ขอบคุณครับ/ค่ะ','เอามานี่','ไม่เอา','ไปให้พ้น'],
+['ครอบครัวคือใคร','คนที่อยู่ด้วยกันและรักกัน','คนแปลกหน้า','ตัวการ์ตูน','สัตว์ในป่า']],
+tf:[['เด็ก ๆ ช่วยทำงานบ้านง่าย ๆ ได้',1],['เราควรพูดขอบคุณเมื่อมีคนช่วยเหลือ',1],['ทุกครอบครัวต้องมีสมาชิกจำนวนเท่ากัน',0],['ทุกคนมีสิ่งที่ทำได้ดีและน่าภูมิใจ',1],['การกอดและไหว้เป็นการแสดงความรัก',1]],
+pr:[['พ่อแม่','ดูแลและเลี้ยงดูลูก'],['ลูก','ช่วยงานบ้านและตั้งใจเรียน'],['ไหว้','แสดงความเคารพ'],['ขอบคุณ','เมื่อได้รับความช่วยเหลือ'],['ขอโทษ','เมื่อทำผิด']],
+hw:[['ครอบครัว',['อยู่บ้านเดียวกัน','รักและดูแลกัน','มีพ่อ แม่ พี่ น้อง']],['ไหว้',['ใช้สองมือ','ทำเมื่อพบผู้ใหญ่','แสดงความเคารพ']],['งานบ้าน',['ช่วยกันทำ','เช่น กวาดบ้าน','ทำให้บ้านสะอาด']]],
+vq:['การ์ตูน ครอบครัวของฉัน ป.1','เพลง ครอบครัว เด็กประถม']},
+
+{e:'🧼',t:'สุขนิสัยที่ดี',std:['พ 4.1'],h:4,
+hook:'มือของเราที่ดูสะอาด มีเชื้อโรคไหมนะ?',
+obj:['ปฏิบัติตามสุขบัญญัติแห่งชาติตามคำแนะนำได้','ล้างมืออย่างถูกวิธีได้','บอกอาการเจ็บป่วยของตนเองและขอความช่วยเหลือได้'],
+key:[['🧼','ล้างมือให้สะอาด','ล้างมือด้วยสบู่ก่อนกินอาหารและหลังเข้าห้องน้ำ ถูให้ทั่วทั้งฝ่ามือ หลังมือ ซอกนิ้ว และเล็บ'],
+['🪥','แปรงฟันวันละ 2 ครั้ง','แปรงฟันตอนเช้าและก่อนนอน ใช้ยาสีฟันผสมฟลูออไรด์ แปรงนานประมาณ 2 นาที'],
+['🛁','อาบน้ำ แต่งกายสะอาด','อาบน้ำวันละ 2 ครั้ง สระผมสม่ำเสมอ ใส่เสื้อผ้าที่สะอาดและแห้ง'],
+['😴','นอนหลับให้เพียงพอ','เด็กวัยประถมควรนอนหลับประมาณ 9–12 ชั่วโมงต่อคืน ร่างกายจะเติบโตและแข็งแรง'],
+['🤒','เมื่อรู้สึกไม่สบาย','ถ้าปวดหัว ปวดท้อง หรือเป็นไข้ ให้บอกพ่อแม่หรือครูทันที ไม่กินยาเอง']],
+think:'ถ้าเพื่อนไม่ล้างมือก่อนกินขนม จะเกิดอะไรขึ้น?',
+act:'วาดภาพตัวเองกำลังทำสุขนิสัยที่ดี 1 อย่าง พร้อมเขียนชื่อกิจกรรม',
+q:[['ควรล้างมือเมื่อใด','ก่อนกินอาหาร','ตอนนอนหลับ','ไม่ต้องล้างเลย','เฉพาะวันหยุด'],
+['ควรแปรงฟันเมื่อใด','ตอนเช้าและก่อนนอน','ตอนบ่ายเท่านั้น','เมื่อฟันปวด','สัปดาห์ละครั้ง'],
+['เมื่อปวดท้องที่โรงเรียนควรทำอย่างไร','บอกครูทันที','นั่งเงียบ ๆ','กินยาของเพื่อน','วิ่งเล่นต่อ'],
+['ข้อใดเป็นสุขนิสัยที่ดี','อาบน้ำวันละ 2 ครั้ง','กัดเล็บ','นอนดึกมาก','ใส่เสื้อผ้าเปียก'],
+['ล้างมือควรใช้อะไรช่วยให้สะอาด','สบู่','ทราย','น้ำหวาน','กระดาษ']],
+tf:[['ล้างมือด้วยน้ำเปล่าเร็ว ๆ ก็สะอาดพอแล้ว',0],['ควรแปรงฟันก่อนนอนทุกคืน',1],['เมื่อเป็นไข้ ควรบอกพ่อแม่หรือครู',1],['การกัดเล็บทำให้เชื้อโรคเข้าปาก',1],['นอนดึกทุกคืนทำให้ร่างกายแข็งแรง',0]],
+pr:[['สบู่','ล้างมือ'],['แปรงสีฟัน','แปรงฟัน'],['กรรไกรตัดเล็บ','ตัดเล็บ'],['หวี','หวีผม'],['ผ้าเช็ดตัว','เช็ดตัวหลังอาบน้ำ']],
+hw:[['สบู่',['มีฟอง','ใช้ล้างมือ','ช่วยกำจัดเชื้อโรค']],['แปรงสีฟัน',['มีขนแปรง','ใช้คู่กับยาสีฟัน','ใช้วันละ 2 ครั้ง']],['นอนหลับ',['ทำตอนกลางคืน','ช่วยให้ร่างกายเติบโต','ไม่ควรนอนดึก']]],
+vq:['ล้างมือ 7 ขั้นตอน เด็ก','การ์ตูน สุขบัญญัติแห่งชาติ 10 ประการ']},
+
+{e:'🚸',t:'ปลอดภัยไว้ก่อน',std:['พ 5.1'],h:4,
+hook:'ถ้าเห็นปลั๊กไฟมีรูเล็ก ๆ หนูจะเอานิ้วไปจิ้มไหม?',
+obj:['บอกสิ่งที่ทำให้เกิดอันตรายที่บ้าน โรงเรียน และการเดินทางได้','บอกวิธีขอความช่วยเหลือเมื่อเกิดเหตุร้ายได้','ปฏิบัติตามสัญลักษณ์และป้ายเตือนได้'],
+key:[['🔌','อันตรายในบ้าน','ไม่เล่นปลั๊กไฟ ไม้ขีดไฟ ของมีคม และยา อยู่ห่างจากเตาไฟที่กำลังร้อน'],
+['🏫','อันตรายในโรงเรียน','ไม่วิ่งบนบันได ไม่ผลักเพื่อน เล่นเครื่องเล่นอย่างระมัดระวังและเข้าแถวรอ'],
+['🚦','ข้ามถนนปลอดภัย','ข้ามที่ทางม้าลายหรือสะพานลอย มองขวา–ซ้าย–ขวา และจับมือผู้ใหญ่ทุกครั้ง'],
+['⚠️','ป้ายเตือนอันตราย','สังเกตป้าย เช่น ห้ามเข้า อันตราย ไฟฟ้าแรงสูง แล้วปฏิบัติตาม'],
+['📞','ขอความช่วยเหลือ','บอกผู้ใหญ่ที่ไว้ใจ หรือโทร 1669 (เจ็บป่วยฉุกเฉิน) 191 (เหตุร้าย) 199 (ไฟไหม้)']],
+think:'ถ้าคนแปลกหน้าชวนไปซื้อขนม หนูจะทำอย่างไร?',
+act:'วาดภาพจุดอันตรายในบ้านของฉัน 1 จุด และบอกวิธีป้องกัน',
+q:[['ข้ามถนนที่ไหนปลอดภัยที่สุด','ทางม้าลาย','กลางถนน','หลังรถเมล์','หัวโค้ง'],
+['เบอร์โทรใดใช้แจ้งไฟไหม้','199','1669','191','123'],
+['ข้อใดเป็นการเล่นที่ปลอดภัย','เข้าแถวรอเล่นสไลเดอร์','วิ่งบนบันได','ผลักเพื่อนบนชิงช้า','ปีนรั้วโรงเรียน'],
+['เมื่อคนแปลกหน้าชวนไปด้วยควรทำอย่างไร','ปฏิเสธและรีบบอกผู้ใหญ่','ไปด้วย','รับขนมแล้วไป','บอกที่อยู่บ้าน'],
+['ก่อนข้ามถนนควรมองอย่างไร','มองขวา ซ้าย แล้วขวาอีกครั้ง','หลับตาแล้วข้าม','มองโทรศัพท์','มองข้างหลัง']],
+tf:[['ปลั๊กไฟเป็นของเล่นที่สนุก',0],['เราควรเดินบนบันไดอย่างระมัดระวัง',1],['1669 คือเบอร์เรียกรถพยาบาลฉุกเฉิน',1],['ยาเป็นขนมที่กินได้ตามใจ',0],['ควรจับมือผู้ใหญ่เมื่อข้ามถนน',1]],
+pr:[['1669','เจ็บป่วยฉุกเฉิน'],['191','แจ้งเหตุร้าย ตำรวจ'],['199','ไฟไหม้'],['ทางม้าลาย','ข้ามถนน'],['ป้ายอันตราย','ห้ามเข้าใกล้']],
+hw:[['ทางม้าลาย',['อยู่บนถนน','มีแถบขาวสลับดำ','ใช้ข้ามถนน']],['ไฟแดง',['อยู่ที่สี่แยก','บอกให้รถหยุด','มีสีแดง']],['ปลั๊กไฟ',['อยู่ที่ผนัง','มีรูเล็ก ๆ','ห้ามเอานิ้วจิ้ม']]],
+vq:['การ์ตูน ความปลอดภัย เด็ก ป.1','การข้ามถนนอย่างปลอดภัย การ์ตูน']}
+];
+
+DATA.p2 = [
+{e:'🫀',t:'อวัยวะภายในของเรา',std:['พ 1.1'],h:4,
+hook:'ลองเอามือแตะหน้าอกด้านซ้าย รู้สึกอะไรเต้นตุบ ๆ ไหม?',
+obj:['บอกลักษณะและหน้าที่ของอวัยวะภายในได้','บอกวิธีดูแลอวัยวะภายในได้','อธิบายธรรมชาติของชีวิตมนุษย์ได้'],
+key:[['🧠','สมอง','อยู่ในกะโหลกศีรษะ ควบคุมการคิด จำ และการเคลื่อนไหว ป้องกันโดยสวมหมวกกันน็อก'],
+['🫀','หัวใจ','อยู่ในอกค่อนไปทางซ้าย สูบฉีดเลือดไปทั่วร่างกาย ดูแลด้วยการออกกำลังกาย'],
+['🫁','ปอด','มี 2 ข้าง ใช้หายใจ ดูแลโดยอยู่ห่างควันบุหรี่และฝุ่น'],
+['🍽️','กระเพาะอาหารและลำไส้','ย่อยอาหารให้ร่างกายนำไปใช้ กินอาหารสะอาด เคี้ยวให้ละเอียด และขับถ่ายทุกวัน'],
+['🌱','วงจรชีวิตมนุษย์','คนเราเกิด เติบโต แก่ และเจ็บป่วยได้ จึงต้องดูแลสุขภาพและรักผู้สูงอายุในบ้าน']],
+think:'ถ้าเราสูดควันบุหรี่ทุกวัน อวัยวะใดจะได้รับอันตราย?',
+act:'วาดรูปคนแล้วระบายสีอวัยวะภายใน 4 อย่าง พร้อมเขียนชื่อ',
+q:[['อวัยวะใดทำหน้าที่สูบฉีดเลือด','หัวใจ','ปอด','สมอง','ลำไส้'],
+['ปอดมีหน้าที่อะไร','หายใจ','ย่อยอาหาร','คิด','มองเห็น'],
+['การสวมหมวกกันน็อกช่วยป้องกันอวัยวะใด','สมอง','กระเพาะอาหาร','ปอด','ลำไส้'],
+['ข้อใดช่วยดูแลกระเพาะอาหาร','กินตรงเวลาและเคี้ยวให้ละเอียด','กินอาหารรสจัดมาก','อดอาหารเช้า','กินขนมแทนข้าว'],
+['ข้อใดเป็นธรรมชาติของชีวิต','เกิด แก่ เจ็บ ตาย','ไม่มีวันแก่','ไม่เคยป่วย','อายุเท่าเดิมตลอด']],
+tf:[['สมองอยู่ในกะโหลกศีรษะ',1],['ควันบุหรี่ดีต่อปอด',0],['หัวใจเต้นตลอดเวลาแม้ตอนเรานอนหลับ',1],['เราควรขับถ่ายอุจจาระทุกวัน',1],['คนเราไม่มีวันแก่',0]],
+pr:[['สมอง','คิดและจำ'],['หัวใจ','สูบฉีดเลือด'],['ปอด','หายใจ'],['กระเพาะอาหาร','ย่อยอาหาร'],['ลำไส้','ดูดซึมอาหาร']],
+hw:[['หัวใจ',['อยู่ในอก','เต้นตุบ ๆ','สูบฉีดเลือด']],['ปอด',['มี 2 ข้าง','ไม่ชอบควันบุหรี่','ใช้หายใจ']],['สมอง',['อยู่ในศีรษะ','ใช้คิดและจำ','ป้องกันด้วยหมวกกันน็อก']]],
+vq:['อวัยวะภายใน การ์ตูน เด็ก','สุขศึกษา ป.2 อวัยวะภายใน']},
+
+{e:'🤝',t:'ฉันและเพื่อน',std:['พ 2.1'],h:4,
+hook:'เพื่อนที่ดีของหนูเป็นคนแบบไหน?',
+obj:['บอกบทบาทหน้าที่ของตนเองในครอบครัวได้','บอกความภูมิใจในตนเองและเคารพความแตกต่างได้','ปฏิบัติตนเป็นเพื่อนที่ดีและปกป้องร่างกายของตนเองได้'],
+key:[['👦','เด็กชายและเด็กหญิง','ร่างกายของเด็กชายและเด็กหญิงมีบางส่วนแตกต่างกัน ทุกคนมีคุณค่าเท่ากันและควรภูมิใจในตัวเอง'],
+['🙋','บทบาทในครอบครัว','ช่วยงานบ้าน เชื่อฟังคำสอน ดูแลน้อง และเคารพผู้ใหญ่'],
+['🤝','เพื่อนที่ดี','แบ่งปัน ช่วยเหลือ ไม่แกล้ง ไม่ล้อเลียน และให้อภัยเมื่อเพื่อนทำผิด'],
+['🛡️','ร่างกายของฉัน','ส่วนที่ชุดว่ายน้ำปกปิดเป็นพื้นที่ส่วนตัว ถ้ามีใครแตะแล้วไม่สบายใจ ให้พูดว่า "ไม่" รีบออกมา และบอกผู้ใหญ่ที่ไว้ใจ']],
+think:'ถ้าเห็นเพื่อนถูกล้อเลียน หนูจะช่วยอย่างไร?',
+act:'วาดภาพฉันกับเพื่อนรัก และเขียนความดีของเพื่อน 1 ข้อ',
+q:[['ข้อใดเป็นลักษณะของเพื่อนที่ดี','แบ่งปันและช่วยเหลือกัน','ชอบแกล้งเพื่อน','ล้อชื่อพ่อแม่เพื่อน','แย่งของเล่น'],
+['ถ้ามีคนแตะพื้นที่ส่วนตัวแล้วไม่สบายใจ ควรทำอย่างไร','พูดว่าไม่ ออกมา และบอกผู้ใหญ่ที่ไว้ใจ','เก็บเป็นความลับ','ยอมทำตาม','หัวเราะ'],
+['บทบาทของลูกในครอบครัวคือข้อใด','ช่วยงานบ้านตามวัย','ออกไปทำงานหาเงิน','ขับรถ','ซื้อบ้าน'],
+['เมื่อเพื่อนทำของเราหายแล้วขอโทษ ควรทำอย่างไร','ให้อภัยเพื่อน','ตีเพื่อน','ไม่พูดกับเพื่อนอีก','ฟ้องทุกคน'],
+['ข้อใดถูกต้อง','ทุกคนมีคุณค่าเท่ากัน','เด็กชายเก่งกว่าเด็กหญิงทุกเรื่อง','เด็กหญิงห้ามเล่นกีฬา','เด็กชายห้ามร้องไห้']],
+tf:[['เด็กชายและเด็กหญิงมีคุณค่าเท่ากัน',1],['ความลับที่ทำให้ไม่สบายใจควรบอกผู้ใหญ่ที่ไว้ใจ',1],['การล้อเลียนเพื่อนเป็นเรื่องตลกที่ทำได้',0],['เพื่อนที่ดีช่วยเหลือกันเมื่อมีปัญหา',1],['ลูกไม่ต้องช่วยงานบ้านเลย',0]],
+pr:[['แบ่งปัน','เพื่อนที่ดี'],['ล้อเลียน','ทำร้ายจิตใจ'],['พื้นที่ส่วนตัว','ห้ามผู้อื่นแตะ'],['ให้อภัย','เมื่อเพื่อนขอโทษ'],['ผู้ใหญ่ที่ไว้ใจ','พ่อ แม่ ครู']],
+hw:[['เพื่อน',['เล่นด้วยกัน','เรียนห้องเดียวกัน','ช่วยเหลือกัน']],['ขอโทษ',['พูดเมื่อทำผิด','เป็นคำสุภาพ','ทำให้คืนดีกัน']],['แบ่งปัน',['ทำให้เพื่อนยิ้ม','ให้ขนมเพื่อน','ไม่หวงของ']]],
+vq:['การ์ตูน เพื่อนที่ดี เด็ก','ร่างกายของฉัน ใครห้ามแตะ การ์ตูน']},
+
+{e:'🥗',t:'กินดีมีสุขภาพดี',std:['พ 4.1'],h:4,
+hook:'ขนมถุงกรอบ ๆ กับกล้วย 1 ลูก อย่างไหนช่วยให้เราโตแข็งแรง?',
+obj:['ระบุอาหารที่ช่วยให้เจริญเติบโตได้','บอกอาการและวิธีป้องกันการเจ็บป่วยที่พบบ่อยได้','ปฏิบัติตนตามคำแนะนำเมื่อเจ็บป่วยได้'],
+key:[['🍚','อาหารช่วยให้เติบโต','กินข้าว เนื้อสัตว์ ไข่ นม ผัก และผลไม้ทุกวัน ร่างกายจะแข็งแรงและสูงขึ้น'],
+['🍭','อาหารที่ควรลด','ขนมกรุบกรอบ น้ำอัดลม ลูกอม อาหารหวานจัด เค็มจัด ทำให้ฟันผุและอ้วน'],
+['🤧','หวัดและไข้','มีน้ำมูก ไอ ตัวร้อน ควรพักผ่อน ดื่มน้ำมาก ๆ ใส่หน้ากากอนามัย และบอกผู้ใหญ่'],
+['🚽','ท้องเสีย','ถ่ายเหลวหลายครั้ง มักเกิดจากอาหารไม่สะอาด ควรจิบน้ำเกลือแร่ (ORS) และบอกผู้ใหญ่'],
+['🧴','ของใช้ส่วนตัว','แปรงสีฟัน ผ้าเช็ดตัว แก้วน้ำ ใช้ของตนเอง ไม่ใช้ร่วมกับผู้อื่น เพื่อไม่ให้ติดเชื้อโรค']],
+think:'มื้อเช้าวันนี้หนูกินอะไร มีประโยชน์ครบหรือยัง?',
+act:'วาดจานอาหารมื้อเช้าที่มีประโยชน์ของฉัน',
+q:[['อาหารใดช่วยให้ร่างกายเจริญเติบโต','ไข่และนม','น้ำอัดลม','ลูกอม','ขนมกรุบกรอบ'],
+['เมื่อเป็นหวัดควรทำอย่างไร','พักผ่อนและดื่มน้ำมาก ๆ','วิ่งเล่นกลางแดด','กินไอศกรีมมาก ๆ','ไม่บอกใคร'],
+['ท้องเสียมักเกิดจากอะไร','กินอาหารไม่สะอาด','นอนหลับ','อ่านหนังสือ','ล้างมือ'],
+['ของใช้ใดไม่ควรใช้ร่วมกับผู้อื่น','แปรงสีฟัน','สนามเด็กเล่น','หนังสือห้องสมุด','โต๊ะเรียน'],
+['ดื่มน้ำอัดลมมาก ๆ ทำให้เกิดอะไร','ฟันผุ','ฟันแข็งแรง','สูงเร็ว','ตาดี']],
+tf:[['ผักและผลไม้มีประโยชน์ต่อร่างกาย',1],['ควรใช้แก้วน้ำใบเดียวกันทั้งห้อง',0],['ถ้ามีไข้ ควรบอกพ่อแม่หรือครู',1],['กินขนมแทนข้าวทุกวันดีต่อสุขภาพ',0],['ใส่หน้ากากอนามัยเมื่อเป็นหวัดช่วยไม่ให้แพร่เชื้อ',1]],
+pr:[['นม','กระดูกแข็งแรง'],['ผัก','ขับถ่ายดี'],['น้ำอัดลม','ฟันผุ'],['ORS','ท้องเสีย'],['หน้ากากอนามัย','ป้องกันหวัด']],
+hw:[['นม',['สีขาว','ได้จากวัว','ช่วยให้กระดูกแข็งแรง']],['ผัก',['มีสีเขียว','ช่วยขับถ่าย','ปลูกในแปลง']],['หวัด',['เป็นโรค','มีน้ำมูก ไอ จาม','ติดต่อกันได้']]],
+vq:['การ์ตูน อาหารมีประโยชน์ เด็ก','โรคหวัด การ์ตูนสุขศึกษา']},
+
+{e:'💊',t:'ใช้ยาและปฐมพยาบาลเบื้องต้น',std:['พ 5.1'],h:4,
+hook:'ยาเม็ดสีสวย ๆ เหมือนลูกอม กินเล่นได้ไหม?',
+obj:['บอกวิธีใช้ยาอย่างปลอดภัยได้','บอกวิธีปฐมพยาบาลแผลถลอก ฟกช้ำ และเลือดกำเดาไหลได้','ขอความช่วยเหลือจากผู้ใหญ่เมื่อบาดเจ็บได้'],
+key:[['💊','ยาไม่ใช่ขนม','ยาใช้รักษาโรค ต้องให้พ่อแม่ ครู หรือหมอเป็นผู้ให้เท่านั้น'],
+['🏷️','อ่านฉลากยา','ฉลากบอกชื่อยา วิธีกิน ขนาดยา และวันหมดอายุ ผู้ใหญ่ต้องอ่านทุกครั้งก่อนใช้'],
+['🩹','แผลถลอก','ล้างแผลด้วยน้ำสะอาด ซับให้แห้ง ใส่ยาใส่แผล แล้วปิดด้วยพลาสเตอร์ (ให้ผู้ใหญ่ช่วย)'],
+['🧊','ฟกช้ำ','ประคบเย็นด้วยผ้าห่อน้ำแข็งประมาณ 10–20 นาที ช่วยลดบวมและปวด'],
+['🩸','เลือดกำเดาไหล','นั่งก้มหน้าเล็กน้อย บีบจมูกส่วนที่นิ่มไว้ประมาณ 10 นาที หายใจทางปาก ไม่เงยหน้า']],
+think:'ถ้าน้องหยิบขวดยาของคุณยายมาเล่น หนูจะทำอย่างไร?',
+act:'เรียงลำดับขั้นตอนการปฐมพยาบาลแผลถลอก 1–2–3–4 พร้อมวาดภาพประกอบ',
+q:[['ใครเป็นผู้ให้ยาเราได้','พ่อแม่ ครู หรือหมอ','เพื่อนในห้อง','คนแปลกหน้า','น้อง'],
+['เมื่อเป็นแผลถลอก ขั้นแรกควรทำอะไร','ล้างแผลด้วยน้ำสะอาด','เป่าแผล','เอาดินโรย','แกะแผล'],
+['เลือดกำเดาไหลควรทำอย่างไร','นั่งก้มหน้าเล็กน้อยและบีบจมูก','เงยหน้าขึ้น','นอนหงาย','วิ่ง'],
+['ฟกช้ำควรทำอย่างไร','ประคบเย็น','ประคบร้อนทันที','นวดแรง ๆ','ไม่ต้องทำอะไร'],
+['ฉลากยาบอกข้อมูลใด','วิธีใช้และวันหมดอายุ','ราคาขนม','ชื่อการ์ตูน','เพลงโปรด']],
+tf:[['ยาเม็ดสีสวยกินเล่นแทนขนมได้',0],['ควรล้างแผลด้วยน้ำสะอาดก่อนใส่ยา',1],['เลือดกำเดาไหลควรเงยหน้าขึ้น',0],['ยาที่หมดอายุแล้วไม่ควรใช้',1],['ประคบเย็นช่วยลดอาการบวม',1]],
+pr:[['แผลถลอก','ล้างด้วยน้ำสะอาด'],['ฟกช้ำ','ประคบเย็น'],['เลือดกำเดาไหล','บีบจมูก ก้มหน้า'],['ฉลากยา','บอกวิธีใช้'],['ยา','ผู้ใหญ่เป็นผู้ให้']],
+hw:[['พลาสเตอร์',['ใช้ปิดแผล','มีกาวเหนียว','กันฝุ่นเข้าแผล']],['ยา',['ใช้รักษาโรค','ผู้ใหญ่เป็นคนให้','ไม่ใช่ขนม']],['น้ำแข็ง',['เย็นมาก','ใช้ประคบ','ช่วยลดบวม']]],
+vq:['ปฐมพยาบาลแผลถลอก เด็ก','การใช้ยาอย่างปลอดภัย การ์ตูน']}
+];
+
+DATA.p3 = [
+{e:'📏',t:'ฉันเติบโตสมวัย',std:['พ 1.1'],h:4,
+hook:'ปีที่แล้วกับปีนี้ หนูสูงขึ้นหรือยัง รู้ได้อย่างไร?',
+obj:['เปรียบเทียบการเจริญเติบโตของตนเองกับเกณฑ์มาตรฐานได้','อธิบายปัจจัยที่มีผลต่อการเจริญเติบโตได้','ชั่งน้ำหนัก วัดส่วนสูง และบันทึกผลได้'],
+key:[['⚖️','ชั่งน้ำหนัก วัดส่วนสูง','วัดทุกภาคเรียน แล้วนำไปเทียบกับกราฟเกณฑ์มาตรฐานของกรมอนามัยว่าสมส่วนหรือไม่'],
+['📈','เกณฑ์มาตรฐาน','ช่วยบอกว่าเราเติบโตตามวัย เช่น สมส่วน ผอม ท้วม หรือเตี้ย เพื่อหาทางดูแลตนเอง'],
+['🥛','อาหาร','กินอาหารครบ 5 หมู่ ดื่มนมทุกวัน ช่วยสร้างกระดูกและกล้ามเนื้อ'],
+['🏃','ออกกำลังกาย','เด็กควรเคลื่อนไหวร่างกายอย่างน้อยวันละ 60 นาที เช่น กระโดดเชือก วิ่งเล่น'],
+['😴','การพักผ่อนและพันธุกรรม','นอนหลับเพียงพอช่วยให้ร่างกายเติบโต และลักษณะที่ได้จากพ่อแม่ก็มีผลด้วย']],
+think:'เพื่อนสองคนอายุเท่ากัน ทำไมสูงไม่เท่ากัน?',
+act:'บันทึกน้ำหนักและส่วนสูงของตนเอง แล้วเขียนวิธีดูแลให้เติบโตสมวัย 3 ข้อ',
+q:[['เครื่องมือใดใช้วัดส่วนสูง','ที่วัดส่วนสูง','ตาชั่ง','นาฬิกา','ปรอทวัดไข้'],
+['ปัจจัยใดช่วยให้เติบโตสมวัย','กินอาหารครบ 5 หมู่','นอนดึกทุกคืน','ดื่มน้ำอัดลมแทนนม','ไม่ออกกำลังกาย'],
+['เด็กควรเคลื่อนไหวร่างกายวันละประมาณเท่าใด','60 นาที','5 นาที','ไม่ต้องเลย','10 ชั่วโมง'],
+['การเปรียบเทียบกับเกณฑ์มาตรฐานมีประโยชน์อย่างไร','ทำให้รู้ว่าเติบโตตามวัยหรือไม่','ทำให้สูงทันที','ใช้แข่งกับเพื่อน','ไม่มีประโยชน์'],
+['ข้อใดเป็นปัจจัยด้านพันธุกรรม','ลักษณะความสูงที่ได้จากพ่อแม่','อาหารเช้า','การนอน','การเล่นกีฬา']],
+tf:[['ทุกคนที่อายุเท่ากันต้องสูงเท่ากัน',0],['การนอนหลับช่วยให้ร่างกายเติบโต',1],['ควรชั่งน้ำหนักและวัดส่วนสูงเป็นประจำ',1],['ดื่มน้ำอัดลมแทนนมช่วยให้สูง',0],['การออกกำลังกายช่วยให้กระดูกแข็งแรง',1]],
+pr:[['ตาชั่ง','วัดน้ำหนัก'],['ที่วัดส่วนสูง','วัดความสูง'],['นม','สร้างกระดูก'],['นอนหลับ','ช่วยการเติบโต'],['พันธุกรรม','ลักษณะจากพ่อแม่']],
+hw:[['ตาชั่ง',['ยืนบนมัน','บอกเป็นกิโลกรัม','ใช้วัดน้ำหนัก']],['ส่วนสูง',['วัดเป็นเซนติเมตร','วัดจากเท้าถึงศีรษะ','เพิ่มขึ้นตามวัย']],['กราฟ',['มีเส้นหลายสี','ใช้เทียบเกณฑ์','กรมอนามัยจัดทำ']]],
+vq:['การเจริญเติบโตตามวัย เด็ก สุขศึกษา ป.3','วิธีชั่งน้ำหนัก วัดส่วนสูง นักเรียน']},
+
+{e:'🏡',t:'ครอบครัวอบอุ่นและมารยาทไทย',std:['พ 2.1'],h:4,
+hook:'บ้านที่อบอุ่นในความคิดของหนูเป็นอย่างไร?',
+obj:['อธิบายความสำคัญของครอบครัวที่มีต่อตนเองได้','ปฏิบัติตนตามมารยาทไทยได้','บอกวิธีปฏิเสธการกระทำที่ไม่เหมาะสมได้'],
+key:[['🏡','ครอบครัวสำคัญอย่างไร','ครอบครัวให้ความรัก ความปลอดภัย ดูแลเมื่อเจ็บป่วย และสอนสิ่งดี ๆ ให้เรา'],
+['🌈','ครอบครัวแตกต่างกันได้','บางบ้านอยู่กับพ่อแม่ บางบ้านอยู่กับปู่ย่าตายาย ทุกครอบครัวมีค่าเท่ากัน ไม่ควรล้อเลียน'],
+['🙏','มารยาทไทย','ไหว้ทักทายผู้ใหญ่ พูดมีหางเสียง เดินผ่านผู้ใหญ่ให้ค้อมตัว รับของด้วยมือขวาหรือสองมือ'],
+['✋','ทักษะการปฏิเสธ','ถ้ามีคนขอดู แตะ หรือถ่ายรูปพื้นที่ส่วนตัว ให้พูดว่า "ไม่" เสียงดัง รีบออกไป และบอกผู้ใหญ่ที่ไว้ใจ']],
+think:'ถ้าเพื่อนล้อว่าบ้านเราไม่เหมือนบ้านคนอื่น หนูจะตอบอย่างไร?',
+act:'เขียนจดหมายสั้น ๆ ขอบคุณคนในครอบครัว 1 คน',
+q:[['ข้อใดเป็นความสำคัญของครอบครัว','ให้ความรักและความปลอดภัย','ทำให้เราเหงา','ไม่มีความสำคัญ','ให้แต่เงินอย่างเดียว'],
+['การรับของจากผู้ใหญ่ที่ถูกต้องคือข้อใด','รับด้วยมือขวาหรือสองมือ','โยนรับ','รับด้วยเท้า','แย่งมา'],
+['ถ้ามีคนขอถ่ายรูปพื้นที่ส่วนตัว ควรทำอย่างไร','ปฏิเสธ ออกไป และบอกผู้ใหญ่ที่ไว้ใจ','ยอมให้ถ่าย','เก็บเป็นความลับ','ถ่ายรูปกลับ'],
+['ข้อใดถูกต้องเกี่ยวกับครอบครัว','ครอบครัวแตกต่างกันได้และมีค่าเท่ากัน','ทุกบ้านต้องเหมือนกัน','บ้านที่ไม่มีพ่อไม่ใช่ครอบครัว','ควรล้อเพื่อนที่บ้านต่างจากเรา'],
+['เมื่อเดินผ่านผู้ใหญ่ควรทำอย่างไร','ค้อมตัวลงเล็กน้อย','วิ่งผ่าน','กระโดดข้าม','ตะโกน']],
+tf:[['ทุกครอบครัวมีคุณค่าเท่ากัน',1],['การพูดมีหางเสียง ครับ/ค่ะ เป็นมารยาทที่ดี',1],['ความลับที่ทำให้ไม่สบายใจต้องเก็บไว้คนเดียว',0],['ครอบครัวช่วยดูแลเราเมื่อเจ็บป่วย',1],['เราควรล้อเลียนครอบครัวของเพื่อน',0]],
+pr:[['ไหว้','ทักทายผู้ใหญ่'],['ครับ/ค่ะ','หางเสียงสุภาพ'],['ค้อมตัว','เดินผ่านผู้ใหญ่'],['พูดว่า "ไม่"','ปฏิเสธสิ่งไม่เหมาะสม'],['ครอบครัว','ให้ความรักและความปลอดภัย']],
+hw:[['มารยาท',['แสดงความสุภาพ','คนไทยให้ความสำคัญ','เช่น การไหว้']],['ปู่ย่า',['เป็นพ่อแม่ของพ่อ','เป็นผู้สูงอายุ','ควรเคารพและดูแล']],['ปฏิเสธ',['พูดคำว่าไม่','ใช้เมื่อถูกชวนทำสิ่งไม่ดี','ต้องหนักแน่น']]],
+vq:['มารยาทไทย การไหว้ นักเรียน','การ์ตูน ทักษะการปฏิเสธ เด็ก']},
+
+{e:'🍱',t:'อาหารหลัก 5 หมู่',std:['พ 4.1'],h:4,
+hook:'ข้าวผัดหนึ่งจาน มีอาหารกี่หมู่?',
+obj:['บอกอาหารหลัก 5 หมู่และประโยชน์ได้','เลือกกินอาหารที่หลากหลายครบ 5 หมู่ได้','จัดเมนูอาหารที่มีประโยชน์ได้'],
+key:[['🥩','หมู่ที่ 1 โปรตีน','เนื้อสัตว์ นม ไข่ ถั่วเมล็ดแห้ง ช่วยสร้างและซ่อมแซมส่วนที่สึกหรอของร่างกาย'],
+['🍚','หมู่ที่ 2 คาร์โบไฮเดรต','ข้าว แป้ง น้ำตาล เผือก มัน ให้พลังงานแก่ร่างกาย'],
+['🥦','หมู่ที่ 3 เกลือแร่','ผักต่าง ๆ ช่วยให้ร่างกายทำงานเป็นปกติและขับถ่ายดี'],
+['🍊','หมู่ที่ 4 วิตามิน','ผลไม้ต่าง ๆ ช่วยให้ร่างกายแข็งแรง ต้านทานโรค'],
+['🥑','หมู่ที่ 5 ไขมัน','ไขมันจากพืชและสัตว์ ให้พลังงานและความอบอุ่น แต่ควรกินแต่พอดี']],
+think:'อาหารกลางวันที่โรงเรียนวันนี้ครบ 5 หมู่หรือยัง?',
+act:'ออกแบบเมนูอาหารกลางวัน 1 มื้อให้ครบ 5 หมู่ และวาดภาพประกอบ',
+q:[['ไข่จัดอยู่ในอาหารหมู่ใด','หมู่ที่ 1','หมู่ที่ 2','หมู่ที่ 3','หมู่ที่ 4'],
+['อาหารหมู่ที่ 2 ให้ประโยชน์อะไร','ให้พลังงาน','สร้างกระดูก','ช่วยขับถ่าย','ต้านทานโรค'],
+['ผักบุ้งจัดอยู่ในอาหารหมู่ใด','หมู่ที่ 3','หมู่ที่ 1','หมู่ที่ 5','หมู่ที่ 2'],
+['ส้มเป็นอาหารหมู่ใด','หมู่ที่ 4','หมู่ที่ 1','หมู่ที่ 2','หมู่ที่ 5'],
+['เมนูใดมีอาหารหลากหลายหมู่มากที่สุด','ข้าวผัดใส่ไข่และผัก ตามด้วยผลไม้','ข้าวเปล่า','น้ำหวาน','ขนมปังเปล่า']],
+tf:[['ข้าวและขนมปังอยู่ในอาหารหมู่ที่ 2',1],['ผลไม้ให้วิตามินช่วยต้านทานโรค',1],['ควรกินไขมันให้มากที่สุดทุกมื้อ',0],['นมและไข่ช่วยสร้างกล้ามเนื้อ',1],['กินผักทำให้ขับถ่ายยาก',0]],
+pr:[['หมู่ที่ 1','เนื้อ นม ไข่ ถั่ว'],['หมู่ที่ 2','ข้าว แป้ง เผือก มัน'],['หมู่ที่ 3','ผักต่าง ๆ'],['หมู่ที่ 4','ผลไม้ต่าง ๆ'],['หมู่ที่ 5','ไขมันพืชและสัตว์']],
+hw:[['โปรตีน',['อยู่ในหมู่ที่ 1','มีในไข่และนม','ช่วยซ่อมแซมร่างกาย']],['ข้าว',['คนไทยกินทุกวัน','อยู่ในหมู่ที่ 2','ให้พลังงาน']],['ผลไม้',['อยู่ในหมู่ที่ 4','มีวิตามิน','เช่น ส้ม กล้วย มะละกอ']]],
+vq:['อาหารหลัก 5 หมู่ การ์ตูน','เพลง อาหารหลัก 5 หมู่']},
+
+{e:'🛟',t:'ปลอดภัยรอบตัวฉัน',std:['พ 5.1'],h:4,
+hook:'ถ้าเห็นเพื่อนตกน้ำ หนูควรกระโดดลงไปช่วยไหม?',
+obj:['ปฏิบัติตนเพื่อความปลอดภัยจากอุบัติเหตุทางน้ำ อัคคีภัย และการเดินทางได้','บอกความหมายของป้ายและสัญลักษณ์ความปลอดภัยได้','แจ้งเหตุขอความช่วยเหลือได้ถูกต้อง'],
+key:[['🛟','ปลอดภัยทางน้ำ','ไม่เล่นน้ำคนเดียว ถ้าเห็นคนตกน้ำให้ "ตะโกน โยน ยื่น" เรียกผู้ใหญ่ โยนอุปกรณ์ลอยน้ำ ยื่นไม้ให้จับ ห้ามกระโดดลงไปช่วยเอง'],
+['🔥','ป้องกันไฟไหม้','ไม่เล่นไม้ขีดไฟ ไฟแช็ก ถ้าเกิดไฟไหม้ให้ก้มต่ำ ใช้ผ้าปิดจมูก หนีออกทางหนีไฟ และโทร 199'],
+['🚌','ปลอดภัยในการเดินทาง','นั่งรถให้นั่งนิ่ง ๆ คาดเข็มขัดนิรภัย ไม่ยื่นแขนออกนอกรถ ขึ้นลงเมื่อรถจอดสนิท'],
+['🪧','ป้ายและสัญลักษณ์','ป้ายทางหนีไฟสีเขียว ป้ายห้ามสีแดง ป้ายเตือนสีเหลือง ช่วยบอกวิธีปฏิบัติให้ปลอดภัย'],
+['📞','ขอความช่วยเหลือ','บอกชื่อ เหตุการณ์ และสถานที่ให้ชัดเจน เมื่อโทร 1669 191 หรือ 199']],
+think:'ในห้องเรียนของเรา ทางหนีไฟอยู่ที่ไหน?',
+act:'วาดแผนผังทางหนีไฟจากห้องเรียนไปยังจุดรวมพล',
+q:[['เมื่อเห็นเพื่อนตกน้ำควรทำอย่างไร','ตะโกนเรียกผู้ใหญ่ โยนหรือยื่นอุปกรณ์ให้','กระโดดลงไปช่วยทันที','วิ่งหนี','ถ่ายคลิป'],
+['ป้ายทางหนีไฟมีสีอะไร','สีเขียว','สีดำ','สีชมพู','สีม่วง'],
+['เมื่อเกิดไฟไหม้และมีควัน ควรทำอย่างไร','ก้มต่ำและใช้ผ้าปิดจมูก','ยืนตัวตรง','ซ่อนใต้เตียง','กลับไปเอาของเล่น'],
+['ขณะนั่งรถยนต์ควรทำอย่างไร','คาดเข็มขัดนิรภัย','ยื่นหน้าออกนอกหน้าต่าง','ยืนบนเบาะ','เปิดประตูเล่น'],
+['เมื่อโทรขอความช่วยเหลือ ต้องบอกอะไร','ชื่อ เหตุการณ์ และสถานที่','ชื่อการ์ตูน','เพลงโปรด','ไม่ต้องพูดอะไร']],
+tf:[['ควรเล่นน้ำคนเดียวในคลอง',0],['ตะโกน โยน ยื่น คือวิธีช่วยคนตกน้ำที่ปลอดภัย',1],['ควรขึ้นลงรถเมื่อรถจอดสนิท',1],['199 เป็นเบอร์แจ้งไฟไหม้',1],['เมื่อไฟไหม้ควรใช้ลิฟต์หนี',0]],
+pr:[['ตะโกน','เรียกผู้ใหญ่มาช่วย'],['โยน','อุปกรณ์ลอยน้ำ'],['ยื่น','ไม้หรือผ้าให้จับ'],['ป้ายสีเขียว','ทางหนีไฟ'],['เข็มขัดนิรภัย','นั่งรถปลอดภัย']],
+hw:[['ห่วงยาง',['ลอยน้ำได้','มีรูตรงกลาง','ใช้โยนช่วยคนตกน้ำ']],['ทางหนีไฟ',['มีป้ายสีเขียว','ใช้ตอนไฟไหม้','พาไปจุดรวมพล']],['เข็มขัดนิรภัย',['อยู่ในรถ','คาดผ่านตัว','ช่วยลดการบาดเจ็บ']]],
+vq:['ตะโกน โยน ยื่น ช่วยคนตกน้ำ','การหนีไฟ สำหรับเด็ก']}
+];
+DATA.p4 = [
+{e:'🦴',t:'กระดูก กล้ามเนื้อ และข้อต่อ',std:['พ 1.1'],h:4,
+hook:'ลองงอแขนดูซิ อะไรทำให้แขนเรางอได้?',
+obj:['อธิบายความสำคัญของกล้ามเนื้อ กระดูก และข้อต่อที่มีต่อสุขภาพได้','อธิบายวิธีดูแลกล้ามเนื้อ กระดูก และข้อต่อได้','ปฏิบัติตนเพื่อดูแลระบบได้ถูกต้อง'],
+key:[['🦴','กระดูก','เป็นโครงร่างของร่างกาย ช่วยค้ำจุนและปกป้องอวัยวะภายใน เช่น กะโหลกปกป้องสมอง ซี่โครงปกป้องหัวใจและปอด'],
+['💪','กล้ามเนื้อ','ยึดเกาะกับกระดูก หดและคลายตัวทำให้ร่างกายเคลื่อนไหว หัวใจก็เป็นกล้ามเนื้อชนิดหนึ่ง'],
+['🦵','ข้อต่อ','คือจุดที่กระดูกมาต่อกัน ทำให้เราเคลื่อนไหวได้ เช่น ข้อศอก ข้อเข่า ข้อมือ'],
+['🥛','ดูแลกระดูก','กินอาหารที่มีแคลเซียม เช่น นม ปลาเล็กปลาน้อย ผักใบเขียว และรับแสงแดดอ่อนยามเช้า'],
+['🧘','ดูแลกล้ามเนื้อและข้อต่อ','อบอุ่นร่างกายก่อนออกกำลังกาย นั่งหลังตรง ไม่สะพายกระเป๋าหนักเกินไป']],
+think:'ทำไมนักกีฬาต้องอบอุ่นร่างกายก่อนลงแข่ง?',
+act:'วาดโครงกระดูกอย่างง่าย และระบุกระดูก 3 ส่วนที่ปกป้องอวัยวะสำคัญ',
+q:[['กระดูกส่วนใดปกป้องสมอง','กะโหลกศีรษะ','ซี่โครง','กระดูกขา','กระดูกนิ้ว'],
+['สิ่งใดทำให้ร่างกายเคลื่อนไหวได้','กล้ามเนื้อหดและคลายตัว','ผิวหนัง','เส้นผม','เล็บ'],
+['อาหารใดมีแคลเซียมสูง','ปลาเล็กปลาน้อย','น้ำอัดลม','ลูกอม','มันฝรั่งทอด'],
+['ข้อใดเป็นข้อต่อ','ข้อเข่า','หัวใจ','ปอด','ตับ'],
+['ก่อนออกกำลังกายควรทำอะไร','อบอุ่นร่างกาย','กินให้อิ่มมาก ๆ','นอนหลับ','ดื่มน้ำอัดลม']],
+tf:[['ซี่โครงช่วยปกป้องหัวใจและปอด',1],['หัวใจเป็นกล้ามเนื้อชนิดหนึ่ง',1],['สะพายกระเป๋าหนักมาก ๆ ทุกวันดีต่อหลัง',0],['แสงแดดอ่อนยามเช้าช่วยให้ร่างกายสร้างวิตามินดี',1],['ข้อต่อคือจุดที่กล้ามเนื้อสองมัดมาต่อกัน',0]],
+pr:[['กะโหลกศีรษะ','ปกป้องสมอง'],['ซี่โครง','ปกป้องหัวใจและปอด'],['กล้ามเนื้อ','ทำให้เคลื่อนไหว'],['ข้อศอก','ข้อต่อของแขน'],['แคลเซียม','กระดูกแข็งแรง']],
+hw:[['กะโหลก',['เป็นกระดูก','อยู่ที่ศีรษะ','ปกป้องสมอง']],['แคลเซียม',['เป็นแร่ธาตุ','มีในนม','บำรุงกระดูกและฟัน']],['ข้อเข่า',['เป็นข้อต่อ','อยู่กลางขา','ช่วยให้งอขาได้']]],
+vq:['ระบบกระดูกและกล้ามเนื้อ ป.4','กระดูก กล้ามเนื้อ ข้อต่อ การ์ตูน']},
+
+{e:'😊',t:'อารมณ์และความสัมพันธ์',std:['พ 2.1'],h:4,
+hook:'วันนี้หนูรู้สึกอย่างไร ลองเลือกอีโมจิ 1 ตัวแทนความรู้สึก',
+obj:['บอกอารมณ์ของตนเองและจัดการอารมณ์ได้เหมาะสม','อธิบายความสำคัญของครอบครัวและเพื่อนได้','สื่อสารเพื่อสร้างสัมพันธภาพที่ดีได้'],
+key:[['😊','รู้จักอารมณ์','อารมณ์มีทั้งดีใจ เสียใจ โกรธ กลัว ทุกอารมณ์เป็นเรื่องปกติ สำคัญที่การรู้ตัวและจัดการให้เหมาะสม'],
+['🧘','จัดการความโกรธ','หยุด หายใจลึก ๆ นับ 1–10 เดินออกห่าง แล้วค่อยพูดคุยเมื่อใจเย็นลง'],
+['🤝','สร้างสัมพันธภาพ','ยิ้ม ทักทาย รับฟัง ชื่นชม และบอกความรู้สึกด้วยประโยค "ฉันรู้สึก...เมื่อ..."'],
+['🌈','เคารพความแตกต่าง','ทุกคนมีความชอบและลักษณะต่างกัน ไม่ล้อเลียนรูปร่าง สีผิว หรือเพศของผู้อื่น'],
+['🏠','ครอบครัวและเพื่อน','เป็นกำลังใจและที่ปรึกษา เมื่อมีปัญหาควรปรึกษาคนที่ไว้ใจ']],
+think:'ถ้าเพื่อนพูดไม่ดีกับเรา จะตอบกลับอย่างไรไม่ให้ทะเลาะกัน?',
+act:'เขียนประโยคบอกความรู้สึก "ฉันรู้สึก...เมื่อ..." จาก 2 สถานการณ์',
+q:[['เมื่อรู้สึกโกรธมาก วิธีใดเหมาะสม','หายใจลึก ๆ และนับ 1–10','ตะโกนใส่เพื่อน','ขว้างของ','ตีโต๊ะ'],
+['ข้อใดช่วยสร้างสัมพันธภาพที่ดี','รับฟังและชื่นชมเพื่อน','ล้อเลียนเพื่อน','นินทา','แย่งของ'],
+['ประโยคใดบอกความรู้สึกได้ดีที่สุด','ฉันรู้สึกเสียใจเมื่อเธอไม่รอฉัน','เธอนิสัยไม่ดี','ไปให้พ้น','ไม่ต้องพูดกับฉัน'],
+['ข้อใดเป็นการเคารพความแตกต่าง','ยอมรับว่าแต่ละคนชอบไม่เหมือนกัน','ล้อเพื่อนที่ตัวเล็ก','ไม่เล่นกับเพื่อนต่างเพศ','หัวเราะเยาะเพื่อน'],
+['เมื่อมีปัญหาไม่สบายใจควรทำอย่างไร','ปรึกษาพ่อแม่หรือครู','เก็บไว้คนเดียว','ไม่บอกใครเลย','โกรธทุกคน']],
+tf:[['ความโกรธเป็นอารมณ์ปกติของมนุษย์',1],['การล้อรูปร่างเพื่อนเป็นเรื่องสนุก',0],['การรับฟังช่วยให้เพื่อนรู้สึกดี',1],['เมื่อโกรธควรตัดสินใจทันที',0],['ครอบครัวเป็นที่ปรึกษาที่ดีได้',1]],
+pr:[['โกรธ','หายใจลึก ๆ นับ 1–10'],['เสียใจ','ระบายกับคนที่ไว้ใจ'],['ดีใจ','แบ่งปันความสุข'],['กลัว','ขอความช่วยเหลือ'],['รับฟัง','สร้างมิตรภาพ']],
+hw:[['อารมณ์',['เกิดขึ้นในใจ','มีหลายแบบ','เช่น ดีใจ โกรธ']],['ยิ้ม',['ใช้ปาก','แสดงความเป็นมิตร','ทำให้คนรอบข้างสบายใจ']],['รับฟัง',['ใช้หู','ไม่พูดแทรก','ทำให้เพื่อนรู้สึกมีค่า']]],
+vq:['การจัดการอารมณ์ เด็ก การ์ตูน','ฉันรู้สึก เมื่อ การสื่อสาร เด็ก']},
+
+{e:'🛒',t:'เลือกซื้ออาหารและสุขภาพกาย–ใจ',std:['พ 4.1'],h:4,
+hook:'ขนม 2 ห่อราคาเท่ากัน หนูจะเลือกห่อไหน ดูจากอะไร?',
+obj:['เลือกซื้ออาหารและของใช้โดยอ่านฉลากได้','อธิบายความสัมพันธ์ระหว่างสุขภาพกายและสุขภาพใจได้','ทดสอบและปรับปรุงสมรรถภาพทางกายได้'],
+key:[['🏷️','อ่านฉลากก่อนซื้อ','ดูเครื่องหมาย อย. วันผลิต วันหมดอายุ ส่วนประกอบ และปริมาณน้ำตาล ไขมัน โซเดียม'],
+['🔍','สังเกตสภาพสินค้า','บรรจุภัณฑ์ไม่บวม ไม่ฉีกขาด ไม่เป็นสนิม อาหารสดต้องสะอาด ไม่มีกลิ่นเหม็น'],
+['🍬','ลดหวาน มัน เค็ม','อาหารหวานจัด มันจัด เค็มจัด กินบ่อยเสี่ยงฟันผุ อ้วน และโรคเรื้อรังเมื่อโตขึ้น'],
+['💗','สุขภาพกายกับใจ','ร่างกายแข็งแรงทำให้จิตใจแจ่มใส เมื่อจิตใจเครียด ร่างกายก็อาจป่วยได้ ต้องดูแลทั้งสองด้าน'],
+['🏃','สมรรถภาพทางกาย','ทดสอบด้วยกิจกรรมง่าย ๆ เช่น ลุก–นั่ง ดันพื้น นั่งงอตัว แล้วฝึกสม่ำเสมอเพื่อพัฒนา']],
+think:'ขนมราคาถูกแต่ไม่มีเครื่องหมาย อย. ควรซื้อไหม เพราะอะไร?',
+act:'นำซองขนม 1 ซองมาอ่านฉลาก แล้วบันทึก อย. วันหมดอายุ น้ำตาล และโซเดียม',
+q:[['เครื่องหมายใดรับรองความปลอดภัยของอาหาร','อย.','ABC','สามเหลี่ยม','ดาว'],
+['อาหารกระป๋องแบบใดไม่ควรซื้อ','กระป๋องบวมหรือเป็นสนิม','กระป๋องสะอาด','มีฉลากชัดเจน','ยังไม่หมดอายุ'],
+['การกินเค็มจัดเป็นประจำเสี่ยงต่อโรคใดเมื่อโตขึ้น','ความดันโลหิตสูง','ตาบอดสี','หวัด','ผมหงอก'],
+['ข้อใดแสดงว่าสุขภาพกายสัมพันธ์กับสุขภาพใจ','เครียดมากแล้วปวดหัว นอนไม่หลับ','กินข้าวแล้วอิ่ม','อ่านหนังสือแล้วรู้','ฝนตกแล้วเปียก'],
+['ก่อนซื้อขนมควรดูอะไร','วันหมดอายุและเครื่องหมาย อย.','สีซอง','ของแถม','ตัวการ์ตูน']],
+tf:[['ขนมที่มีของแถมดีต่อสุขภาพเสมอ',0],['ควรดูวันหมดอายุก่อนซื้ออาหาร',1],['กินหวานมากเสี่ยงฟันผุและอ้วน',1],['ความเครียดไม่มีผลต่อร่างกาย',0],['การดันพื้นใช้ทดสอบความแข็งแรงของแขน',1]],
+pr:[['อย.','ผ่านการรับรอง'],['วันหมดอายุ','ไม่ควรกินหลังวันนี้'],['โซเดียม','ความเค็ม'],['กระป๋องบวม','ห้ามซื้อ'],['ลุก–นั่ง','กล้ามเนื้อท้อง']],
+hw:[['ฉลาก',['อยู่บนซองสินค้า','มีตัวหนังสือมากมาย','บอกข้อมูลอาหาร']],['อย.',['เป็นตัวอักษร 2 ตัว','อยู่บนฉลาก','รับรองความปลอดภัย']],['โซเดียม',['มีในเกลือ','ทำให้อาหารเค็ม','กินมากไม่ดีต่อไต']]],
+vq:['การอ่านฉลากอาหาร สำหรับเด็ก','ลดหวาน มัน เค็ม การ์ตูน']},
+
+{e:'🩹',t:'ปฐมพยาบาลและภัยบุหรี่ สุรา',std:['พ 5.1'],h:4,
+hook:'ถูกผึ้งต่อย ควรทำอย่างไรเป็นอย่างแรก?',
+obj:['แสดงวิธีปฐมพยาบาลเมื่อบาดเจ็บเล็กน้อยได้','บอกผลกระทบของบุหรี่และสุราต่อสุขภาพได้','ปฏิเสธและหลีกเลี่ยงบุหรี่และสุราได้'],
+key:[['🐝','แมลงกัดต่อย','ถ้ามีเหล็กใน ใช้สันบัตรขูดออก ล้างด้วยสบู่ ประคบเย็น ถ้าหายใจลำบากหรือบวมมากต้องรีบไปโรงพยาบาล'],
+['🔪','ของมีคมบาด','ใช้ผ้าสะอาดกดห้ามเลือด ยกส่วนที่บาดเจ็บให้สูง แผลลึกหรือเลือดไม่หยุดให้รีบพบแพทย์'],
+['♨️','น้ำร้อนลวก','เปิดน้ำสะอาดไหลผ่านแผลประมาณ 20 นาที ห้ามทายาสีฟัน น้ำปลา หรือเนย และห้ามเจาะตุ่มพอง'],
+['🚭','อันตรายจากบุหรี่','ควันบุหรี่มีสารพิษ เช่น นิโคติน ทาร์ ทำลายปอด คนรอบข้างที่สูดควันก็ได้รับอันตรายด้วย'],
+['🍺','อันตรายจากสุรา','ทำลายสมองและตับ ทำให้ขาดสติ เสี่ยงอุบัติเหตุ เด็กควรปฏิเสธและอยู่ห่าง']],
+think:'ถ้ามีคนในบ้านสูบบุหรี่ เราจะชวนให้เขาเลิกได้อย่างไร?',
+act:'ออกแบบป้ายรณรงค์ "บ้านปลอดบุหรี่" พร้อมคำขวัญ',
+q:[['ถูกน้ำร้อนลวกควรทำอย่างไรก่อน','เปิดน้ำสะอาดไหลผ่านแผล','ทายาสีฟัน','เจาะตุ่มพอง','ทาน้ำปลา'],
+['ถูกมีดบาดเลือดไหล ควรทำอย่างไร','ใช้ผ้าสะอาดกดห้ามเลือด','เป่าแผล','ใช้ดินปิดแผล','ปล่อยให้เลือดไหล'],
+['สารใดในบุหรี่ทำให้เสพติด','นิโคติน','วิตามินซี','แคลเซียม','โปรตีน'],
+['สุราส่งผลเสียต่ออวัยวะใดโดยตรง','ตับและสมอง','เล็บ','เส้นผม','ฟันน้ำนม'],
+['ถูกผึ้งต่อยแล้วหายใจลำบาก ควรทำอย่างไร','รีบนำส่งโรงพยาบาลหรือโทร 1669','นอนพัก','ทาน้ำมะนาว','ไม่ต้องทำอะไร']],
+tf:[['ควันบุหรี่มือสองเป็นอันตรายต่อคนรอบข้าง',1],['ทายาสีฟันบนแผลน้ำร้อนลวกช่วยให้หายเร็ว',0],['ควรเจาะตุ่มพองจากแผลไฟไหม้',0],['สุราทำให้ขาดสติและเสี่ยงอุบัติเหตุ',1],['ยกส่วนที่มีเลือดออกให้สูงช่วยห้ามเลือด',1]],
+pr:[['น้ำร้อนลวก','เปิดน้ำไหลผ่าน 20 นาที'],['มีดบาด','กดห้ามเลือด'],['ผึ้งต่อย','ขูดเหล็กในออก'],['นิโคติน','สารเสพติดในบุหรี่'],['สุรา','ทำลายตับ']],
+hw:[['เหล็กใน',['อยู่ที่ก้นผึ้ง','ฝังในผิวหนัง','ขูดออกด้วยสันบัตร']],['นิโคติน',['อยู่ในบุหรี่','ทำให้ติด','เป็นสารพิษ']],['ตับ',['อวัยวะภายใน','ถูกทำลายจากสุรา','ช่วยกำจัดสารพิษ']]],
+vq:['ปฐมพยาบาลเบื้องต้น ป.4','โทษของบุหรี่ สำหรับเด็ก']}
+];
+
+DATA.p5 = [
+{e:'🍽️',t:'ระบบย่อยอาหารและระบบขับถ่าย',std:['พ 1.1'],h:4,
+hook:'ข้าวที่เรากินเมื่อเช้า ตอนนี้ไปอยู่ที่ไหนแล้ว?',
+obj:['อธิบายความสำคัญของระบบย่อยอาหารและระบบขับถ่ายได้','อธิบายวิธีดูแลระบบย่อยอาหารและระบบขับถ่ายได้','ปฏิบัติตนเพื่อดูแลระบบให้ทำงานปกติได้'],
+key:[['👄','ปากและหลอดอาหาร','ฟันบดเคี้ยว น้ำลายเริ่มย่อยแป้ง แล้วหลอดอาหารบีบตัวส่งอาหารลงกระเพาะ'],
+['🫃','กระเพาะอาหาร','คลุกเคล้าอาหารกับน้ำย่อยและย่อยโปรตีน ไม่ควรกินอาหารรสจัดหรือกินไม่ตรงเวลา'],
+['🌀','ลำไส้เล็กและลำไส้ใหญ่','ลำไส้เล็กย่อยและดูดซึมสารอาหารเข้าสู่เลือด ลำไส้ใหญ่ดูดน้ำกลับ ที่เหลือเป็นกากอาหาร'],
+['🚽','ระบบขับถ่าย','ไตกรองของเสียออกเป็นปัสสาวะ ลำไส้ใหญ่ขับกากเป็นอุจจาระ ผิวหนังขับเหงื่อ ปอดขับคาร์บอนไดออกไซด์'],
+['💧','ดูแลให้ทำงานดี','ดื่มน้ำสะอาดให้เพียงพอ กินผักผลไม้ ขับถ่ายเป็นเวลา ไม่กลั้นปัสสาวะและอุจจาระ']],
+think:'ทำไมคนที่กินผักน้อยมักท้องผูก?',
+act:'เขียนแผนผังเส้นทางของอาหารตั้งแต่ปากจนถึงทวารหนัก',
+q:[['อวัยวะใดดูดซึมสารอาหารได้มากที่สุด','ลำไส้เล็ก','หลอดอาหาร','ลำไส้ใหญ่','ปาก'],
+['ไตทำหน้าที่อะไร','กรองของเสียเป็นปัสสาวะ','ย่อยอาหาร','สูบฉีดเลือด','หายใจ'],
+['การย่อยอาหารเริ่มต้นที่ใด','ปาก','กระเพาะอาหาร','ลำไส้เล็ก','ไต'],
+['ข้อใดช่วยป้องกันท้องผูก','กินผักผลไม้และดื่มน้ำ','กลั้นอุจจาระ','กินแต่เนื้อสัตว์','ไม่ดื่มน้ำ'],
+['ลำไส้ใหญ่ทำหน้าที่ใด','ดูดน้ำกลับและขับกากอาหาร','ย่อยแป้ง','สร้างเลือด','กรองปัสสาวะ']],
+tf:[['การกลั้นปัสสาวะบ่อย ๆ ไม่ส่งผลเสียใด ๆ',0],['น้ำลายช่วยย่อยแป้ง',1],['ผิวหนังขับของเสียออกมาทางเหงื่อ',1],['ลำไส้ใหญ่เป็นที่ย่อยอาหารหลัก',0],['ควรขับถ่ายอุจจาระให้เป็นเวลา',1]],
+pr:[['ปาก','บดเคี้ยวอาหาร'],['กระเพาะอาหาร','คลุกเคล้ากับน้ำย่อย'],['ลำไส้เล็ก','ดูดซึมสารอาหาร'],['ไต','กรองของเสีย'],['ลำไส้ใหญ่','ดูดน้ำกลับ']],
+hw:[['ไต',['มี 2 ข้าง','รูปร่างคล้ายเมล็ดถั่ว','กรองของเสีย']],['น้ำลาย',['อยู่ในปาก','ช่วยให้กลืนง่าย','ย่อยแป้ง']],['ท้องผูก',['ขับถ่ายยาก','เกิดจากกินผักน้อย','แก้ด้วยการดื่มน้ำ']]],
+vq:['ระบบย่อยอาหาร ป.5 การ์ตูน','ระบบขับถ่าย ไต สำหรับเด็ก']},
+
+{e:'🌱',t:'เติบโตสู่วัยรุ่น',std:['พ 2.1'],h:4,
+hook:'ช่วงนี้มีอะไรในร่างกายเราเปลี่ยนไปบ้าง?',
+obj:['อธิบายการเปลี่ยนแปลงทางเพศและปฏิบัติตนได้เหมาะสม','อธิบายความสำคัญของครอบครัวที่อบอุ่นได้','เลือกวิธีแก้ปัญหาความขัดแย้งในครอบครัวและกลุ่มเพื่อนได้เหมาะสม'],
+key:[['🌱','วัยแรกรุ่น','ร่างกายเริ่มเปลี่ยนเพราะฮอร์โมนเพศ แต่ละคนเปลี่ยนเร็วช้าไม่เท่ากัน เป็นเรื่องปกติ'],
+['👦','เด็กชาย','เสียงแตก มีหนวด ไหล่กว้าง มีขนตามร่างกาย อาจมีฝันเปียก ควรดูแลความสะอาดอวัยวะเพศ'],
+['👧','เด็กหญิง','หน้าอกขยาย สะโพกผาย มีประจำเดือน ควรเปลี่ยนผ้าอนามัยทุก 3–4 ชั่วโมง และรักษาความสะอาด'],
+['🧴','ดูแลตัวเอง','อาบน้ำวันละ 2 ครั้ง ล้างหน้า ระงับกลิ่นกาย ใส่ชุดชั้นในที่สะอาดและเหมาะกับวัย'],
+['🏡','แก้ความขัดแย้งอย่างสร้างสรรค์','ใจเย็น ฟังกันและกัน พูดด้วยเหตุผล หาทางออกร่วมกัน ไม่ใช้กำลังหรือคำหยาบ']],
+think:'ถ้าเพื่อนถูกล้อเพราะเสียงแตก เราจะช่วยเพื่อนอย่างไร?',
+act:'ทำตารางเปรียบเทียบการเปลี่ยนแปลงของเด็กชายและเด็กหญิงในวัยแรกรุ่น',
+q:[['สิ่งใดทำให้ร่างกายเปลี่ยนแปลงในวัยแรกรุ่น','ฮอร์โมนเพศ','การดูการ์ตูน','อากาศหนาว','การเล่นเกม'],
+['ข้อใดเป็นการเปลี่ยนแปลงของเด็กชาย','เสียงแตก','มีประจำเดือน','สะโพกผาย','หน้าอกขยาย'],
+['ควรเปลี่ยนผ้าอนามัยทุกกี่ชั่วโมง','3–4 ชั่วโมง','12 ชั่วโมง','วันละครั้ง','ไม่ต้องเปลี่ยน'],
+['วิธีแก้ความขัดแย้งที่เหมาะสมคือข้อใด','ฟังกันและพูดด้วยเหตุผล','ชกต่อย','ไม่พูดกันตลอดไป','ประจาน'],
+['ข้อใดถูกต้องเกี่ยวกับวัยแรกรุ่น','แต่ละคนเปลี่ยนเร็วช้าต่างกัน','ทุกคนเปลี่ยนพร้อมกัน','เป็นเรื่องน่าอาย','เป็นโรคชนิดหนึ่ง']],
+tf:[['การมีประจำเดือนเป็นเรื่องปกติของเด็กหญิง',1],['เสียงแตกเป็นเรื่องน่าอายที่ควรล้อเลียน',0],['วัยรุ่นต้องดูแลความสะอาดร่างกายมากขึ้น',1],['ทุกคนเข้าสู่วัยแรกรุ่นพร้อมกัน',0],['การใช้กำลังแก้ปัญหาทำให้ปัญหาจบดี',0]],
+pr:[['ฮอร์โมนเพศ','ทำให้ร่างกายเปลี่ยนแปลง'],['เสียงแตก','เด็กชายวัยแรกรุ่น'],['ประจำเดือน','เด็กหญิงวัยแรกรุ่น'],['ระงับกลิ่นกาย','อาบน้ำและรักษาความสะอาด'],['ความขัดแย้ง','ฟังกันและใช้เหตุผล']],
+hw:[['ฮอร์โมน',['สร้างจากต่อมในร่างกาย','มีผลต่อการเติบโต','ทำให้เข้าสู่วัยรุ่น']],['ประจำเดือน',['เกิดกับเด็กหญิง','มาเป็นรอบทุกเดือน','ต้องใช้ผ้าอนามัย']],['สิว',['ขึ้นบนใบหน้า','พบบ่อยในวัยรุ่น','ไม่ควรบีบ']]],
+vq:['การเปลี่ยนแปลงวัยแรกรุ่น ป.5','สุขศึกษา ป.5 วัยแรกรุ่น การ์ตูน']},
+
+{e:'⭐',t:'สุขภาพดีสร้างได้',std:['พ 4.1'],h:4,
+hook:'ข่าวในอินเทอร์เน็ตบอกว่า "ดื่มน้ำนี้แล้วสูง 10 ซม. ใน 1 เดือน" เชื่อได้ไหม?',
+obj:['ปฏิบัติตนตามสุขบัญญัติแห่งชาติได้','ค้นหาและเลือกใช้ข้อมูลสุขภาพที่น่าเชื่อถือได้','เสนอวิธีป้องกันและแก้ไขปัญหาสิ่งแวดล้อมที่มีผลต่อสุขภาพได้'],
+key:[['🔟','สุขบัญญัติแห่งชาติ 10 ประการ','แนวปฏิบัติพื้นฐาน เช่น ดูแลร่างกายให้สะอาด กินอาหารสุกสะอาด ออกกำลังกาย งดสิ่งเสพติด มีสำนึกต่อส่วนรวม'],
+['📰','ข้อมูลสุขภาพน่าเชื่อถือ','ดูว่ามาจากหน่วยงานใด เช่น กระทรวงสาธารณสุข กรมอนามัย มีหลักฐาน ไม่โฆษณาเกินจริง'],
+['🌫️','สิ่งแวดล้อมกับสุขภาพ','ฝุ่น PM2.5 ขยะ น้ำเน่า เสียงดัง ทำให้เจ็บป่วยได้ เช่น โรคทางเดินหายใจ ท้องเสีย'],
+['♻️','ช่วยกันแก้ปัญหา','คัดแยกขยะ ลดใช้ถุงพลาสติก ไม่เผาขยะ ใส่หน้ากากกันฝุ่นเมื่อค่าฝุ่นสูง ปลูกต้นไม้']],
+think:'สิ่งแวดล้อมรอบโรงเรียนเรามีปัญหาอะไรที่กระทบสุขภาพ?',
+act:'ทำแผนผังความคิด "ปัญหาสิ่งแวดล้อมในชุมชน – ผลต่อสุขภาพ – วิธีแก้ไข"',
+q:[['แหล่งข้อมูลใดน่าเชื่อถือที่สุด','เว็บไซต์กรมอนามัย','โพสต์ขายของทั่วไป','ข่าวลือจากเพื่อน','โฆษณาที่บอกว่าหายทุกโรค'],
+['ฝุ่น PM2.5 ส่งผลต่ออวัยวะใดมากที่สุด','ปอดและระบบหายใจ','เล็บ','ผม','กระดูกขา'],
+['ข้อใดเป็นสุขบัญญัติแห่งชาติ','กินอาหารสุก สะอาด ปราศจากสารอันตราย','นอนดึก','กินขนมแทนข้าว','เล่นเกมทั้งวัน'],
+['การคัดแยกขยะมีประโยชน์อย่างไร','ลดขยะและนำกลับมาใช้ใหม่ได้','ทำให้ขยะมากขึ้น','ทำให้เกิดยุง','ไม่มีประโยชน์'],
+['โฆษณาที่บอกว่า "หายทุกโรคใน 3 วัน" ควรทำอย่างไร','ตรวจสอบข้อมูลและไม่หลงเชื่อ','เชื่อทันที','แชร์ต่อทันที','ซื้อให้ทุกคน']],
+tf:[['ควรตรวจสอบแหล่งที่มาก่อนเชื่อข้อมูลสุขภาพ',1],['การเผาขยะช่วยลดมลพิษทางอากาศ',0],['น้ำขังเป็นแหล่งเพาะพันธุ์ยุงลาย',1],['สุขบัญญัติแห่งชาติมี 10 ประการ',1],['วันที่ค่าฝุ่นสูงควรออกกำลังกายกลางแจ้งนาน ๆ',0]],
+pr:[['PM2.5','ฝุ่นละอองขนาดเล็ก'],['คัดแยกขยะ','ลดปริมาณขยะ'],['น้ำขัง','ยุงลาย'],['กรมอนามัย','แหล่งข้อมูลน่าเชื่อถือ'],['หน้ากาก N95','ป้องกันฝุ่น PM2.5']],
+hw:[['ยุงลาย',['เป็นแมลง','วางไข่ในน้ำขัง','เป็นพาหะโรคไข้เลือดออก']],['ขยะ',['ต้องคัดแยก','บางชนิดรีไซเคิลได้','ไม่ควรเผา']],['ฝุ่น',['มองแทบไม่เห็น','มีค่ารายงานทุกวัน','ทำร้ายปอด']]],
+vq:['สุขบัญญัติแห่งชาติ 10 ประการ','ฝุ่น PM2.5 สำหรับเด็ก']},
+
+{e:'🚫',t:'ใช้ยาถูกวิธี ห่างไกลสิ่งเสพติด',std:['พ 5.1'],h:4,
+hook:'บุหรี่ไฟฟ้ากลิ่นผลไม้ อันตรายน้อยกว่าบุหรี่ธรรมดาจริงไหม?',
+obj:['ใช้ยาได้อย่างถูกต้องตามหลักการ','บอกอันตรายของบุหรี่ไฟฟ้า สารเสพติด และการติดเกมได้','ใช้ทักษะปฏิเสธและขอความช่วยเหลือได้'],
+key:[['💊','หลักการใช้ยา','ใช้ยาให้ถูกคน ถูกโรค ถูกขนาด ถูกเวลา ถูกวิธี และดูวันหมดอายุทุกครั้ง'],
+['💨','บุหรี่ไฟฟ้า','มีนิโคตินทำให้เสพติด และสารเคมีที่ทำลายปอด การขายและนำเข้าบุหรี่ไฟฟ้าผิดกฎหมายในประเทศไทย'],
+['🎮','ติดเกมและหน้าจอ','เล่นนานเกินไปทำให้สายตาเสีย นอนน้อย อารมณ์หงุดหงิด ควรจำกัดเวลาและหากิจกรรมอื่นทำ'],
+['✋','ทักษะการปฏิเสธ','พูดปฏิเสธชัดเจน บอกเหตุผล ชวนไปทำอย่างอื่น หรือเดินออกจากสถานการณ์นั้น'],
+['📞','แหล่งขอความช่วยเหลือ','พ่อแม่ ครู เจ้าหน้าที่สาธารณสุข สายด่วนเลิกบุหรี่ 1600 และสายด่วนยาเสพติด 1165']],
+think:'ถ้ารุ่นพี่ยื่นบุหรี่ไฟฟ้าให้ลอง หนูจะพูดปฏิเสธว่าอย่างไร?',
+act:'แต่งบทสนทนาปฏิเสธการชักชวน 4–6 ประโยค',
+q:[['ข้อใดไม่ใช่หลักการใช้ยา','ถูกใจเพื่อน','ถูกคน','ถูกโรค','ถูกขนาด'],
+['สารใดในบุหรี่ไฟฟ้าทำให้เสพติด','นิโคติน','แคลเซียม','วิตามิน','โปรตีน'],
+['สายด่วนเลิกบุหรี่คือเบอร์ใด','1600','199','1669','191'],
+['วิธีปฏิเสธที่ดีคือข้อใด','พูดชัดเจนพร้อมบอกเหตุผล','ยอมลองนิดเดียว','ด่าเพื่อน','เงียบแล้วรับไว้'],
+['ผลเสียของการติดเกมคือข้อใด','นอนน้อยและสายตาเสีย','ร่างกายแข็งแรงขึ้น','เรียนเก่งขึ้นทันที','มีเพื่อนจริงมากขึ้น']],
+tf:[['บุหรี่ไฟฟ้าปลอดภัยเพราะมีกลิ่นผลไม้',0],['ควรใช้ยาของเพื่อนเมื่อมีอาการคล้ายกัน',0],['การปฏิเสธที่ดีต้องหนักแน่นและสุภาพ',1],['ยาหมดอายุไม่ควรใช้',1],['การจำกัดเวลาเล่นเกมช่วยให้นอนหลับดีขึ้น',1]],
+pr:[['ถูกขนาด','กินตามปริมาณที่กำหนด'],['นิโคติน','สารเสพติด'],['1600','สายด่วนเลิกบุหรี่'],['1165','สายด่วนยาเสพติด'],['ปฏิเสธ','พูดชัดเจน บอกเหตุผล']],
+hw:[['บุหรี่ไฟฟ้า',['หน้าตาคล้ายของเล่น','มีนิโคติน','การขายผิดกฎหมายในไทย']],['ฉลากยา',['ติดอยู่ที่ซองยา','บอกวิธีใช้','ต้องอ่านทุกครั้ง']],['ปฏิเสธ',['พูดว่าไม่','ต้องหนักแน่น','ช่วยให้รอดพ้นจากสิ่งไม่ดี']]],
+vq:['อันตรายบุหรี่ไฟฟ้า เด็ก','ทักษะการปฏิเสธ สารเสพติด ป.5']}
+];
+
+DATA.p6 = [
+{e:'🫁',t:'ระบบหายใจ ไหลเวียนโลหิต และสืบพันธุ์',std:['พ 1.1'],h:4,
+hook:'หลังวิ่งเร็ว ๆ ทำไมหัวใจเต้นแรงและหายใจหอบ?',
+obj:['อธิบายความสำคัญของระบบหายใจ ระบบไหลเวียนโลหิต และระบบสืบพันธุ์ได้','อธิบายวิธีดูแลระบบต่าง ๆ ได้','จับชีพจรและแปลผลอย่างง่ายได้'],
+key:[['🫁','ระบบหายใจ','จมูก หลอดลม ปอด นำออกซิเจนเข้าร่างกายและขับคาร์บอนไดออกไซด์ออก ดูแลโดยหลีกเลี่ยงฝุ่นและควัน'],
+['🫀','ระบบไหลเวียนโลหิต','หัวใจสูบฉีดเลือดผ่านหลอดเลือด นำออกซิเจนและสารอาหารไปเลี้ยงทุกเซลล์'],
+['🏃','ดูแลหัวใจและปอด','ออกกำลังกายแบบแอโรบิกสม่ำเสมอ ไม่สูบบุหรี่ ลดอาหารมันและเค็ม'],
+['🌸','ระบบสืบพันธุ์','สร้างเซลล์สืบพันธุ์และฮอร์โมนเพศ เริ่มทำงานเมื่อเข้าสู่วัยรุ่น'],
+['🧼','ดูแลระบบสืบพันธุ์','รักษาความสะอาดอวัยวะเพศ ใส่ชุดชั้นในสะอาด ไม่อับชื้น และปรึกษาผู้ใหญ่เมื่อมีความผิดปกติ']],
+think:'ทำไมคนที่ออกกำลังกายสม่ำเสมอมักมีชีพจรขณะพักช้ากว่าคนทั่วไป?',
+act:'จับชีพจรตนเองก่อนและหลังกระโดดตบ 1 นาที บันทึกผลและอธิบายความแตกต่าง',
+q:[['อวัยวะใดเป็นที่แลกเปลี่ยนแก๊สออกซิเจน','ปอด','กระเพาะอาหาร','ไต','ตับ'],
+['หัวใจทำหน้าที่ใด','สูบฉีดเลือด','ย่อยอาหาร','กรองปัสสาวะ','คิด'],
+['ข้อใดช่วยให้หัวใจและปอดแข็งแรง','ออกกำลังกายแบบแอโรบิกสม่ำเสมอ','สูบบุหรี่','นั่งดูทีวีทั้งวัน','กินของทอดทุกมื้อ'],
+['ระบบสืบพันธุ์เริ่มทำงานเต็มที่เมื่อใด','วัยรุ่น','วัยทารก','วัยชราเท่านั้น','ไม่เคยทำงาน'],
+['หลังออกกำลังกาย ชีพจรจะเป็นอย่างไร','เร็วขึ้น','หยุดเต้น','ช้าลงมาก','เท่าเดิมทุกครั้ง']],
+tf:[['เลือดนำออกซิเจนไปเลี้ยงเซลล์ทั่วร่างกาย',1],['ควันบุหรี่ไม่มีผลต่อระบบหายใจ',0],['ควรใส่ชุดชั้นในที่สะอาดและแห้ง',1],['หลอดเลือดเป็นส่วนหนึ่งของระบบไหลเวียนโลหิต',1],['การออกกำลังกายทำให้หัวใจอ่อนแอ',0]],
+pr:[['ปอด','แลกเปลี่ยนแก๊ส'],['หัวใจ','สูบฉีดเลือด'],['หลอดเลือด','ทางลำเลียงเลือด'],['ชีพจร','จังหวะการเต้นของหัวใจ'],['ฮอร์โมนเพศ','สร้างจากระบบสืบพันธุ์']],
+hw:[['ชีพจร',['จับได้ที่ข้อมือ','นับเป็นครั้งต่อนาที','บอกการเต้นของหัวใจ']],['หลอดลม',['เป็นท่อ','อยู่ระหว่างคอกับปอด','ลำเลียงอากาศ']],['ออกซิเจน',['เป็นแก๊ส','เราหายใจเข้าไป','ร่างกายต้องใช้ตลอดเวลา']]],
+vq:['ระบบหายใจ ระบบไหลเวียนเลือด ป.6','การจับชีพจร นักเรียน']},
+
+{e:'💞',t:'สัมพันธภาพและการป้องกันตนเอง',std:['พ 2.1'],h:4,
+hook:'การไปเที่ยวกับใครสักคนสองต่อสองในที่ลับตา มีความเสี่ยงอะไรบ้าง?',
+obj:['อธิบายความสำคัญของการสร้างและรักษาสัมพันธภาพได้','วิเคราะห์พฤติกรรมเสี่ยงที่อาจนำไปสู่ปัญหาทางเพศได้','บอกวิธีป้องกันตนเองทั้งในชีวิตจริงและโลกออนไลน์ได้'],
+key:[['🤝','รักษาสัมพันธภาพ','ซื่อสัตย์ จริงใจ ให้เกียรติ รับฟัง และรู้จักให้อภัย ทำให้คบกันได้ยาวนาน'],
+['⚠️','พฤติกรรมเสี่ยง','อยู่สองต่อสองในที่ลับตา ดื่มเครื่องดื่มแอลกอฮอล์ ดูสื่อไม่เหมาะสม คุยกับคนแปลกหน้าในโลกออนไลน์'],
+['🛑','ผลที่อาจเกิดขึ้น','การมีเพศสัมพันธ์ก่อนวัยอันควรเสี่ยงต่อการติดเชื้อ HIV โรคติดต่อทางเพศสัมพันธ์ และการตั้งครรภ์ไม่พร้อม'],
+['🙅','ป้องกันตนเอง','ตั้งขอบเขตของตนเอง ปฏิเสธอย่างชัดเจน หลีกเลี่ยงสถานการณ์เสี่ยง และบอกผู้ใหญ่ที่ไว้ใจ'],
+['📱','ปลอดภัยออนไลน์','ไม่ส่งรูปส่วนตัว ไม่นัดเจอคนที่รู้จักทางออนไลน์ ถ้าถูกข่มขู่ให้เก็บหลักฐานและบอกผู้ใหญ่']],
+think:'ถ้าเพื่อนในเกมออนไลน์ขอรูปส่วนตัวและนัดเจอ เราควรทำอย่างไร?',
+act:'ทำตาราง "สถานการณ์เสี่ยง – วิธีหลีกเลี่ยง" อย่างน้อย 4 สถานการณ์',
+q:[['ข้อใดช่วยรักษาสัมพันธภาพที่ดี','ซื่อสัตย์และให้เกียรติกัน','โกหกเพื่อน','นินทาเพื่อน','ใช้เพื่อนทำงานแทน'],
+['ข้อใดเป็นพฤติกรรมเสี่ยง','อยู่กับคนแปลกหน้าสองต่อสองในที่ลับตา','ทำการบ้านกับเพื่อนในห้องสมุด','เล่นกีฬากับเพื่อน','อ่านหนังสือ'],
+['ถ้ามีคนในโลกออนไลน์ขอรูปส่วนตัว ควรทำอย่างไร','ปฏิเสธ บล็อก และบอกผู้ใหญ่ที่ไว้ใจ','ส่งให้','ขอเงินแลก','นัดเจอ'],
+['ผลของการมีเพศสัมพันธ์ก่อนวัยอันควรคือข้อใด','เสี่ยงตั้งครรภ์ไม่พร้อมและติดเชื้อ','ทำให้เรียนเก่ง','ทำให้สูงขึ้น','ไม่มีผลใด'],
+['ข้อใดเป็นการตั้งขอบเขตของตนเอง','บอกชัดเจนว่าไม่ชอบให้ใครแตะตัว','ยอมทุกอย่างเพื่อให้เพื่อนรัก','ไม่บอกความรู้สึก','ทำตามคนอื่นเสมอ']],
+tf:[['ไม่ควรนัดเจอคนที่รู้จักทางออนไลน์ตามลำพัง',1],['แอลกอฮอล์ทำให้ขาดสติและตัดสินใจผิดพลาด',1],['เราไม่มีสิทธิ์ปฏิเสธเพื่อนสนิท',0],['ถ้าถูกข่มขู่ออนไลน์ควรเก็บหลักฐานและบอกผู้ใหญ่',1],['การให้เกียรติกันช่วยรักษามิตรภาพ',1]],
+pr:[['ขอบเขตส่วนตัว','สิทธิ์ในร่างกายของเรา'],['ที่ลับตา','สถานการณ์เสี่ยง'],['HIV','เชื้อที่ทำให้เกิดโรคเอดส์'],['บล็อก','ตัดการติดต่อคนอันตราย'],['ให้เกียรติ','รักษาสัมพันธภาพ']],
+hw:[['ขอบเขต',['เป็นเส้นแบ่ง','บอกสิ่งที่เรายอมรับได้','ทุกคนมีสิทธิ์ตั้ง']],['บล็อก',['เป็นปุ่มในแอป','ตัดการติดต่อ','ใช้กับคนที่คุกคาม']],['ซื่อสัตย์',['พูดความจริง','ไม่หลอกลวง','ทำให้คนไว้ใจ']]],
+vq:['พฤติกรรมเสี่ยงทางเพศ ป.6 สุขศึกษา','ภัยออนไลน์ สำหรับเด็ก']},
+
+{e:'🦟',t:'ป้องกันโรคและสร้างสมรรถภาพ',std:['พ 4.1'],h:4,
+hook:'โรคไข้เลือดออกติดต่อมาถึงเราได้อย่างไร?',
+obj:['แสดงพฤติกรรมป้องกันโรคที่พบบ่อยในชีวิตประจำวันได้','ทดสอบสมรรถภาพทางกายของตนเองได้','สร้างเสริมและปรับปรุงสมรรถภาพตามผลการทดสอบได้'],
+key:[['🦟','ไข้เลือดออก','มียุงลายเป็นพาหะ ป้องกันด้วย 3 เก็บ: เก็บบ้าน เก็บขยะ เก็บน้ำ และนอนในมุ้ง'],
+['🤧','ไข้หวัดใหญ่','ติดต่อทางละอองน้ำมูกน้ำลาย ป้องกันโดยล้างมือ ใส่หน้ากาก ฉีดวัคซีน ไม่ใช้แก้วร่วมกัน'],
+['🚰','โรคท้องร่วง','เกิดจากอาหารและน้ำไม่สะอาด ยึดหลัก "กินร้อน ช้อนกลาง ล้างมือ"'],
+['📊','ทดสอบสมรรถภาพ','เช่น ลุก–นั่ง 60 วินาที ดันพื้น นั่งงอตัวไปข้างหน้า ยืนยกเข่า 3 นาที เพื่อรู้จุดเด่นจุดด้อยของตนเอง'],
+['🏋️','พัฒนาสมรรถภาพ','เลือกกิจกรรมตามผลทดสอบ ฝึกสัปดาห์ละ 3–5 วัน เพิ่มความหนักทีละน้อย และบันทึกผล']],
+think:'บริเวณโรงเรียนของเรามีจุดใดที่อาจเป็นแหล่งเพาะพันธุ์ยุงลาย?',
+act:'บันทึกผลทดสอบสมรรถภาพของตนเอง และวางแผนฝึก 1 สัปดาห์',
+q:[['พาหะของโรคไข้เลือดออกคือข้อใด','ยุงลาย','แมลงวัน','หนู','แมว'],
+['มาตรการ 3 เก็บใช้ป้องกันโรคใด','ไข้เลือดออก','ฟันผุ','สายตาสั้น','กระดูกหัก'],
+['"กินร้อน ช้อนกลาง ล้างมือ" ป้องกันโรคใดได้ดีที่สุด','โรคทางเดินอาหาร เช่น ท้องร่วง','กระดูกหัก','สายตาสั้น','ผื่นแพ้แดด'],
+['ลุก–นั่ง 60 วินาที ใช้ทดสอบสิ่งใด','ความแข็งแรงและความอดทนของกล้ามเนื้อท้อง','ความอ่อนตัว','สายตา','ความสูง'],
+['การพัฒนาสมรรถภาพที่ดีควรทำอย่างไร','ฝึกสม่ำเสมอและเพิ่มความหนักทีละน้อย','ฝึกหนักมากวันเดียว','ฝึกเดือนละครั้ง','ไม่ต้องอบอุ่นร่างกาย']],
+tf:[['ยุงลายวางไข่ในน้ำนิ่งที่ขังอยู่',1],['ไข้หวัดใหญ่ติดต่อทางละอองน้ำมูกน้ำลาย',1],['ใช้แก้วน้ำร่วมกันช่วยลดการติดเชื้อ',0],['ผลทดสอบสมรรถภาพช่วยวางแผนการฝึกได้',1],['นั่งงอตัวไปข้างหน้าใช้ทดสอบความอ่อนตัว',1]],
+pr:[['ยุงลาย','ไข้เลือดออก'],['ช้อนกลาง','ป้องกันโรคติดต่อทางอาหาร'],['วัคซีน','สร้างภูมิคุ้มกัน'],['นั่งงอตัว','ความอ่อนตัว'],['ยืนยกเข่า 3 นาที','ความอดทนของหัวใจและปอด']],
+hw:[['มุ้ง',['ใช้ตอนนอน','เป็นตาข่าย','กันยุงกัด']],['วัคซีน',['ฉีดเข้าร่างกาย','สร้างภูมิคุ้มกัน','ป้องกันโรค']],['ช้อนกลาง',['วางในจานกับข้าว','ใช้ตักร่วมกัน','ป้องกันการติดเชื้อ']]],
+vq:['3 เก็บ ป้องกัน 3 โรค ไข้เลือดออก','ทดสอบสมรรถภาพทางกาย นักเรียนประถม']},
+
+{e:'🛡️',t:'ทักษะปฏิเสธสารเสพติด',std:['พ 5.1'],h:4,
+hook:'ทำไมวัยรุ่นบางคนจึงลองใช้สารเสพติด ทั้งที่รู้ว่าอันตราย?',
+obj:['วิเคราะห์สาเหตุและผลกระทบของการใช้สารเสพติดได้','แสดงทักษะการปฏิเสธเมื่อถูกชักชวนได้','วิเคราะห์อิทธิพลของสื่อต่อพฤติกรรมสุขภาพได้'],
+key:[['🧩','สาเหตุของการใช้สารเสพติด','อยากรู้อยากลอง ถูกเพื่อนชักชวน อยากเป็นที่ยอมรับ มีปัญหาครอบครัว หรือถูกหลอกลวง'],
+['💥','ผลกระทบ','ต่อตนเอง: สุขภาพทรุด การเรียนตก ต่อครอบครัว: เสียใจ สูญเสียเงิน ต่อสังคม: อาชญากรรม อุบัติเหตุ'],
+['✋','ปฏิเสธ 3 ขั้น','1) บอกปฏิเสธชัดเจน 2) ให้เหตุผลประกอบ 3) ต่อรองชวนทำอย่างอื่น ถ้ายังถูกตื๊อให้เดินออกมา'],
+['📺','สื่อกับพฤติกรรม','โฆษณาและคลิปบางชนิดทำให้การดื่ม สูบ หรือความรุนแรงดูเท่ ต้องคิดวิเคราะห์ก่อนเชื่อและทำตาม'],
+['📞','ขอความช่วยเหลือ','ปรึกษาครู ผู้ปกครอง สายด่วนยาเสพติด 1165 หรือสายด่วนสุขภาพจิต 1323']],
+think:'ถ้าเพื่อนสนิทชวนลอง โดยบอกว่า "ไม่ลองแปลว่าไม่ใช่เพื่อนกัน" เราจะตอบอย่างไร?',
+act:'เขียนบทพูดปฏิเสธ 3 ขั้น แล้วฝึกแสดงบทบาทสมมติกับเพื่อนในกลุ่ม',
+q:[['ขั้นแรกของทักษะการปฏิเสธคือข้อใด','บอกปฏิเสธอย่างชัดเจน','ยอมลองก่อน','วิ่งหนีทันที','ด่าเพื่อน'],
+['สาเหตุใดเป็นปัจจัยภายนอกของการใช้สารเสพติด','ถูกเพื่อนชักชวน','อยากรู้อยากลอง','ความเครียดของตนเอง','อยากเด่น'],
+['ผลกระทบของสารเสพติดต่อสังคมคือข้อใด','อาชญากรรมเพิ่มขึ้น','คนสุขภาพดีขึ้น','เศรษฐกิจดีขึ้น','อุบัติเหตุลดลง'],
+['เมื่อเห็นโฆษณาที่ทำให้การดื่มสุราดูเท่ ควรทำอย่างไร','คิดวิเคราะห์และไม่หลงเชื่อ','ลองทำตาม','แชร์ต่อ','ซื้อมาลอง'],
+['สายด่วนยาเสพติดคือเบอร์ใด','1165','191','1669','199']],
+tf:[['การปฏิเสธเพื่อนหมายถึงการเลิกเป็นเพื่อนกัน',0],['ความอยากรู้อยากลองเป็นสาเหตุหนึ่งของการใช้สารเสพติด',1],['สารเสพติดส่งผลต่อครอบครัวและสังคมด้วย',1],['ถ้าปฏิเสธแล้วยังถูกตื๊อ ควรเดินออกจากสถานการณ์นั้น',1],['ทุกสิ่งที่เห็นในโฆษณาเป็นความจริง',0]],
+pr:[['ปฏิเสธ','บอกไม่อย่างชัดเจน'],['ให้เหตุผล','อธิบายว่าทำไมไม่ทำ'],['ต่อรอง','ชวนทำกิจกรรมอื่น'],['1165','สายด่วนยาเสพติด'],['1323','สายด่วนสุขภาพจิต']],
+hw:[['ยาบ้า',['เป็นสารเสพติด','มีลักษณะเป็นเม็ด','ทำลายสมอง']],['ชักชวน',['พูดให้คนอื่นทำตาม','เพื่อนอาจทำ','ต้องรู้จักปฏิเสธ']],['สติ',['อยู่ในใจ','สารเสพติดทำให้ขาดหายไป','ช่วยให้คิดถูกทำถูก']]],
+vq:['ทักษะการปฏิเสธ สารเสพติด ป.6','โทษของยาเสพติด การ์ตูน']}
+];
+DATA.m1 = [
+{e:'🧠',t:'ระบบประสาทและระบบต่อมไร้ท่อ',std:['พ 1.1'],h:5,
+hook:'เมื่อเผลอจับแก้วร้อน มือเราชักกลับก่อนจะรู้สึกเจ็บ เพราะอะไร?',
+obj:['อธิบายความสำคัญของระบบประสาทและระบบต่อมไร้ท่อที่มีผลต่อสุขภาพได้','อธิบายวิธีดูแลรักษาระบบประสาทและระบบต่อมไร้ท่อได้','วางแผนดูแลตนเองให้เจริญเติบโตสมวัยได้'],
+key:[['🧠','ระบบประสาทส่วนกลาง','สมองและไขสันหลัง ควบคุมความคิด ความจำ อารมณ์ และการเคลื่อนไหว'],
+['⚡','ระบบประสาทส่วนปลาย','เส้นประสาทที่แยกจากสมองและไขสันหลัง รับความรู้สึกและส่งคำสั่งไปยังกล้ามเนื้อ รวมถึงปฏิกิริยารีเฟล็กซ์'],
+['🧪','ระบบต่อมไร้ท่อ','ต่อมใต้สมอง ไทรอยด์ หมวกไต ตับอ่อน และต่อมเพศ สร้างฮอร์โมนหลั่งเข้าสู่กระแสเลือดโดยตรง'],
+['📈','ฮอร์โมนกับวัยรุ่น','โกรทฮอร์โมนช่วยการเติบโต ฮอร์โมนเพศทำให้ร่างกายเปลี่ยนแปลงตามเพศ และมีผลต่ออารมณ์'],
+['🛌','ดูแลรักษา','นอนหลับ 8–10 ชั่วโมง จัดการความเครียด กินอาหารครบ 5 หมู่ ใช้เกลือเสริมไอโอดีน สวมหมวกกันน็อก ไม่ใช้สารเสพติด']],
+think:'พฤติกรรมใดในชีวิตประจำวันของวัยรุ่นที่ทำร้ายระบบประสาทมากที่สุด?',
+act:'วางแผนดูแลระบบประสาทและระบบต่อมไร้ท่อของตนเอง 7 วัน (นอน อาหาร ออกกำลังกาย จัดการอารมณ์)',
+q:[['อวัยวะใดอยู่ในระบบประสาทส่วนกลาง','สมองและไขสันหลัง','เส้นประสาทแขน','ต่อมไทรอยด์','หัวใจ'],
+['ต่อมใดควบคุมการทำงานของต่อมไร้ท่ออื่น ๆ','ต่อมใต้สมอง','ต่อมน้ำลาย','ต่อมเหงื่อ','ต่อมน้ำตา'],
+['การขาดไอโอดีนส่งผลต่อต่อมใด','ต่อมไทรอยด์','ต่อมหมวกไต','ตับอ่อน','ต่อมเพศ'],
+['ตับอ่อนสร้างฮอร์โมนใดควบคุมระดับน้ำตาลในเลือด','อินซูลิน','อะดรีนาลีน','โกรทฮอร์โมน','เอสโตรเจน'],
+['ข้อใดเป็นปฏิกิริยารีเฟล็กซ์','ชักมือหนีเมื่อจับของร้อน','อ่านหนังสือ','เขียนเรียงความ','คิดเลข']],
+tf:[['ต่อมไร้ท่อหลั่งฮอร์โมนเข้าสู่กระแสเลือดโดยตรง',1],['ต่อมหมวกไตสร้างอะดรีนาลีนเมื่อตื่นเต้นหรือตกใจ',1],['การนอนดึกเป็นประจำไม่มีผลต่อการเจริญเติบโต',0],['ไขสันหลังเป็นส่วนหนึ่งของระบบประสาทส่วนปลาย',0],['สารเสพติดทำลายเซลล์สมอง',1]],
+pr:[['ต่อมใต้สมอง','ควบคุมต่อมไร้ท่ออื่น'],['ต่อมไทรอยด์','ต้องใช้ไอโอดีน'],['ต่อมหมวกไต','อะดรีนาลีน'],['ตับอ่อน','อินซูลิน'],['ไขสันหลัง','ระบบประสาทส่วนกลาง']],
+hw:[['อินซูลิน',['เป็นฮอร์โมน','สร้างจากตับอ่อน','ควบคุมน้ำตาลในเลือด']],['ไอโอดีน',['มีในเกลือเสริม','ใช้สร้างฮอร์โมนไทรอยด์','ขาดแล้วเป็นคอพอก']],['รีเฟล็กซ์',['เกิดขึ้นเร็วมาก','ไม่ต้องคิดก่อน','ไขสันหลังสั่งการ']]],
+vq:['ระบบประสาท ม.1 สุขศึกษา','ระบบต่อมไร้ท่อ ม.1']},
+
+{e:'🎢',t:'ปรับตัวในวัยรุ่นและค่านิยมทางเพศ',std:['พ 2.1'],h:5,
+hook:'ช่วงนี้อารมณ์เราขึ้นลงง่ายกว่าตอนเด็กไหม? เพราะอะไร',
+obj:['อธิบายวิธีปรับตัวต่อการเปลี่ยนแปลงทางร่างกาย จิตใจ และอารมณ์ได้','อธิบายค่านิยมทางเพศที่เหมาะสมได้','แสดงทักษะการปฏิเสธเพื่อป้องกันตนเองจากการถูกล่วงละเมิดได้'],
+key:[['🎢','อารมณ์วัยรุ่น','ฮอร์โมนทำให้อารมณ์แปรปรวนง่าย อ่อนไหว อยากเป็นตัวของตัวเอง เป็นเรื่องปกติที่ฝึกจัดการได้'],
+['🧭','ปรับตัวอย่างเหมาะสม','ยอมรับการเปลี่ยนแปลง ดูแลความสะอาด ออกกำลังกาย ทำกิจกรรมสร้างสรรค์ และปรึกษาคนที่ไว้ใจ'],
+['🌈','ค่านิยมทางเพศ','เคารพความหลากหลายทางเพศ ให้เกียรติตนเองและผู้อื่น คบหาอย่างเปิดเผยในกลุ่มเพื่อน และให้ความสำคัญกับการเรียน'],
+['🛡️','ป้องกันการถูกล่วงละเมิด','หลีกเลี่ยงที่ลับตา ไม่ดื่มเครื่องดื่มจากคนแปลกหน้า ใช้ทักษะปฏิเสธ และแจ้งผู้ใหญ่หรือสายด่วน 1300'],
+['🤲','ความยินยอม','ทุกคนมีสิทธิ์ในร่างกายของตนเอง การกระทำใดต่อร่างกายผู้อื่นต้องได้รับความยินยอมที่ชัดเจน']],
+think:'ค่านิยมทางเพศแบบใดในสื่อโซเชียลที่อาจทำให้วัยรุ่นเข้าใจผิด?',
+act:'วิเคราะห์สถานการณ์เสี่ยง 3 สถานการณ์ และเขียนวิธีปฏิเสธหรือป้องกันตนเอง',
+q:[['สาเหตุที่วัยรุ่นอารมณ์แปรปรวนง่ายคือข้อใด','การเปลี่ยนแปลงของฮอร์โมน','กินข้าวมาก','อากาศร้อน','เรียนหนังสือ'],
+['ข้อใดเป็นการปรับตัวที่เหมาะสม','ทำกิจกรรมสร้างสรรค์และปรึกษาคนที่ไว้ใจ','เก็บตัวไม่พูดกับใคร','ใช้สารเสพติดคลายเครียด','ระบายอารมณ์ด้วยความรุนแรง'],
+['ข้อใดเป็นค่านิยมทางเพศที่เหมาะสม','คบหาอย่างเปิดเผยและให้เกียรติกัน','อยู่สองต่อสองในที่ลับตา','อวดเรื่องส่วนตัวในโซเชียล','ล้อเลียนเพศของผู้อื่น'],
+['ความยินยอม (consent) หมายถึงข้อใด','การตกลงอย่างเต็มใจและชัดเจน','การเงียบไม่ตอบ','การถูกบังคับ','การไม่ปฏิเสธเพราะกลัว'],
+['สายด่วนศูนย์ช่วยเหลือสังคมคือเบอร์ใด','1300','199','1669','1600']],
+tf:[['การเงียบไม่ตอบถือว่าเป็นการยินยอม',0],['อารมณ์แปรปรวนในวัยรุ่นเป็นเรื่องปกติที่ฝึกจัดการได้',1],['ควรเคารพความหลากหลายทางเพศ',1],['การไม่รับเครื่องดื่มจากคนแปลกหน้าช่วยป้องกันอันตราย',1],['การถูกล่วงละเมิดเป็นความผิดของผู้ถูกกระทำ',0]],
+pr:[['ฮอร์โมนเพศ','อารมณ์แปรปรวน'],['ความยินยอม','ตกลงอย่างเต็มใจ'],['1300','ศูนย์ช่วยเหลือสังคม'],['ที่ลับตา','สถานการณ์เสี่ยง'],['ค่านิยมที่ดี','ให้เกียรติตนเองและผู้อื่น']],
+hw:[['ยินยอม',['ต้องเต็มใจ','ต้องชัดเจน','ถอนคืนได้ทุกเมื่อ']],['ค่านิยม',['ความเชื่อที่คนในสังคมยึดถือ','มีทั้งดีและไม่ดี','ส่งผลต่อพฤติกรรม']],['วัยรุ่น',['อายุประมาณ 10–19 ปี','ร่างกายเปลี่ยนแปลงมาก','อารมณ์อ่อนไหว']]],
+vq:['การปรับตัววัยรุ่น ม.1 สุขศึกษา','ความยินยอม consent วัยรุ่น']},
+
+{e:'🥗',t:'โภชนาการและการควบคุมน้ำหนัก',std:['พ 4.1'],h:5,
+hook:'อาหารเช้าแบบไหนที่ทำให้เรียนได้ดีทั้งวัน?',
+obj:['เลือกกินอาหารที่เหมาะสมกับวัยได้','วิเคราะห์ปัญหาที่เกิดจากภาวะโภชนาการที่มีผลต่อสุขภาพได้','ควบคุมน้ำหนักของตนเองอย่างปลอดภัยได้'],
+key:[['🏳️','ธงโภชนาการ','ฐานกว้างคือข้าวแป้ง (กินมาก) รองลงมาคือผักและผลไม้ เนื้อสัตว์และนม ส่วนยอดคือน้ำมัน น้ำตาล เกลือ (กินน้อย)'],
+['📜','โภชนบัญญัติ 9 ประการ','แนวทางกินอาหารของคนไทย เช่น กินครบ 5 หมู่ กินผักผลไม้เป็นประจำ ลดหวาน มัน เค็ม งดเครื่องดื่มแอลกอฮอล์'],
+['⚖️','ภาวะทุพโภชนาการ','มีทั้งขาดสารอาหาร (ผอม เตี้ย โลหิตจาง) และโภชนาการเกิน (อ้วน) ซึ่งเสี่ยงโรคไม่ติดต่อเรื้อรัง'],
+['📏','ดัชนีมวลกาย (BMI)','น้ำหนัก (กก.) ÷ ส่วนสูง (ม.)² สำหรับวัยรุ่นต้องแปลผลด้วยกราฟเกณฑ์ตามเพศและอายุ'],
+['🍎','ควบคุมน้ำหนักอย่างปลอดภัย','กินครบมื้อ ไม่อดอาหาร ลดของหวานและของทอด เคลื่อนไหววันละ 60 นาที และนอนให้พอ']],
+think:'ทำไมการอดอาหารเพื่อลดน้ำหนักจึงไม่ใช่วิธีที่ดีสำหรับวัยรุ่น?',
+act:'จัดรายการอาหาร 1 วัน (3 มื้อ + อาหารว่าง) ให้เหมาะกับวัยตามธงโภชนาการ',
+q:[['ฐานของธงโภชนาการคืออาหารกลุ่มใด','ข้าว แป้ง','น้ำมัน','น้ำตาล','เนื้อสัตว์'],
+['สูตรดัชนีมวลกาย (BMI) คือข้อใด','น้ำหนัก ÷ ส่วนสูง(ม.)²','ส่วนสูง ÷ น้ำหนัก','น้ำหนัก × ส่วนสูง','อายุ ÷ น้ำหนัก'],
+['ภาวะใดเกิดจากการขาดธาตุเหล็ก','โลหิตจาง','คอพอก','เหน็บชา','ลักปิดลักเปิด'],
+['วิธีควบคุมน้ำหนักที่เหมาะสมกับวัยรุ่นคือข้อใด','กินครบมื้อ ลดหวานมัน และออกกำลังกาย','อดอาหารเช้า','กินยาลดความอ้วน','ดื่มแต่น้ำ'],
+['ยอดธงโภชนาการแนะนำให้กินอย่างไร','กินแต่น้อยเท่าที่จำเป็น','กินมากที่สุด','กินทุกมื้อมาก ๆ','ห้ามกินเด็ดขาด']],
+tf:[['ภาวะทุพโภชนาการมีทั้งขาดและเกิน',1],['ยาลดความอ้วนเป็นทางลัดที่ปลอดภัยสำหรับวัยรุ่น',0],['ขาดไอโอดีนทำให้เป็นคอพอก',1],['วัยรุ่นควรกินอาหารเช้าทุกวัน',1],['BMI ของวัยรุ่นแปลผลแบบเดียวกับผู้ใหญ่ทุกประการ',0]],
+pr:[['ธาตุเหล็ก','ป้องกันโลหิตจาง'],['ไอโอดีน','ป้องกันคอพอก'],['วิตามินบี 1','ป้องกันเหน็บชา'],['วิตามินซี','ป้องกันลักปิดลักเปิด'],['แคลเซียม','กระดูกและฟัน']],
+hw:[['ธงโภชนาการ',['รูปร่างคล้ายธงคว่ำ','แบ่งเป็นชั้น','บอกสัดส่วนอาหาร']],['โลหิตจาง',['ขาดธาตุเหล็ก','ซีด เหนื่อยง่าย','กินตับ ผักใบเขียวช่วยได้']],['BMI',['ตัวย่อภาษาอังกฤษ','ใช้น้ำหนักและส่วนสูง','ประเมินภาวะโภชนาการ']]],
+vq:['ธงโภชนาการ โภชนบัญญัติ 9 ประการ','ภาวะทุพโภชนาการ ม.1']},
+
+{e:'🚭',t:'สารเสพติดและการชักชวนให้เลิก',std:['พ 5.1'],h:5,
+hook:'สังเกตได้อย่างไรว่าคนใกล้ตัวอาจกำลังใช้สารเสพติด?',
+obj:['อธิบายลักษณะอาการของผู้ติดสารเสพติดและการป้องกันได้','อธิบายความสัมพันธ์ของสารเสพติดกับการเกิดโรคและอุบัติเหตุได้','แสดงวิธีชักชวนผู้อื่นให้ลด ละ เลิกสารเสพติดได้'],
+key:[['🧪','ประเภทสารเสพติด','กดประสาท (เฮโรอีน สารระเหย) กระตุ้นประสาท (ยาบ้า ไอซ์ นิโคติน) หลอนประสาท (LSD) และออกฤทธิ์ผสมผสาน (กัญชา)'],
+['🔎','อาการผู้ติดสารเสพติด','ร่างกายทรุดโทรม น้ำหนักลด ตาแดง อารมณ์ฉุนเฉียว แยกตัว โกหกบ่อย ขาดเรียน และขาดความรับผิดชอบ'],
+['🚑','สารเสพติดกับโรคและอุบัติเหตุ','ทำลายสมอง ตับ ปอด เสี่ยงติดเชื้อจากการใช้เข็มร่วมกัน และขาดสติจนเกิดอุบัติเหตุจราจร'],
+['🗣️','ชวนลด ละ เลิก','ให้ข้อมูลผลเสีย ชี้ข้อดีของการเลิก ให้กำลังใจ ชวนทำกิจกรรมทดแทน และพาไปขอคำปรึกษา'],
+['🛡️','ป้องกันตนเอง','รู้เท่าทันการชักชวน ใช้ทักษะปฏิเสธ เลือกคบเพื่อน และใช้เวลาว่างอย่างสร้างสรรค์']],
+think:'ถ้าเพื่อนสนิทเริ่มสูบบุหรี่ไฟฟ้า เราจะชวนให้เลิกอย่างไรโดยไม่เสียเพื่อน?',
+act:'เขียนบทสนทนาชักชวนเพื่อนให้ลด ละ เลิก โดยใช้เทคนิคอย่างน้อย 3 ข้อ',
+q:[['ยาบ้าจัดเป็นสารเสพติดประเภทใด','กระตุ้นประสาท','กดประสาท','หลอนประสาท','ไม่ใช่สารเสพติด'],
+['สารระเหยจัดเป็นสารเสพติดประเภทใด','กดประสาท','กระตุ้นประสาท','หลอนประสาท','ผสมผสาน'],
+['ข้อใดเป็นอาการของผู้ติดสารเสพติด','อารมณ์ฉุนเฉียว แยกตัว ร่างกายทรุดโทรม','ร่าเริง สุขภาพดี','ขยันเรียน','นอนหลับเป็นเวลา'],
+['การชวนเพื่อนเลิกสารเสพติดควรเริ่มอย่างไร','ให้ข้อมูลและให้กำลังใจ','ประจานให้อาย','ไม่คบอีกเลย','โพสต์บอกทุกคนในโซเชียล'],
+['สารเสพติดสัมพันธ์กับอุบัติเหตุอย่างไร','ทำให้ขาดสติ ตัดสินใจผิดพลาด','ทำให้ขับรถเก่งขึ้น','ทำให้ตาไวขึ้น','ไม่มีความสัมพันธ์']],
+tf:[['นิโคตินในบุหรี่เป็นสารกระตุ้นประสาท',1],['ผู้ติดสารเสพติดเป็นผู้ป่วยที่ควรได้รับการบำบัด',1],['ลองครั้งเดียวไม่มีทางติด',0],['การใช้เข็มฉีดยาร่วมกันเสี่ยงติดเชื้อ HIV',1],['การใช้เวลาว่างอย่างสร้างสรรค์ช่วยป้องกันสารเสพติด',1]],
+pr:[['กดประสาท','เฮโรอีน สารระเหย'],['กระตุ้นประสาท','ยาบ้า ไอซ์'],['หลอนประสาท','LSD'],['ผสมผสาน','กัญชา'],['1165','สายด่วนยาเสพติด']],
+hw:[['ไอซ์',['เป็นผลึกใส','กระตุ้นประสาทรุนแรง','ทำให้หวาดระแวง']],['บำบัด',['การรักษา','ช่วยให้เลิกได้','ผู้ติดสารเสพติดคือผู้ป่วย']],['สารระเหย',['เช่น กาว ทินเนอร์','ใช้วิธีสูดดม','กดประสาทและทำลายสมอง']]],
+vq:['ประเภทของสารเสพติด ม.1','การชักชวนเพื่อนให้เลิกสารเสพติด']}
+];
+
+DATA.m2 = [
+{e:'🌱',t:'พัฒนาการวัยรุ่น',std:['พ 1.1'],h:5,
+hook:'ลองเทียบตัวเองตอน ป.4 กับตอนนี้ เปลี่ยนไปกี่ด้าน?',
+obj:['อธิบายการเปลี่ยนแปลงด้านร่างกาย จิตใจ อารมณ์ สังคม และสติปัญญาในวัยรุ่นได้','ระบุปัจจัยที่มีผลกระทบต่อการเจริญเติบโตและพัฒนาการในวัยรุ่นได้','เสนอแนวทางพัฒนาตนเองได้'],
+key:[['💪','ด้านร่างกาย','สูงและน้ำหนักเพิ่มเร็ว ชายเสียงแตก มีหนวด หญิงมีประจำเดือน สะโพกผาย และอาจมีสิวและกลิ่นกาย'],
+['💭','ด้านจิตใจและอารมณ์','อารมณ์อ่อนไหว เปลี่ยนแปลงง่าย สนใจรูปลักษณ์ ต้องการความเป็นตัวของตัวเองและการยอมรับ'],
+['👥','ด้านสังคม','ให้ความสำคัญกับกลุ่มเพื่อนมากขึ้น เริ่มสนใจผู้ที่ตนชอบ และอยากมีบทบาทในสังคม'],
+['🧠','ด้านสติปัญญา','คิดเชิงนามธรรมได้ดีขึ้น มีเหตุผล วางแผนอนาคต แต่ยังอาจตัดสินใจตามอารมณ์'],
+['🧬','ปัจจัยที่มีผลต่อพัฒนาการ','พันธุกรรม (เช่น ความสูง สีผิว) และสิ่งแวดล้อม (อาหาร ครอบครัว เพื่อน สื่อ การออกกำลังกาย)']],
+think:'ปัจจัยใดในชีวิตของเราที่ส่งผลต่อพัฒนาการมากที่สุด และเราปรับได้หรือไม่?',
+act:'ทำแผนภาพ 4 ด้าน "การเปลี่ยนแปลงของฉัน" และตั้งเป้าหมายพัฒนาตนเอง 1 ข้อ',
+q:[['ข้อใดเป็นการเปลี่ยนแปลงด้านสังคมของวัยรุ่น','ให้ความสำคัญกับกลุ่มเพื่อนมากขึ้น','เสียงแตก','มีสิว','สูงขึ้น'],
+['ข้อใดเป็นปัจจัยด้านพันธุกรรม','ความสูงที่ได้จากพ่อแม่','อาหารที่กิน','การออกกำลังกาย','สื่อที่ดู'],
+['การคิดเชิงนามธรรมเป็นพัฒนาการด้านใด','สติปัญญา','ร่างกาย','สังคม','อารมณ์'],
+['ข้อใดเป็นการเปลี่ยนแปลงด้านอารมณ์','อ่อนไหวและเปลี่ยนแปลงง่าย','มีหนวด','สะโพกผาย','กล้ามเนื้อเพิ่มขึ้น'],
+['ปัจจัยด้านสิ่งแวดล้อมที่ส่งเสริมพัฒนาการคือข้อใด','ครอบครัวอบอุ่นและอาหารที่ดี','สีผิว','กรุ๊ปเลือด','รูปหน้า']],
+tf:[['วัยรุ่นต้องการการยอมรับจากกลุ่มเพื่อน',1],['พันธุกรรมเป็นปัจจัยเดียวที่กำหนดพัฒนาการ',0],['สื่อเป็นปัจจัยด้านสิ่งแวดล้อม',1],['วัยรุ่นตัดสินใจด้วยเหตุผลเสมอ ไม่เคยใช้อารมณ์',0],['การนอนหลับเพียงพอส่งเสริมการเจริญเติบโต',1]],
+pr:[['ด้านร่างกาย','เสียงแตก มีประจำเดือน'],['ด้านอารมณ์','อ่อนไหวง่าย'],['ด้านสังคม','ให้ความสำคัญกับเพื่อน'],['ด้านสติปัญญา','คิดเชิงนามธรรม'],['พันธุกรรม','ลักษณะจากพ่อแม่']],
+hw:[['พันธุกรรม',['ถ่ายทอดจากพ่อแม่','กำหนดสีผิว กรุ๊ปเลือด','เปลี่ยนแปลงไม่ได้']],['สิว',['ขึ้นบนใบหน้า','เกี่ยวข้องกับฮอร์โมน','ไม่ควรบีบ']],['กลุ่มเพื่อน',['วัยรุ่นให้ความสำคัญ','มีอิทธิพลต่อพฤติกรรม','ควรเลือกคบ']]],
+vq:['พัฒนาการวัยรุ่น ม.2 สุขศึกษา','การเปลี่ยนแปลงในวัยรุ่น DLTV']},
+
+{e:'🛡️',t:'ป้องกันโรคติดต่อทางเพศสัมพันธ์และการตั้งครรภ์',std:['พ 2.1'],h:5,
+hook:'ทำไมวัยรุ่นบางคนตัดสินใจมีเพศสัมพันธ์ทั้งที่ยังไม่พร้อม?',
+obj:['วิเคราะห์ปัจจัยที่มีผลต่อพฤติกรรมทางเพศได้','วิเคราะห์ปัญหาและผลกระทบจากการมีเพศสัมพันธ์ในวัยเรียนได้','อธิบายวิธีป้องกันโรคติดต่อทางเพศสัมพันธ์ เอดส์ และการตั้งครรภ์ไม่พร้อมได้'],
+key:[['🧩','ปัจจัยต่อพฤติกรรมทางเพศ','ฮอร์โมน ความอยากรู้อยากลอง แรงกดดันจากเพื่อนหรือคนรัก สื่อ แอลกอฮอล์ และการขาดที่ปรึกษา'],
+['📉','ผลกระทบในวัยเรียน','ตั้งครรภ์ไม่พร้อม เสี่ยงต่อการเรียน ความเครียด ปัญหาครอบครัว และติดโรคติดต่อทางเพศสัมพันธ์'],
+['🦠','โรคติดต่อทางเพศสัมพันธ์','เช่น ซิฟิลิส หนองใน เริม หูดหงอนไก่ และ HIV บางโรคไม่มีอาการ ต้องตรวจจึงรู้'],
+['🛡️','วิธีป้องกัน','ชะลอการมีเพศสัมพันธ์ ปฏิเสธเมื่อไม่พร้อม ใช้ถุงยางอนามัยทุกครั้ง ไม่ใช้เข็มร่วมกัน และตรวจสุขภาพ'],
+['🏥','แหล่งช่วยเหลือ','คลินิกวัยรุ่นในโรงพยาบาลใกล้บ้าน ครูที่ไว้ใจ และสายด่วน 1663 (ปรึกษาเอดส์และท้องไม่พร้อม)']],
+think:'ถ้าคนรักบอกว่า "ถ้ารักกันจริงต้องยอม" เราจะสื่อสารอย่างไรเพื่อรักษาความสัมพันธ์และป้องกันตนเอง?',
+act:'วิเคราะห์กรณีศึกษา: ระบุปัจจัยเสี่ยง ผลกระทบ และแนวทางป้องกัน',
+q:[['ข้อใดเป็นปัจจัยภายนอกที่มีผลต่อพฤติกรรมทางเพศ','สื่อและแรงกดดันจากเพื่อน','ฮอร์โมน','ความอยากรู้','อารมณ์'],
+['วิธีใดป้องกันโรคติดต่อทางเพศสัมพันธ์ได้ดีที่สุดเมื่อมีเพศสัมพันธ์','ใช้ถุงยางอนามัยทุกครั้ง','อาบน้ำหลังมีเพศสัมพันธ์','กินยาแก้อักเสบ','ไม่มีวิธีป้องกัน'],
+['สายด่วนปรึกษาเอดส์และท้องไม่พร้อมคือเบอร์ใด','1663','1669','191','1600'],
+['ข้อใดถูกต้องเกี่ยวกับโรคติดต่อทางเพศสัมพันธ์','บางโรคไม่มีอาการ ต้องตรวจจึงรู้','ดูจากภายนอกรู้ได้ทุกครั้ง','หายเองทุกโรค','ติดได้จากการจับมือ'],
+['ข้อใดเป็นการสื่อสารปฏิเสธที่ดีกับคนรัก','บอกความรู้สึกและขอบเขตอย่างชัดเจน','ยอมทำตามเพื่อไม่ให้เลิกกัน','เงียบ','หนีไม่พูดอีก']],
+tf:[['HIV ไม่ติดต่อจากการกินข้าวร่วมกัน',1],['ถุงยางอนามัยช่วยป้องกันทั้งการตั้งครรภ์และโรค',1],['รักกันจริงต้องยอมทุกอย่าง',0],['แอลกอฮอล์เพิ่มความเสี่ยงต่อพฤติกรรมทางเพศที่ไม่ปลอดภัย',1],['วัยรุ่นขอคำปรึกษาที่คลินิกวัยรุ่นได้',1]],
+pr:[['HIV','เชื้อก่อโรคเอดส์'],['ถุงยางอนามัย','ป้องกันโรคและการตั้งครรภ์'],['1663','ปรึกษาเอดส์และท้องไม่พร้อม'],['ชะลอ','รอจนกว่าจะพร้อม'],['คลินิกวัยรุ่น','บริการที่เป็นมิตรกับวัยรุ่น']],
+hw:[['ซิฟิลิส',['เป็นโรคติดต่อทางเพศสัมพันธ์','เกิดจากเชื้อแบคทีเรีย','รักษาได้ถ้าพบแพทย์เร็ว']],['ถุงยางอนามัย',['ทำจากยาง','ใช้ครั้งเดียวทิ้ง','ป้องกันได้สองอย่าง']],['เอดส์',['เกิดจากเชื้อ HIV','ภูมิคุ้มกันบกพร่อง','ควบคุมได้ด้วยยาต้านไวรัส']]],
+vq:['โรคติดต่อทางเพศสัมพันธ์ ม.2','ท้องไม่พร้อม วัยรุ่น การป้องกัน']},
+
+{e:'🏥',t:'เลือกใช้บริการสุขภาพอย่างฉลาด',std:['พ 4.1'],h:5,
+hook:'เวลาเจ็บป่วยเล็กน้อย ควรไปที่ไหนก่อน: ร้านยา คลินิก รพ.สต. หรือโรงพยาบาลใหญ่?',
+obj:['เลือกใช้บริการทางสุขภาพอย่างมีเหตุผลได้','ตรวจสอบผลิตภัณฑ์สุขภาพและใช้สิทธิผู้บริโภคได้','วิเคราะห์ความเสี่ยงของโรคไม่ติดต่อเรื้อรังได้'],
+key:[['🏥','ประเภทบริการสุขภาพ','รพ.สต. คลินิก ร้านยาที่มีเภสัชกร โรงพยาบาลรัฐและเอกชน เลือกตามอาการ ความสะดวก และค่าใช้จ่าย'],
+['🧾','สิทธิการรักษา','บัตรทอง (หลักประกันสุขภาพถ้วนหน้า) ใช้ที่หน่วยบริการที่ลงทะเบียนไว้ ส่วนกรณีฉุกเฉินวิกฤตเข้ารักษาโรงพยาบาลที่ใกล้ที่สุดได้'],
+['🔍','เลือกผลิตภัณฑ์สุขภาพ','ตรวจเลข อย. ได้ที่เว็บไซต์หรือแอปของ อย. ระวังโฆษณาเกินจริง เช่น "ขาวใน 3 วัน" "ลด 10 กก. ใน 1 สัปดาห์"'],
+['⚖️','สิทธิผู้บริโภค','มีสิทธิได้รับข้อมูลจริง เลือกซื้ออย่างอิสระ ได้รับความปลอดภัย และร้องเรียนได้ที่ สคบ. 1166 หรือ อย. 1556'],
+['🫀','โรคไม่ติดต่อเรื้อรัง (NCDs)','เช่น เบาหวาน ความดันโลหิตสูง โรคหัวใจ เกี่ยวข้องกับการกินหวาน มัน เค็ม ไม่ออกกำลังกาย สูบบุหรี่ และดื่มสุรา']],
+think:'ถ้าเห็นโฆษณาอาหารเสริมในโซเชียลที่มีรีวิวเยอะมาก จะตรวจสอบอย่างไรก่อนซื้อ?',
+act:'ตรวจสอบฉลากผลิตภัณฑ์สุขภาพ 1 ชิ้น และประเมินความน่าเชื่อถือของโฆษณา',
+q:[['เมื่อเจ็บป่วยเล็กน้อย บริการใดเหมาะสมที่สุด','รพ.สต. หรือร้านยาที่มีเภสัชกร','ห้องฉุกเฉินโรงพยาบาลใหญ่','ไม่ต้องรักษาเลย','ถามในโซเชียล'],
+['หน่วยงานใดรับเรื่องร้องเรียนของผู้บริโภค','สคบ.','กรมอุตุนิยมวิทยา','การไฟฟ้า','ไปรษณีย์'],
+['ข้อความโฆษณาใดน่าสงสัยว่าเกินจริง','"ลด 10 กก. ใน 1 สัปดาห์"','"ปรึกษาแพทย์ก่อนใช้"','"ควรกินอาหารให้ครบ 5 หมู่"','"เก็บในที่แห้งและเย็น"'],
+['โรคใดเป็นโรคไม่ติดต่อเรื้อรัง','เบาหวาน','ไข้หวัด','วัณโรค','ไข้เลือดออก'],
+['ตรวจสอบเลข อย. ได้จากที่ใด','เว็บไซต์หรือแอปของ อย.','คำบอกเล่าของผู้ขาย','รีวิวในโซเชียล','สีของบรรจุภัณฑ์']],
+tf:[['กรณีฉุกเฉินวิกฤต ผู้ป่วยเข้ารักษาโรงพยาบาลที่ใกล้ที่สุดได้',1],['รีวิวเยอะแปลว่าผลิตภัณฑ์ปลอดภัยแน่นอน',0],['โรคความดันโลหิตสูงสัมพันธ์กับการกินเค็ม',1],['ผู้บริโภคมีสิทธิร้องเรียนเมื่อได้รับความเสียหาย',1],['ทุกโฆษณาที่มีดาราดังเป็นความจริง',0]],
+pr:[['1556','สายด่วน อย.'],['1166','สายด่วน สคบ.'],['รพ.สต.','บริการสุขภาพใกล้บ้าน'],['เบาหวาน','โรคไม่ติดต่อเรื้อรัง'],['บัตรทอง','หลักประกันสุขภาพถ้วนหน้า']],
+hw:[['เภสัชกร',['ทำงานในร้านยา','ผู้เชี่ยวชาญเรื่องยา','ให้คำแนะนำการใช้ยา']],['NCDs',['ตัวย่อภาษาอังกฤษ','โรคไม่ติดต่อ','เกี่ยวข้องกับพฤติกรรม']],['สคบ.',['หน่วยงานรัฐ','คุ้มครองผู้บริโภค','สายด่วน 1166']]],
+vq:['การเลือกใช้บริการสุขภาพ ม.2','ตรวจสอบเลข อย. ผลิตภัณฑ์']},
+
+{e:'⛑️',t:'แอลกอฮอล์ อุบัติเหตุ และการเคลื่อนย้ายผู้ป่วย',std:['พ 5.1'],h:5,
+hook:'ทำไมคนดื่มสุราแล้วขับรถจึงเกิดอุบัติเหตุบ่อย?',
+obj:['วิเคราะห์ผลของเครื่องดื่มแอลกอฮอล์ต่อสุขภาพและการเกิดอุบัติเหตุได้','แสดงวิธีปฐมพยาบาลเบื้องต้นได้','แสดงวิธีเคลื่อนย้ายผู้ป่วยอย่างปลอดภัยได้'],
+key:[['🍺','แอลกอฮอล์กับร่างกาย','กดประสาท ทำให้การตัดสินใจและการตอบสนองช้าลง ระยะยาวทำลายตับ สมอง หัวใจ และระบบทางเดินอาหาร'],
+['🚗','แอลกอฮอล์กับอุบัติเหตุ','ผู้ขับขี่ที่ดื่มจะมองเห็นแคบลง กะระยะผิด ง่วง และประมาท กฎหมายห้ามขายสุราแก่ผู้มีอายุต่ำกว่า 20 ปี'],
+['🩹','หลักการปฐมพยาบาล','ประเมินความปลอดภัยของที่เกิดเหตุ ตรวจการรู้สึกตัวและการหายใจ โทร 1669 แล้วช่วยตามอาการ'],
+['🦴','กระดูกหักและข้อเคล็ด','ห้ามดึงหรือดัดกระดูก ใช้วัสดุแข็งดามให้ส่วนที่บาดเจ็บอยู่นิ่ง ประคบเย็น และนำส่งโรงพยาบาล'],
+['🚑','เคลื่อนย้ายผู้ป่วย','เคลื่อนย้ายเมื่อจำเป็นเท่านั้น เช่น จุดเกิดเหตุอันตราย ใช้วิธีพยุงเดิน อุ้ม หรือใช้เปล ระวังคอและหลังผู้บาดเจ็บ']],
+think:'ถ้าพบผู้บาดเจ็บจากรถล้มกลางถนน เราควรทำอะไรเป็นลำดับแรก?',
+act:'ฝึกดามแขนด้วยวัสดุใกล้ตัวเป็นกลุ่ม และบันทึกขั้นตอนพร้อมภาพประกอบ',
+q:[['แอลกอฮอล์ออกฤทธิ์ต่อระบบประสาทอย่างไร','กดประสาท','กระตุ้นให้ตื่นตัว','ไม่มีผล','ทำให้ตาไว'],
+['กฎหมายห้ามขายสุราแก่ผู้มีอายุต่ำกว่ากี่ปี','20 ปี','15 ปี','12 ปี','25 ปี'],
+['สิ่งแรกที่ต้องทำเมื่อพบผู้บาดเจ็บคือข้อใด','ประเมินความปลอดภัยของที่เกิดเหตุ','รีบดึงผู้ป่วยออกมาทันที','ถ่ายคลิป','ให้น้ำดื่ม'],
+['ปฐมพยาบาลกระดูกหักควรทำอย่างไร','ดามให้อยู่นิ่งและนำส่งโรงพยาบาล','ดึงกระดูกให้เข้าที่','นวดแรง ๆ','ให้เดินไปเอง'],
+['ควรเคลื่อนย้ายผู้บาดเจ็บเมื่อใด','เมื่อจำเป็น เช่น จุดนั้นอันตราย','ทุกครั้งทันที','ไม่ต้องเคลื่อนย้ายเลย','เมื่อผู้บาดเจ็บหลับ']],
+tf:[['ดื่มสุราแล้วขับรถทำให้ตอบสนองช้าลง',1],['ควรดัดกระดูกที่หักให้ตรงก่อนส่งโรงพยาบาล',0],['1669 คือหมายเลขแจ้งเหตุเจ็บป่วยฉุกเฉิน',1],['ผู้บาดเจ็บที่คอและหลังต้องระวังการเคลื่อนย้ายเป็นพิเศษ',1],['แอลกอฮอล์ช่วยให้ร่างกายแข็งแรง',0]],
+pr:[['ดาม','ให้ส่วนที่หักอยู่นิ่ง'],['ประคบเย็น','ลดบวมช่วงแรก'],['เปลสนาม','เคลื่อนย้ายผู้ป่วย'],['1669','แจ้งเหตุฉุกเฉิน'],['แอลกอฮอล์','กดประสาท']],
+hw:[['เฝือก',['ใช้กับกระดูกหัก','ทำให้อยู่นิ่ง','ไม้บรรทัดใช้แทนได้ชั่วคราว']],['เมาแล้วขับ',['ผิดกฎหมาย','เสี่ยงอุบัติเหตุ','ตำรวจตรวจด้วยเครื่องเป่า']],['เปล',['ใช้หามผู้ป่วย','ต้องใช้หลายคน','ทำจากไม้กับผ้าได้']]],
+vq:['การเคลื่อนย้ายผู้ป่วย ม.2','ปฐมพยาบาลกระดูกหัก การดาม']}
+];
+
+DATA.m3 = [
+{e:'🔭',t:'วัยรุ่นกับสื่อและความคาดหวังของสังคม',std:['พ 1.1'],h:5,
+hook:'โฆษณา "ขาวใสใน 7 วัน" ส่งผลต่อความคิดของวัยรุ่นอย่างไร?',
+obj:['อธิบายการเปลี่ยนแปลงด้านต่าง ๆ ในแต่ละช่วงของชีวิตได้','วิเคราะห์อิทธิพลและความคาดหวังของสังคมต่อวัยรุ่นได้','วิเคราะห์สื่อโฆษณาที่มีอิทธิพลต่อการเจริญเติบโตของวัยรุ่นได้'],
+key:[['⏳','การเปลี่ยนแปลงแต่ละช่วงวัย','วัยทารก วัยเด็ก วัยรุ่น วัยผู้ใหญ่ และวัยสูงอายุ แต่ละวัยเปลี่ยนแปลงทั้งร่างกาย จิตใจ อารมณ์ สังคม และสติปัญญา'],
+['👀','ความคาดหวังของสังคม','สังคมคาดหวังให้วัยรุ่นรับผิดชอบ ตั้งใจเรียน มีมารยาท ความคาดหวังที่สูงเกินไปอาจทำให้เครียด'],
+['📱','สื่อโฆษณากับวัยรุ่น','สื่อสร้างมาตรฐานความงามที่ไม่จริงและกระตุ้นการบริโภค ต้องรู้เท่าทัน: ใครสร้าง เพื่ออะไร จริงหรือไม่'],
+['🧭','พัฒนาตนเองสมวัย','ตั้งเป้าหมาย ดูแลสุขภาพ บริหารเวลา และเลือกรับสื่ออย่างมีวิจารณญาณ']],
+think:'สื่อโซเชียลที่เราดูบ่อยที่สุดทำให้เรารู้สึกต่อตัวเองอย่างไร?',
+act:'วิเคราะห์โฆษณา 1 ชิ้น: ใครสร้าง เพื่ออะไร ใช้เทคนิคใด จริงหรือไม่ และเราควรทำอย่างไร',
+q:[['วัยใดเปลี่ยนแปลงทางร่างกายรวดเร็วที่สุดรองจากวัยทารก','วัยรุ่น','วัยผู้ใหญ่','วัยสูงอายุ','วัยกลางคน'],
+['คำถามใดช่วยให้รู้เท่าทันสื่อ','ใครสร้างสื่อนี้และเพื่ออะไร','สื่อนี้มีคนกดไลก์กี่คน','ใครเป็นดาราในโฆษณา','สื่อนี้สีสวยไหม'],
+['ผลกระทบของความคาดหวังที่สูงเกินไปคือข้อใด','เกิดความเครียด','สุขภาพดีขึ้นทันที','มีเพื่อนมากขึ้น','ไม่มีผลใด'],
+['ข้อใดเป็นการพัฒนาตนเองสมวัย','ตั้งเป้าหมายและบริหารเวลา','ทำตามกระแสทุกอย่าง','ซื้อสินค้าตามรีวิว','นอนดึกเล่นเกม'],
+['ข้อความโฆษณาใดน่าสงสัยมากที่สุด','"สูงขึ้น 10 ซม. ใน 1 เดือน"','"ควรออกกำลังกายสม่ำเสมอ"','"ปรึกษาแพทย์ก่อนใช้"','"กินอาหารครบ 5 หมู่"']],
+tf:[['สื่อโฆษณาทุกชิ้นนำเสนอความจริงทั้งหมด',0],['ความคาดหวังของสังคมมีทั้งด้านบวกและด้านลบ',1],['ภาพคนในโฆษณามักผ่านการตกแต่ง',1],['วัยสูงอายุไม่มีการเปลี่ยนแปลงใด ๆ',0],['การเลือกรับสื่ออย่างมีวิจารณญาณช่วยปกป้องสุขภาพจิต',1]],
+pr:[['วัยทารก','เติบโตเร็วที่สุด'],['วัยรุ่น','ฮอร์โมนเพศเปลี่ยนแปลง'],['วัยสูงอายุ','ร่างกายเสื่อมถอย'],['รู้เท่าทันสื่อ','ตั้งคำถามก่อนเชื่อ'],['ความคาดหวัง','สิ่งที่สังคมต้องการจากเรา']],
+hw:[['โฆษณา',['ต้องการขายของ','มีอยู่ทุกที่','ต้องรู้เท่าทัน']],['วิจารณญาณ',['การคิดอย่างรอบคอบ','ไม่เชื่อทันที','ใช้กับการรับสื่อ']],['อินฟลูเอนเซอร์',['คนมีผู้ติดตามมาก','รีวิวสินค้า','อาจได้รับค่าจ้าง']]],
+vq:['การรู้เท่าทันสื่อ วัยรุ่น','พัฒนาการแต่ละช่วงวัย ม.3']},
+
+{e:'🗣️',t:'สื่อสารสร้างสัมพันธภาพและแก้ความขัดแย้ง',std:['พ 2.1'],h:5,
+hook:'เราทะเลาะกับคนในบ้านเรื่องอะไรบ่อยที่สุด และจบลงอย่างไร?',
+obj:['วิเคราะห์ปัจจัยที่มีอิทธิพลต่อเจตคติในเรื่องเพศได้','วิเคราะห์สาเหตุและเสนอแนวทางแก้ไขความขัดแย้งในครอบครัวได้','ใช้ทักษะการสื่อสาร การต่อรอง และการปฏิเสธได้'],
+key:[['🗣️','การสื่อสารเชิงบวก','ฟังอย่างตั้งใจ ใช้ "I-message" บอกความรู้สึกของตนเองแทนการกล่าวโทษ เลือกเวลาและสถานที่เหมาะสม'],
+['🔥','สาเหตุความขัดแย้งในครอบครัว','ความคิดต่างระหว่างวัย การใช้เงิน การใช้มือถือ ผลการเรียน และการขาดการสื่อสาร'],
+['🤝','แก้ความขัดแย้ง','สงบอารมณ์ ระบุปัญหาร่วมกัน เสนอทางเลือก ประนีประนอม และตกลงร่วมกันให้ทุกฝ่ายพอใจ (win–win)'],
+['💬','ทักษะการต่อรอง','ยืนยันจุดยืนอย่างสุภาพ เสนอทางเลือกที่ปลอดภัยกว่า และรู้จักปฏิเสธเมื่อถูกกดดัน'],
+['🧠','เจตคติทางเพศ','ครอบครัว เพื่อน สื่อ และวัฒนธรรมมีผลต่อความคิดเรื่องเพศ ควรเคารพความแตกต่างและสิทธิของทุกคน']],
+think:'ถ้าผู้ปกครองไม่อนุญาตให้ไปเที่ยวต่างจังหวัดกับเพื่อน จะต่อรองอย่างไรให้ทุกฝ่ายสบายใจ?',
+act:'เขียนบทสนทนาแก้ความขัดแย้งในครอบครัว โดยใช้ I-message และการต่อรอง',
+q:[['ประโยคใดเป็น I-message','"หนูรู้สึกน้อยใจเมื่อไม่มีใครฟังหนู"','"แม่ไม่เคยเข้าใจหนูเลย"','"พ่อผิดตลอด"','"ช่างมันเถอะ"'],
+['ขั้นแรกของการแก้ความขัดแย้งคือข้อใด','สงบอารมณ์','ตะโกนให้ชนะ','หนีออกจากบ้าน','ไม่พูดกันหลายวัน'],
+['ผลลัพธ์แบบ win–win หมายถึงข้อใด','ทุกฝ่ายพอใจร่วมกัน','ฝ่ายเราชนะ','ทุกฝ่ายแพ้','ไม่ต้องตกลงกัน'],
+['ข้อใดเป็นปัจจัยที่มีอิทธิพลต่อเจตคติทางเพศ','สื่อและกลุ่มเพื่อน','กรุ๊ปเลือด','สีตา','ความสูง'],
+['ข้อใดคือทักษะการต่อรองที่เหมาะสม','เสนอทางเลือกที่ปลอดภัยกว่าอย่างสุภาพ','ข่มขู่อีกฝ่าย','ยอมทุกอย่าง','โกหกเพื่อให้ได้สิ่งที่ต้องการ']],
+tf:[['การกล่าวโทษช่วยให้ความขัดแย้งจบเร็ว',0],['การฟังอย่างตั้งใจเป็นส่วนสำคัญของการสื่อสาร',1],['การประนีประนอมคือการที่ทุกฝ่ายยอมกันบางส่วน',1],['ความขัดแย้งในครอบครัวแก้ไขไม่ได้เลย',0],['เราควรเคารพสิทธิและความแตกต่างของผู้อื่น',1]],
+pr:[['I-message','บอกความรู้สึกของตนเอง'],['ประนีประนอม','ต่างฝ่ายต่างยอมบางส่วน'],['win–win','ทุกฝ่ายได้ประโยชน์'],['ต่อรอง','เสนอทางเลือกที่ดีกว่า'],['ฟังอย่างตั้งใจ','สบตา ไม่พูดแทรก']],
+hw:[['ประนีประนอม',['ใช้เมื่อขัดแย้ง','ต่างฝ่ายต่างยอม','หาจุดกึ่งกลาง']],['ฟัง',['ใช้หูและใจ','ไม่พูดแทรก','ทำให้เข้าใจกัน']],['ครอบครัว',['สถาบันแรกของชีวิต','อาจมีความขัดแย้ง','แก้ได้ด้วยการสื่อสาร']]],
+vq:['การแก้ปัญหาความขัดแย้งในครอบครัว ม.3','I-message การสื่อสาร']},
+
+{e:'🩺',t:'ป้องกันโรคและสุขภาพชุมชน',std:['พ 4.1'],h:5,
+hook:'โรคอะไรที่คร่าชีวิตคนไทยมากที่สุด และป้องกันได้ไหม?',
+obj:['กำหนดรายการอาหารที่เหมาะสมกับวัยต่าง ๆ ได้','เสนอแนวทางป้องกันโรคที่เป็นสาเหตุสำคัญของการเจ็บป่วยและการตายของคนไทยได้','เสนอแนวทางแก้ไขปัญหาสุขภาพในชุมชนและวางแผนพัฒนาสมรรถภาพได้'],
+key:[['📊','โรคสำคัญของคนไทย','มะเร็ง โรคหัวใจและหลอดเลือด โรคหลอดเลือดสมอง เบาหวาน ความดันโลหิตสูง ส่วนใหญ่ป้องกันได้ด้วยการปรับพฤติกรรม'],
+['🥗','ป้องกันด้วย 3อ. 2ส.','อาหาร ออกกำลังกาย อารมณ์ ไม่สูบบุหรี่ ไม่ดื่มสุรา และตรวจสุขภาพประจำปี'],
+['🍽️','อาหารตามวัย','วัยรุ่นต้องการโปรตีน แคลเซียม และธาตุเหล็กสูง ผู้สูงอายุควรได้อาหารอ่อน ย่อยง่าย ลดเค็ม เพิ่มใยอาหาร'],
+['🏘️','แก้ปัญหาสุขภาพชุมชน','สำรวจปัญหา วิเคราะห์สาเหตุ วางแผนโครงการ ลงมือทำร่วมกับ อสม. และประเมินผล'],
+['🏃','แผนพัฒนาสมรรถภาพ','ใช้หลัก FITT: ความถี่ ความหนัก ระยะเวลา ประเภทกิจกรรม แล้วทดสอบซ้ำเพื่อดูพัฒนาการ']],
+think:'ปัญหาสุขภาพใดในชุมชนของเราที่นักเรียนช่วยแก้ไขได้จริง?',
+act:'เขียนโครงการสุขภาพในชุมชนอย่างย่อ: ปัญหา เป้าหมาย กิจกรรม และการประเมินผล',
+q:[['หลัก 3อ. ได้แก่ข้อใด','อาหาร ออกกำลังกาย อารมณ์','อ่าน เขียน คิด','อากาศ อาหาร อาคาร','ออม อดทน อุตสาหะ'],
+['2ส. ในหลัก 3อ. 2ส. คือข้อใด','ไม่สูบบุหรี่ ไม่ดื่มสุรา','สะอาด สว่าง','สนุก สบาย','สุขภาพ สมาธิ'],
+['อาหารสำหรับผู้สูงอายุควรเป็นแบบใด','อ่อน ย่อยง่าย ลดเค็ม','แข็งและมันมาก','เผ็ดจัด','ทอดทุกมื้อ'],
+['ขั้นแรกของการแก้ปัญหาสุขภาพชุมชนคือข้อใด','สำรวจและรวบรวมข้อมูลปัญหา','ประเมินผล','ลงมือทำทันที','สรุปรายงาน'],
+['F ในหลัก FITT หมายถึงข้อใด','ความถี่ (Frequency)','อาหาร (Food)','ความสนุก (Fun)','ความเร็ว (Fast)']],
+tf:[['โรคไม่ติดต่อส่วนใหญ่ป้องกันได้ด้วยการปรับพฤติกรรม',1],['วัยรุ่นต้องการแคลเซียมและธาตุเหล็กมาก',1],['อสม. เป็นภาคีสำคัญในการแก้ปัญหาสุขภาพชุมชน',1],['ทดสอบสมรรถภาพครั้งเดียวก็พอ ไม่ต้องทดสอบซ้ำ',0],['การตรวจสุขภาพประจำปีช่วยค้นหาโรคตั้งแต่เริ่มต้น',1]],
+pr:[['3อ.','อาหาร ออกกำลังกาย อารมณ์'],['2ส.','ไม่สูบบุหรี่ ไม่ดื่มสุรา'],['อสม.','อาสาสมัครสาธารณสุขประจำหมู่บ้าน'],['FITT','หลักวางแผนการออกกำลังกาย'],['NCDs','โรคไม่ติดต่อเรื้อรัง']],
+hw:[['อสม.',['เป็นอาสาสมัคร','อยู่ในหมู่บ้าน','ช่วยงานสาธารณสุข']],['มะเร็ง',['เซลล์เติบโตผิดปกติ','เป็นสาเหตุการตายสำคัญ','ตรวจพบเร็วรักษาได้ผลดี']],['FITT',['มี 4 ตัวอักษร','ใช้วางแผนการฝึก','ตัวแรกคือความถี่']]],
+vq:['3อ 2ส ป้องกันโรค','โครงการสุขภาพในชุมชน นักเรียน']},
+
+{e:'🚨',t:'ความรุนแรง ภัยออนไลน์ และการช่วยฟื้นคืนชีพ',std:['พ 5.1'],h:5,
+hook:'ถ้าเพื่อนล้มหมดสติไม่หายใจกลางสนามกีฬา เรามีเวลาช่วยกี่นาที?',
+obj:['ใช้ทักษะชีวิตป้องกันตนเองจากสถานการณ์คับขันและความรุนแรงได้','วิเคราะห์อิทธิพลของสื่อต่อพฤติกรรมสุขภาพและความรุนแรงได้','แสดงวิธีช่วยฟื้นคืนชีพ (CPR) อย่างถูกวิธีได้'],
+key:[['⚠️','สถานการณ์คับขัน','การทะเลาะวิวาท การถูกคุกคาม การกลั่นแกล้งออนไลน์ ใช้ทักษะชีวิต: ประเมินสถานการณ์ ควบคุมอารมณ์ หลีกเลี่ยง และขอความช่วยเหลือ'],
+['📲','สื่อกับความรุนแรง','คลิป เกม และโพสต์ที่รุนแรงทำให้เคยชิน ไม่แชร์ต่อ ไม่ร่วมกลั่นแกล้งออนไลน์ เก็บหลักฐานและรายงาน'],
+['🫀','ทำไมต้อง CPR','เมื่อหัวใจหยุดเต้น สมองขาดออกซิเจนเพียง 4–6 นาทีก็เริ่มถูกทำลาย การกดหน้าอกทันทีช่วยเพิ่มโอกาสรอด'],
+['🖐️','ขั้นตอน CPR ผู้ใหญ่','ตรวจความปลอดภัย ปลุกเรียก ถ้าไม่ตอบสนองและไม่หายใจให้โทร 1669 ขอ AED แล้วกดหน้าอกกึ่งกลางอก ลึก 5–6 ซม. เร็ว 100–120 ครั้ง/นาที'],
+['⚡','เครื่อง AED','เครื่องกระตุกหัวใจไฟฟ้าอัตโนมัติ เปิดเครื่องแล้วทำตามเสียงแนะนำ ห้ามสัมผัสผู้ป่วยขณะเครื่องวิเคราะห์และช็อก']],
+think:'ทำไมคนจำนวนมากเห็นเหตุการณ์ฉุกเฉินแต่ไม่เข้าไปช่วย และเราจะเปลี่ยนเรื่องนี้ได้อย่างไร?',
+act:'เรียงลำดับขั้นตอน CPR และฝึกจังหวะกดหน้าอกกับหมอนตามจังหวะ 100–120 ครั้ง/นาที',
+q:[['อัตราการกดหน้าอกที่ถูกต้องคือข้อใด','100–120 ครั้ง/นาที','30–40 ครั้ง/นาที','200 ครั้ง/นาที','60 ครั้ง/นาที'],
+['ความลึกในการกดหน้าอกผู้ใหญ่คือข้อใด','5–6 เซนติเมตร','1–2 เซนติเมตร','10 เซนติเมตร','ไม่ต้องกดลึก'],
+['AED คืออะไร','เครื่องกระตุกหัวใจไฟฟ้าอัตโนมัติ','เครื่องวัดความดัน','เครื่องวัดไข้','เครื่องช่วยฟัง'],
+['เมื่อพบเพื่อนถูกกลั่นแกล้งออนไลน์ ควรทำอย่างไร','ไม่แชร์ต่อ เก็บหลักฐาน และบอกผู้ใหญ่','กดไลก์','แชร์ให้เพื่อนดู','ร่วมแสดงความเห็นแรง ๆ'],
+['ก่อนเริ่ม CPR ต้องทำอะไรก่อน','ตรวจความปลอดภัยและปลุกเรียกผู้ป่วย','กดหน้าอกทันทีโดยไม่ดูอะไร','ให้น้ำผู้ป่วย','ถ่ายรูป']],
+tf:[['สมองขาดออกซิเจน 4–6 นาทีเริ่มถูกทำลาย',1],['ขณะ AED ช็อกไฟฟ้า ควรจับตัวผู้ป่วยไว้',0],['การแชร์คลิปความรุนแรงช่วยหยุดความรุนแรงได้',0],['ควรโทร 1669 ทันทีเมื่อพบผู้หมดสติไม่หายใจ',1],['การควบคุมอารมณ์ช่วยหลีกเลี่ยงการทะเลาะวิวาท',1]],
+pr:[['CPR','การช่วยฟื้นคืนชีพ'],['AED','เครื่องกระตุกหัวใจไฟฟ้า'],['100–120','ครั้งต่อนาที'],['ไซเบอร์บูลลี่','กลั่นแกล้งออนไลน์'],['1669','เรียกรถพยาบาลฉุกเฉิน']],
+hw:[['AED',['ตัวย่อภาษาอังกฤษ','มีเสียงพูดบอกวิธีใช้','ติดตั้งในที่สาธารณะ']],['CPR',['ใช้มือกดหน้าอก','ช่วยคนหัวใจหยุดเต้น','ทำจนกว่าทีมแพทย์จะมาถึง']],['ไซเบอร์บูลลี่',['เกิดในโลกออนไลน์','เป็นการกลั่นแกล้ง','ทำร้ายจิตใจ']]],
+vq:['CPR ขั้นตอน 1669 สพฉ.','การใช้เครื่อง AED']}
+];
+
+</script>
+<script>
+{
+const GR=[
+ {id:'p1',s:'ป.1',n:'ประถมศึกษาปีที่ 1',b:0,c:'#F25C5C',i:'🐣'},
+ {id:'p2',s:'ป.2',n:'ประถมศึกษาปีที่ 2',b:0,c:'#F7882F',i:'🐥'},
+ {id:'p3',s:'ป.3',n:'ประถมศึกษาปีที่ 3',b:0,c:'#E9A100',i:'🌼'},
+ {id:'p4',s:'ป.4',n:'ประถมศึกษาปีที่ 4',b:1,c:'#1FA85B',i:'🌿'},
+ {id:'p5',s:'ป.5',n:'ประถมศึกษาปีที่ 5',b:1,c:'#0E9F98',i:'🌳'},
+ {id:'p6',s:'ป.6',n:'ประถมศึกษาปีที่ 6',b:1,c:'#2D86CC',i:'🚀'},
+ {id:'m1',s:'ม.1',n:'มัธยมศึกษาปีที่ 1',b:2,c:'#4466D6',i:'⚡'},
+ {id:'m2',s:'ม.2',n:'มัธยมศึกษาปีที่ 2',b:2,c:'#7E4CC9',i:'🔥'},
+ {id:'m3',s:'ม.3',n:'มัธยมศึกษาปีที่ 3',b:2,c:'#D63A84',i:'🏆'}];
+const BANDS=[['ประถมศึกษาตอนต้น','ป.1–ป.3 · ภาษาง่าย ภาพเยอะ เน้นวาดและเล่น'],['ประถมศึกษาตอนปลาย','ป.4–ป.6 · เน้นทักษะปฏิบัติและการตัดสินใจ'],['มัธยมศึกษาตอนต้น','ม.1–ม.3 · เน้นวิเคราะห์ อภิปราย และทักษะชีวิต']];
+const STD={'พ 1.1':'สาระที่ 1 การเจริญเติบโตและพัฒนาการของมนุษย์','พ 2.1':'สาระที่ 2 ชีวิตและครอบครัว','พ 4.1':'สาระที่ 4 การสร้างเสริมสุขภาพ สมรรถภาพ และการป้องกันโรค','พ 5.1':'สาระที่ 5 ความปลอดภัยในชีวิต'};
+const TH=['ก','ข','ค','ง','จ','ฉ'];
+const OPC=['#E5484D','#3E63DD','#E9A100','#1FA85B'];
+const SHP=['▲','◆','●','■'];
+const TEAMS=[['ทีมแดง','#E5484D'],['ทีมฟ้า','#3E63DD'],['ทีมเขียว','#1FA85B'],['ทีมเหลือง','#D99A00']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=id=>GR.find(g=>g.id===id);
+const store={get(k,d){try{const v=localStorage.getItem('hedu:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hedu:'+k,JSON.stringify(v));return true}catch(e){return false}}};
+function rng(seed){let h=2166136261;for(const ch of String(seed))h=Math.imul(h^ch.charCodeAt(0),16777619);let a=h>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function shuffle(a,seed){const r=seed!=null?rng(seed):Math.random;const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function mcq(q,seed){const o=q.slice(1).map((t,k)=>({t,ok:k===0}));const s=shuffle(o,seed);return{text:q[0],opts:s.map(x=>x.t),ans:s.findIndex(x=>x.ok)}}
+let view={v:'home'};
+function go(v){view=v;render();window.scrollTo({top:0});}
+document.getElementById('home').onclick=()=>go({v:'home'});
+
+/* ---------- HOME ---------- */
+function vHome(){
+ const n=GR.reduce((a,g)=>a+DATA[g.id].length,0);
+ let h=`<div class="wrap"><section class="hero"><div>
+ <span class="pill">ครูเปิดจอเดียว นักเรียนทั้งห้องได้เรียน · ไม่ต้องใช้มือถือ</span>
+ <h1>สอนสุขศึกษาให้สนุก<br>พร้อมใช้ทุกคาบ</h1>
+ <p>${n} หน่วยการเรียนรู้ ป.1–ม.3 แต่ละหน่วยมีแผนการสอน 50 นาที สไลด์ฉายหน้าห้อง เกมแข่งทีม 5 แบบ ใบงานพิมพ์ 1 แผ่นพร้อมเฉลย คลิปแนะนำ และ Prompt ให้ ChatGPT ออกแบบใบงานภาพสวย</p>
+ <div class="search"><input id="q" type="search" placeholder="ค้นหาเรื่อง เช่น ปฐมพยาบาล อาหาร 5 หมู่ CPR" aria-label="ค้นหาเรื่อง"></div>
+ <div class="sres" id="sres"></div></div>
+ <div class="art" aria-hidden="true"><div class="disc"></div>
+ ${[['🍎',2,30,0],['🧼',38,0,.6],['🫀',74,28,1.2],['🚸',70,68,1.8],['🧠',6,68,2.4],['💪',40,77,3]].map(([e,x,y,d])=>`<div class="em" style="left:${x}%;top:${y}%;animation-delay:${d}s">${e}</div>`).join('')}
+ <div class="mid">สุขศึกษา<br>ป.1–ม.3</div></div></section>
+ <div class="how">
+ <div><i>📺</i><b>จอเดียวทั้งห้อง</b><span>ต่อโปรเจกเตอร์หรือทีวี กดเต็มจอ สไลด์และเกมตัวใหญ่ อ่านได้จากหลังห้อง</span></div>
+ <div><i>⭕</i><b>บัตรตอบแทนมือถือ</b><span>พิมพ์บัตร O/X และ ก–ง ให้นักเรียนชูตอบ ครูเห็นคำตอบทั้งห้องในครั้งเดียว</span></div>
+ <div><i>🏆</i><b>แข่งเป็นทีม</b><span>กระดานคะแนนบนจอ ครูกดเพิ่มคะแนน นักเรียนลุ้นทั้งห้อง</span></div>
+ <div><i>📝</i><b>ใบงาน 1 แผ่นจบ</b><span>13 คะแนน + กิจกรรมสร้างสรรค์ มีเฉลยพิมพ์แยก</span></div></div>`;
+ BANDS.forEach((b,bi)=>{
+  h+=`<div class="bandt"><h2>${b[0]}</h2><span>${b[1]}</span></div><div class="grades">`;
+  GR.filter(g=>g.b===bi).forEach(g=>{h+=`<button class="gcard" style="--c:${g.c}" data-g="${g.id}"><div class="big">${g.s}</div><div class="nm">${g.n}</div><div class="meta">${DATA[g.id].length} หน่วย · ${DATA[g.id].reduce((a,u)=>a+u.h,0)} ชั่วโมง</div><div class="ic">${g.i}</div></button>`});
+  h+='</div>';
+ });
+ h+='</div>';
+ $('#app').innerHTML=h;
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go({v:'grade',g:b.dataset.g}));
+ const q=$('#q');q.oninput=()=>{const s=q.value.trim();const r=$('#sres');if(s.length<2){r.innerHTML='';return}
+  const hits=[];GR.forEach(g=>DATA[g.id].forEach((u,i)=>{const txt=u.t+' '+u.key.map(k=>k[1]+' '+k[2]).join(' ');if(txt.includes(s))hits.push([g,u,i])}));
+  r.innerHTML=hits.slice(0,8).map(([g,u,i])=>`<button style="--c:${g.c}" data-gu="${g.id}|${i}"><b>${g.s}</b><span>${u.e} ${esc(u.t)}</span></button>`).join('')||'<div class="note">ไม่พบเรื่องนี้ ลองคำอื่น เช่น "ยา" "ฟัน" "เพื่อน"</div>';
+  r.querySelectorAll('[data-gu]').forEach(b=>b.onclick=()=>{const [g,i]=b.dataset.gu.split('|');go({v:'unit',g,i:+i,t:'plan'})});
+ };
+}
+
+/* ---------- GRADE ---------- */
+function vGrade(gid){
+ const g=G(gid),U=DATA[gid];
+ let h=`<div class="wrap" style="--c:${g.c}"><div class="crumb"><button data-home>หน้าแรก</button> › <span>${g.n}</span></div>
+ <section class="ghead"><div class="big">${g.s}</div><div><h2>สุขศึกษา ${g.n}</h2><p>${U.length} หน่วยการเรียนรู้ · ${U.reduce((a,u)=>a+u.h,0)} ชั่วโมง · ${U.length*5} คำถามเกม</p></div>
+ <div class="acts"><button class="btn sm" data-all="quiz">🏆 เกมทบทวนทั้งชั้น</button><button class="btn sm" data-all="ox">⭕ O/X ทั้งชั้น</button></div></section>
+ <div class="units">`;
+ U.forEach((u,i)=>{h+=`<article class="ucard"><div class="row"><div class="emo tint">${u.e}</div><div><div class="no">หน่วยการเรียนรู้ที่ ${i+1}</div><h3>${esc(u.t)}</h3></div></div>
+ <div class="chips">${u.std.map(s=>`<span class="chip">${s}</span>`).join('')}<span class="chip">${u.h} ชั่วโมง</span><span class="chip">สไลด์ ${slides(gid,i).length} หน้า</span></div>
+ <ul>${u.key.slice(0,3).map(k=>`<li>${esc(k[1])}</li>`).join('')}</ul>
+ <div class="uacts">${[['plan','📖 แผนการสอน'],['slides','🖥️ สไลด์'],['games','🎮 เกม'],['sheet','📝 ใบงาน'],['video','🎬 คลิป'],['gpt','✨ Prompt GPT']].map(([t,l])=>`<button data-u="${i}|${t}">${l}</button>`).join('')}</div></article>`});
+ h+='</div></div>';
+ $('#app').innerHTML=h;
+ $('[data-home]').onclick=()=>go({v:'home'});
+ document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const[i,t]=b.dataset.u.split('|');go({v:'unit',g:gid,i:+i,t})});
+ const allQ=()=>U.flatMap(u=>u.q),allT=()=>U.flatMap(u=>u.tf);
+ document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>b.dataset.all==='quiz'?gQuiz(g,'ทบทวนทั้งชั้น '+g.s,allQ()):gOX(g,'O/X ทั้งชั้น '+g.s,allT()));
+}
+
+/* ---------- UNIT ---------- */
+const TABS=[['plan','📖 แผนการสอน'],['slides','🖥️ สไลด์'],['games','🎮 เกม'],['sheet','📝 ใบงาน'],['video','🎬 คลิป'],['gpt','✨ Prompt GPT']];
+function vUnit(gid,i,t){
+ const g=G(gid),u=DATA[gid][i];
+ let h=`<div class="wrap" style="--c:${g.c}"><div class="crumb"><button data-home>หน้าแรก</button> › <button data-grade>${g.n}</button> › <span>หน่วยที่ ${i+1}</span></div>
+ <section class="uhead"><div class="emo">${u.e}</div><div><div class="no">สุขศึกษา ${g.s} · หน่วยการเรียนรู้ที่ ${i+1} · ${u.h} ชั่วโมง</div><h2>${esc(u.t)}</h2></div></section>
+ <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===t}" data-t="${k}">${l}</button>`).join('')}</div><div id="tab"></div></div>`;
+ $('#app').innerHTML=h;
+ $('[data-home]').onclick=()=>go({v:'home'});
+ $('[data-grade]').onclick=()=>go({v:'grade',g:gid});
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{view.t=b.dataset.t;vUnit(gid,i,b.dataset.t)});
+ ({plan:tPlan,slides:tSlides,games:tGames,sheet:tSheet,video:tVideo,gpt:tGpt})[t](g,u,i);
+}
+function tPlan(g,u,i){
+ const S=slides(g.id,i).length;const nk='note:'+g.id+':'+i;const note=store.get(nk,{p:'',a:''});
+ const steps=[['5','นำเข้าสู่บทเรียน',`ถามคำถามชวนคิด: "${u.hook}" ให้นักเรียนคุยกับเพื่อนข้าง ๆ แล้วสุ่มเลขที่ออกมาตอบ`,'slides','เปิดสไลด์'],
+ ['15','สอนเนื้อหา',`ฉายสไลด์ ${S} หน้า อธิบายสาระสำคัญ ${u.key.length} ข้อ และถามสั้น ๆ หลังแต่ละหน้า`,'present','▶ นำเสนอ'],
+ ['10','เกมทบทวน','แบ่งนักเรียน 2–4 ทีม เล่น "ตอบคำถามแข่งทีม" หรือ "O/X ถูกหรือผิด" ด้วยบัตรตอบ','games','ไปที่เกม'],
+ ['15','ทำใบงาน',`แจกใบงานที่ ${i+1} คนละ 1 แผ่น (13 คะแนน + กิจกรรม) เดินดูและให้คำแนะนำ`,'sheet','ดูใบงาน'],
+ ['5','สรุปและสะท้อนคิด',`ร่วมกันสรุป แล้วถาม: "${u.think}"`,'ox','⭕ O/X']];
+ $('#tab').innerHTML=`<div class="grid2"><div class="card"><h3>🎯 จุดประสงค์การเรียนรู้</h3><ol>${u.obj.map(o=>`<li>${esc(o)}</li>`).join('')}</ol>
+ ${u.std.map(s=>`<div class="std"><b>${s}</b><span>${STD[s]}</span></div>`).join('')}</div>
+ <div class="card"><h3>⏱️ ลำดับการสอน 50 นาที</h3><div class="tl">${steps.map(s=>`<div class="st"><div class="min">${s[0]}<small>นาที</small></div><div><b>${s[1]}</b><p>${esc(s[2])}</p></div><button class="btn sm ghost" data-go="${s[3]}">${s[4]}</button></div>`).join('')}</div></div></div>
+ <div class="grid2"><div class="card"><h3>💡 สาระสำคัญ</h3><div class="keys">${u.key.map(k=>`<div><i>${k[0]}</i><span><b>${esc(k[1])}</b><p>${esc(k[2])}</p></span></div>`).join('')}</div></div>
+ <div class="card"><h3>🧰 เตรียมก่อนสอน</h3><ul class="check"><li>โน้ตบุ๊กต่อโปรเจกเตอร์หรือทีวี (เปิดไฟล์ได้แม้ไม่มีอินเทอร์เน็ต)</li><li>พิมพ์ใบงานที่ ${i+1} ตามจำนวนนักเรียน และเฉลย 1 ชุด</li><li>บัตรตอบ O/X หรือ ก–ง คนละ 1 ชุด (พิมพ์ครั้งเดียวใช้ได้ทั้งปี)</li><li>หนังสือเรียน อจท. ${g.s} สำหรับอ่านเสริม</li></ul>
+ <h3 style="margin-top:16px">📒 บันทึกของครู</h3>
+ <label class="field">หน้าในหนังสือเรียน อจท. ที่ตรงกับหน่วยนี้<input id="np" value="${esc(note.p)}" placeholder="เช่น หน้า 12–25"></label>
+ <label class="field">บันทึกหลังสอน<textarea id="na" placeholder="ผลการสอน ปัญหาที่พบ แนวทางปรับปรุง">${esc(note.a)}</textarea></label><div class="saved" id="ns"></div></div></div>`;
+ const sv=()=>{const ok=store.set(nk,{p:$('#np').value,a:$('#na').value});$('#ns').textContent=ok?'บันทึกในเครื่องนี้แล้ว':'เบราว์เซอร์นี้บันทึกไม่ได้ ควรคัดลอกเก็บไว้'};
+ $('#np').oninput=sv;$('#na').oninput=sv;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='present')present(g,i,0);else if(k==='ox')gOX(g,u.t,u.tf);else{view.t=k;vUnit(g.id,i,k)}});
+}
+
+/* ---------- SLIDES ---------- */
+function slides(gid,i){
+ const g=G(gid),u=DATA[gid][i],ft=`<div class="ft"><span>สุขศึกษา ${g.s} · หน่วยที่ ${i+1}</span><span>${esc(u.t)}</span></div>`;
+ const S=[];
+ S.push(`<div class="sl sl-cover"><div class="l"><div class="e">${u.e}</div></div><div class="r"><div class="k">สุขศึกษา ${g.n}</div><div class="k" style="color:#8A8FB0;font-size:26px">หน่วยการเรียนรู้ที่ ${i+1}</div><h1>${esc(u.t)}</h1><div class="chips">${u.std.map(s=>`<span>${s}</span>`).join('')}<span>${u.h} ชั่วโมง</span></div></div></div>`);
+ S.push(`<div class="sl sl-hook"><span class="lab">🤔 ชวนคิด</span><div class="bubble">${esc(u.hook)}</div><p>คุยกับเพื่อนข้าง ๆ 1 นาที แล้วช่วยกันตอบ</p></div>`);
+ S.push(`<div class="sl"><span class="lab">🎯 วันนี้เราจะเรียนรู้</span><div class="olist">${u.obj.map((o,k)=>`<div><b>${k+1}</b><span>${esc(o)}</span></div>`).join('')}</div>${ft}</div>`);
+ u.key.forEach((k,j)=>S.push(`<div class="sl sl-key"><div class="ic">${k[0]}</div><div><span class="lab">สาระสำคัญ ${j+1}/${u.key.length}</span><h2>${esc(k[1])}</h2><p>${esc(k[2])}</p></div>${ft}</div>`));
+ const m=mcq(u.q[0],gid+i+'s');
+ S.push(`<div class="sl sl-q"><span class="lab">✋ ตอบด้วยบัตร ก ข ค ง</span><h2>${esc(m.text)}</h2><div class="qopts">${m.opts.map((o,k)=>`<div class="${k===m.ans?'yes':'no'}" style="background:${OPC[k]}"><b>${TH[k]}</b><span>${esc(o)}</span></div>`).join('')}</div>${ft}</div>`);
+ S.push(`<div class="sl sl-hook"><span class="lab">💬 ร่วมกันอภิปราย</span><div class="bubble">${esc(u.think)}</div><p>จับคู่หรือกลุ่ม 4 คน แลกเปลี่ยนความคิดเห็น 3 นาที</p></div>`);
+ S.push(`<div class="sl"><span class="lab">⭐ สรุปบทเรียน</span><div class="sumg">${u.key.map(k=>`<div><i>${k[0]}</i>${esc(k[1])}</div>`).join('')}</div>${ft}</div>`);
+ S.push(`<div class="sl"><span class="lab">🚀 ภารกิจต่อไป</span><div class="mis"><div><b>🎮 เกมทบทวน</b>แบ่งทีม ชูบัตรตอบ แข่งกันเก็บคะแนน</div><div><b>📝 ใบงานที่ ${i+1}</b>${esc(u.act)}</div></div>${ft}</div>`);
+ return S;
+}
+function fitStage(st,box){const k=Math.min(box.clientWidth/1280,box.clientHeight/720);st.style.transform=`scale(${k})`;st.style.left=((box.clientWidth-1280*k)/2)+'px';st.style.top=((box.clientHeight-720*k)/2)+'px'}
+function tSlides(g,u,i){
+ const S=slides(g.id,i);
+ $('#tab').innerHTML=`<div class="wsbar"><button class="btn" id="pstart">▶ นำเสนอเต็มจอ</button><span style="color:var(--mut)">กด → หรือคลิกเพื่อไปหน้าถัดไป · หน้าคำถามกด "เฉลย" · Esc ออก</span></div><div class="thumbs">${S.map((s,k)=>`<button class="thumb" data-k="${k}" aria-label="สไลด์ ${k+1}"><div class="stage" style="--c:${g.c}">${s}</div><em>${k+1}</em></button>`).join('')}</div>`;
+ document.querySelectorAll('.thumb').forEach(t=>{const st=t.querySelector('.stage');const k=t.clientWidth/1280;st.style.transform=`scale(${k})`;t.onclick=()=>present(g,i,+t.dataset.k)});
+ $('#pstart').onclick=()=>present(g,i,0);
+}
+let ovKey=null,ovClean=[];
+function openOv(title,body,c){
+ const o=$('#ov');o.style.setProperty('--c',c||'#4466D6');
+ o.innerHTML=`<div class="ov-bar"><span class="t">${title}</span><span id="ovx"></span><button class="ob" id="ovfs" aria-label="เต็มจอ">⛶</button><button class="ob" id="ovc" aria-label="ปิด">✕ ปิด</button></div><div class="ov-body" id="ovb">${body}</div>`;
+ o.classList.add('show');document.body.classList.add('noscroll');
+ $('#ovc').onclick=closeOv;$('#ovfs').onclick=fs;
+}
+function closeOv(){ovClean.forEach(f=>f());ovClean=[];ovKey=null;const o=$('#ov');o.classList.remove('show');o.innerHTML='';document.body.classList.remove('noscroll');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function fs(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{})}catch(e){}}
+document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('show'))return;if(e.key==='Escape'){closeOv();return}if(ovKey)ovKey(e)});
+function present(g,i,start){
+ const S=slides(g.id,i);let k=start||0;
+ openOv(`🖥️ ${esc(DATA[g.id][i].t)}`,`<div class="swrap" id="sw"><div class="stage" id="st"></div></div><div class="pfill"><i id="pf"></i></div><div class="ov-bar" style="justify-content:center"><button class="ob" id="pp">◀ ก่อนหน้า</button><span class="cnt" id="pc"></span><button class="ob hi" id="rv" hidden>เฉลย</button><button class="ob" id="pn">ถัดไป ▶</button></div>`,g.c);
+ const st=$('#st'),sw=$('#sw');st.style.setProperty('--c',g.c);
+ const show=()=>{st.innerHTML=S[k];st.classList.remove('rev');$('#pc').textContent=`${k+1} / ${S.length}`;$('#pf').style.width=((k+1)/S.length*100)+'%';$('#rv').hidden=!st.querySelector('.qopts');fitStage(st,sw)};
+ const nx=()=>{if(k<S.length-1){k++;show()}},pv=()=>{if(k>0){k--;show()}};
+ $('#pn').onclick=nx;$('#pp').onclick=pv;$('#rv').onclick=()=>st.classList.toggle('rev');
+ sw.onclick=e=>{const r=sw.getBoundingClientRect();(e.clientX-r.left<r.width/3)?pv():nx()};
+ let tx=null;sw.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});sw.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50){d<0?nx():pv()}},{passive:true});
+ ovKey=e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();nx()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();pv()}else if(e.key==='f')fs();else if(e.key==='a'&&!$('#rv').hidden)st.classList.toggle('rev')};
+ const ro=new ResizeObserver(()=>fitStage(st,sw));ro.observe(sw);ovClean.push(()=>ro.disconnect());
+ show();
+}
+
+/* ---------- GAMES ---------- */
+function tGames(g,u,i){
+ const L=[['🏆','ตอบคำถามแข่งทีม','2–4 ทีม',`คำถาม ${u.q.length} ข้อ 4 ตัวเลือก ทีมชูบัตร ก–ง พร้อมกัน ครูกดเฉลยและให้คะแนนบนจอ`,()=>gQuiz(g,u.t,u.q)],
+ ['⭕','O/X ถูกหรือผิด','ทั้งห้อง',`${u.tf.length} ข้อความ นักเรียนชูบัตร O/X หรือทำท่าแขนเป็นวงกลม/กากบาท นับถอยหลัง 5 วินาทีแล้วเฉลย`,()=>gOX(g,u.t,u.tf)],
+ ['🎡','วงล้อมหาสนุก','สุ่มคนตอบ','หมุนวงล้อสุ่มเลขที่นักเรียน หรือสุ่มคำถามจากหน่วยนี้ ใครโดนตอบ ตอบถูกได้ดาว',()=>gWheel(g,u)],
+ ['🃏','จับคู่ความจำ','2 ทีม',`การ์ด ${u.pr.length*2} ใบคว่ำอยู่ ทีมผลัดกันบอกเลข 2 ใบ ถ้าเป็นคู่กันได้คะแนนและเล่นต่อ`,()=>gMem(g,u)],
+ ['🔍','ปริศนาคำใบ้','2–4 ทีม',`ทาย ${u.hw.length} คำจากคำใบ้ที่ค่อย ๆ เปิด ตอบได้เร็วได้ 3 คะแนน ช้าลงได้ 2 หรือ 1`,()=>gRiddle(g,u)]];
+ $('#tab').innerHTML=`<div class="games">${L.map((x,k)=>`<div class="game"><div class="gi">${x[0]}</div><span class="tag">${x[2]}</span><h3>${x[1]}</h3><p>${x[3]}</p><button class="btn" data-k="${k}">เริ่มเกม</button></div>`).join('')}</div><div class="note">💡 ห้องเรียนไม่มีมือถือ: ใช้ปุ่ม 🖨️ บัตรตอบ ด้านบน พิมพ์บัตร O/X และ ก–ง ให้นักเรียนคนละชุด หรือให้ทำท่าทางแทน เช่น ยกมือ 1–4 นิ้ว</div>`;
+ document.querySelectorAll('.game .btn').forEach(b=>b.onclick=()=>L[+b.dataset.k][4]());
+}
+function teamSetup(g,title,start){
+ openOv(title,`<div class="setup" style="padding:30px 16px"><h2>แบ่งนักเรียนกี่ทีม?</h2><p>นักเรียนนั่งเป็นกลุ่ม แต่ละทีมเลือกหัวหน้า 1 คนเป็นผู้ชูบัตรตอบ</p><div class="gctl">${[2,3,4].map(n=>`<button class="ob hi" style="min-width:120px;font-size:26px" data-n="${n}">${n} ทีม</button>`).join('')}</div></div>`,g.c);
+ document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>start(TEAMS.slice(0,+b.dataset.n).map(([n,c])=>({n,c,s:0}))));
+}
+function teamBar(T,cur){return `<div class="teams">${T.map((t,k)=>`<div class="team ${cur===k?'on':''}" style="--tc:${t.c}"><span class="nm">${t.n}</span><button data-tm="${k}|-1" aria-label="ลดคะแนน">−</button><span class="sc">${t.s}</span><button data-tm="${k}|1" aria-label="เพิ่มคะแนน">+</button></div>`).join('')}</div>`}
+function bindTeams(T,re){document.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{const[k,d]=b.dataset.tm.split('|');T[+k].s=Math.max(0,T[+k].s+ +d);re()})}
+function podium(T){const r=T.slice().sort((a,b)=>b.s-a.s);return `<div class="setup" style="padding:30px 16px"><div style="font-size:90px">🏆</div><h2>${r[0].s===(r[1]||{}).s?'เสมอกัน! เก่งทุกทีม':r[0].n+' ชนะ!'}</h2>${r.map((t,k)=>`<div class="team" style="--tc:${t.c};justify-content:space-between;padding:10px 22px"><span class="nm">${['🥇','🥈','🥉','🎖️'][k]} ${t.n}</span><span class="sc">${t.s}</span></div>`).join('')}</div>`}
+function countdown(sec,el,done){let s=sec;el.textContent=s;const id=setInterval(()=>{s--;el.textContent=s>0?s:'หมดเวลา!';if(s<=0){clearInterval(id);beep();done&&done()}},1000);ovClean.push(()=>clearInterval(id));return()=>clearInterval(id)}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=a.createOscillator(),gn=a.createGain();o.frequency.value=880;o.connect(gn);gn.connect(a.destination);gn.gain.setValueAtTime(.2,a.currentTime+t);gn.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.2);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}}
+function gQuiz(g,title,qs){
+ const Q=shuffle(qs).map(q=>mcq(q));
+ teamSetup(g,'🏆 '+esc(title),T=>{let k=0,rev=false,stop=null;
+  const re=()=>{const m=Q[k];
+   $('#ovb').innerHTML=k>=Q.length?podium(T):`<div class="gbody ${rev?'rev':''}">${teamBar(T)}<div class="gq"><small>ข้อที่ ${k+1} จาก ${Q.length}</small>${esc(m.text)}</div><div class="gopts">${m.opts.map((o,j)=>`<div class="${j===m.ans?'yes':'no'}" style="background:${OPC[j]}"><b>${TH[j]}</b><span>${SHP[j]} ${esc(o)}</span></div>`).join('')}</div>
+   <div class="gctl"><button class="ob" id="t20">⏱️ 20 วินาที</button><span class="cnt" id="cd"></span><button class="ob hi" id="rv">${rev?'ซ่อนเฉลย':'เฉลย'}</button><button class="ob" id="nx">${k<Q.length-1?'ข้อต่อไป ▶':'ดูผลคะแนน 🏆'}</button></div></div>`;
+   if(k>=Q.length)return;
+   bindTeams(T,re);
+   $('#t20').onclick=()=>{stop&&stop();stop=countdown(20,$('#cd'))};
+   $('#rv').onclick=()=>{rev=!rev;stop&&stop();re()};
+   $('#nx').onclick=()=>{stop&&stop();k++;rev=false;re()};
+  };
+  ovKey=e=>{if(e.key==='ArrowRight'){k=Math.min(k+1,Q.length);rev=false;re()}else if(e.key==='a'){rev=!rev;re()}};
+  re();
+ });
+}
+function gOX(g,title,tf){
+ const L=shuffle(tf);let k=0,rev=false,stop=null;
+ openOv('⭕ O/X · '+esc(title),'',g.c);
+ const re=()=>{if(k>=L.length){$('#ovb').innerHTML=`<div class="setup" style="padding:40px"><div style="font-size:90px">🎉</div><h2>ครบ ${L.length} ข้อแล้ว</h2><p>ให้นักเรียนนับเองว่าตอบถูกกี่ข้อ ใครได้เต็มยกมือ!</p><button class="ob hi" id="again">เล่นอีกครั้ง</button></div>`;$('#again').onclick=()=>{k=0;re()};return}
+  const [s,a]=L[k];
+  $('#ovb').innerHTML=`<div class="gbody" style="justify-content:center"><div class="gq"><small>ข้อที่ ${k+1} จาก ${L.length} · ชูบัตร O ถ้าถูก ชูบัตร X ถ้าผิด</small>${esc(s)}</div>
+  <div class="ox"><span class="${rev&&a?'on':''}" style="color:#3DDC84">⭕</span><span class="${rev&&!a?'on':''}" style="color:#FF5C7A">❌</span></div>
+  ${rev?`<div class="word" style="font-size:clamp(34px,5vw,60px)">${a?'ถูก ✓':'ผิด ✗'}</div>`:''}
+  <div class="gctl"><button class="ob" id="c5">⏱️ นับ 5 วินาที</button><span class="cnt" id="cd"></span><button class="ob hi" id="rv">${rev?'ซ่อนเฉลย':'เฉลย'}</button><button class="ob" id="nx">ข้อต่อไป ▶</button></div></div>`;
+  $('#c5').onclick=()=>{stop&&stop();stop=countdown(5,$('#cd'),()=>{rev=true;re()})};
+  $('#rv').onclick=()=>{stop&&stop();rev=!rev;re()};
+  $('#nx').onclick=()=>{stop&&stop();k++;rev=false;re()};
+ };
+ ovKey=e=>{if(e.key==='ArrowRight'){k++;rev=false;re()}else if(e.key==='a'){rev=!rev;re()}};
+ re();
+}
+function gWheel(g,u){
+ const N0=store.get('classN',30);let mode='num',N=N0,ang=0,spinning=false;
+ const QQ=[...u.q.map(q=>({t:'q',m:mcq(q)})),...u.tf.map(t=>({t:'tf',s:t[0],a:t[1]}))];
+ openOv('🎡 วงล้อมหาสนุก','',g.c);
+ const seg=()=>mode==='num'?N:QQ.length;
+ const draw=()=>{const cv=$('#wc');if(!cv)return;const d=cv.width=cv.clientWidth*2;cv.height=d;const x=cv.getContext('2d'),r=d/2,n=seg(),pal=['#E5484D','#3E63DD','#E9A100','#1FA85B','#7E4CC9','#0E9F98','#F7882F','#D63A84'];
+  x.translate(r,r);x.rotate(ang);for(let j=0;j<n;j++){x.beginPath();x.moveTo(0,0);x.arc(0,0,r-6,j*2*Math.PI/n,(j+1)*2*Math.PI/n);x.fillStyle=pal[j%pal.length];x.fill();x.strokeStyle='#fff';x.lineWidth=3;x.stroke();
+   x.save();x.rotate((j+.5)*2*Math.PI/n);x.fillStyle='#fff';x.font=`600 ${Math.max(16,Math.min(60,r*2.4/n))}px Mitr,sans-serif`;x.textAlign='right';x.textBaseline='middle';x.fillText(String(j+1),r-24,0);x.restore()}
+  x.beginPath();x.arc(0,0,r*.12,0,7);x.fillStyle='#fff';x.fill();};
+ const res=j=>{const b=$('#wr');if(j==null){b.innerHTML=mode==='num'?'กด "หมุน" เพื่อสุ่มเลขที่<br>ผู้ตอบคำถาม':'กด "หมุน" เพื่อสุ่มคำถาม';return}
+  if(mode==='num'){b.innerHTML=`เลขที่<div class="n">${j+1}</div>ออกมาตอบคำถาม!`;return}
+  const q=QQ[j];b.innerHTML=q.t==='q'?`<div style="font-size:.8em">ข้อ ${j+1}: ${esc(q.m.text)}</div><div style="font-family:Sarabun;font-size:.62em;text-align:left;margin-top:10px">${q.m.opts.map((o,k)=>`<div>${TH[k]}. ${esc(o)}</div>`).join('')}</div><button class="ob hi" style="margin-top:12px" id="sa">เฉลย</button><div id="an"></div>`:`<div style="font-size:.8em">ข้อ ${j+1} ถูกหรือผิด?<br>${esc(q.s)}</div><button class="ob hi" style="margin-top:12px" id="sa">เฉลย</button><div id="an"></div>`;
+  $('#sa').onclick=()=>{$('#an').textContent='เฉลย: '+(q.t==='q'?TH[q.m.ans]+'. '+q.m.opts[q.m.ans]:(q.a?'ถูก ⭕':'ผิด ❌'))}};
+ const ui=()=>{$('#ovb').innerHTML=`<div class="gbody"><div class="gctl"><button class="ob ${mode==='num'?'hi':''}" data-m="num">🔢 สุ่มเลขที่</button><button class="ob ${mode==='q'?'hi':''}" data-m="q">❓ สุ่มคำถาม (${QQ.length} ข้อ)</button>${mode==='num'?`<label style="display:flex;gap:8px;align-items:center">จำนวนนักเรียน <input id="wn" type="number" min="2" max="60" value="${N}" style="width:90px;min-height:44px;border-radius:10px;border:0;text-align:center;font-size:20px;color:#1D2348"></label>`:''}</div>
+  <div class="wheel"><div class="wbox"><canvas id="wc"></canvas><div class="ptr"></div></div><div style="display:grid;gap:16px"><div class="wres" id="wr"></div><button class="btn" id="sp" style="--c:#E84393;font-size:26px;min-height:70px">🎡 หมุน!</button></div></div></div>`;
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;ang=0;ui()});
+  const wn=$('#wn');if(wn)wn.onchange=()=>{N=Math.max(2,Math.min(60,+wn.value||30));store.set('classN',N);draw()};
+  $('#sp').onclick=spin;draw();res(null)};
+ function spin(){if(spinning)return;spinning=true;const n=seg(),tgt=Math.floor(Math.random()*n),segA=2*Math.PI/n;
+  const final=-Math.PI/2-(tgt+.5)*segA+(Math.random()-.5)*segA*.6;let end=final;while(end<ang+8*Math.PI)end+=2*Math.PI;const a0=ang,t0=performance.now(),D=reduce()?10:4200;
+  const step=t=>{if(!$('#wc')){spinning=false;return}const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);ang=a0+(end-a0)*e;draw();if(p<1&&$('#wc'))requestAnimationFrame(step);else{spinning=false;ang=end%(2*Math.PI);res(tgt)}};requestAnimationFrame(step)}
+ const ro=new ResizeObserver(()=>draw());ui();ro.observe($('#ovb'));ovClean.push(()=>ro.disconnect());
+ ovKey=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();spin()}};
+}
+const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function gMem(g,u){
+ const cards=shuffle(u.pr.flatMap((p,k)=>[{p:k,t:p[0],a:1},{p:k,t:p[1],a:0}]));
+ const T=TEAMS.slice(0,2).map(([n,c])=>({n,c,s:0}));let cur=0,open=[],lock=false;const done={};
+ openOv('🃏 จับคู่ความจำ','',g.c);
+ const re=()=>{if(!$('#ovb'))return;const fin=Object.keys(done).length===u.pr.length;
+  $('#ovb').innerHTML=fin?podium(T):`<div class="gbody">${teamBar(T,cur)}<p style="text-align:center;margin:0;color:#C9CCE6">ตาของ <b style="color:#fff">${T[cur].n}</b> — บอกเลขการ์ด 2 ใบ ครูกดเปิด · จับคู่คำกับความหมายให้ถูก</p><div class="mem">${cards.map((c,k)=>{const up=open.includes(k)||done[c.p]!=null;return `<button class="mc ${up?'up':''} ${done[c.p]!=null?'done':''}" data-c="${k}" style="${done[c.p]!=null?'background:'+T[done[c.p]].c:''}">${up?(c.a?'<b>'+esc(c.t)+'</b>':esc(c.t)):`<span class="n">${k+1}</span>`}</button>`}).join('')}</div></div>`;
+  if(fin)return;bindTeams(T,re);
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=+b.dataset.c;if(lock||open.includes(k)||done[cards[k].p]!=null)return;open.push(k);
+   if(open.length===2){const[a,b2]=open;if(cards[a].p===cards[b2].p){done[cards[a].p]=cur;T[cur].s++;open=[];re()}else{lock=true;re();{const to=setTimeout(()=>{open=[];lock=false;cur=(cur+1)%T.length;re()},1600);ovClean.push(()=>clearTimeout(to))}}}else re()});
+ };re();
+}
+function gRiddle(g,u){
+ const W=shuffle(u.hw);
+ teamSetup(g,'🔍 ปริศนาคำใบ้',T=>{let k=0,h=1,rev=false;
+  const re=()=>{if(k>=W.length){$('#ovb').innerHTML=podium(T);return}const[w,hs]=W[k],pts=Math.max(1,4-h);
+   $('#ovb').innerHTML=`<div class="gbody">${teamBar(T)}<div class="gq"><small>ปริศนาข้อ ${k+1} จาก ${W.length}</small>ฉันคืออะไร?</div>
+   <div class="hint">${hs.slice(0,h).map((x,j)=>`<div><b>คำใบ้ ${j+1}</b>${esc(x)}</div>`).join('')}</div>
+   ${rev?`<div class="word">${esc(w)}</div>`:''}
+   <div class="gctl">${h<hs.length&&!rev?`<button class="ob" id="mh">เปิดคำใบ้ถัดไป</button>`:''}<button class="ob hi" id="rv">${rev?'ซ่อนคำตอบ':'เฉลย'}</button>${T.map((t,j)=>`<button class="ob" style="background:${t.c}" data-aw="${j}">+${pts} ${t.n}</button>`).join('')}<button class="ob" id="nx">ข้อต่อไป ▶</button></div></div>`;
+   bindTeams(T,re);const mh=$('#mh');if(mh)mh.onclick=()=>{h++;re()};
+   $('#rv').onclick=()=>{rev=!rev;re()};
+   document.querySelectorAll('[data-aw]').forEach(b=>b.onclick=()=>{T[+b.dataset.aw].s+=pts;rev=true;re()});
+   $('#nx').onclick=()=>{k++;h=1;rev=false;re()};
+  };re();
+ });
+}
+
+/* ---------- WORKSHEET ---------- */
+function sheet(g,u,i,key){
+ const sd=g.id+i,L=shuffle(u.pr.map((p,k)=>({k,t:p[0]})),sd+'L');let R,tr=0;do{R=shuffle(u.pr.map((p,k)=>({k,t:p[1]})),sd+'R'+tr++)}while(tr<60&&R.some((r,j)=>r.k===L[j].k));
+ const ansL=L.map(l=>TH[R.findIndex(r=>r.k===l.k)]);
+ const Q=shuffle(u.q,sd+'q').slice(0,3).map((q,j)=>mcq(q,sd+'m'+j));
+ const young=g.b===0;
+ return `<div class="ws" style="--c:${g.c}"><div class="ws-h"><div><div class="k">ใบงานที่ ${i+1} · สุขศึกษา ชั้น${g.n}${key?' · <span class="ans">ฉบับเฉลย</span>':''}</div><h1>เรื่อง ${esc(u.t)}</h1><div class="s">หน่วยการเรียนรู้ที่ ${i+1} · ${u.std.join(', ')}</div></div><div class="e">${u.e}</div></div>
+ <div class="ws-i"><span>ชื่อ–สกุล</span><span>ชั้น</span><span>เลขที่</span></div>
+ <h2><b>ตอนที่ 1</b> จับคู่ให้ถูกต้อง <small>นำอักษรหน้าข้อทางขวามาเติมในช่อง (5 คะแนน)</small></h2>
+ <div class="ws-m">${L.map((l,j)=>`<div><span class="bx">${key?`<span class="ans">${ansL[j]}</span>`:'&nbsp;'}</span> ${j+1}. ${esc(l.t)}</div><div>${TH[j]}. ${esc(R[j].t)}</div>`).join('')}</div>
+ <h2><b>ตอนที่ 2</b> ถูกหรือผิด <small>เขียน ✓ หน้าข้อที่ถูก และ ✗ หน้าข้อที่ผิด (5 คะแนน)</small></h2>
+ <div class="ws-t">${u.tf.map((t,j)=>`<div><span class="bx">${key?`<span class="ans">${t[1]?'✓':'✗'}</span>`:''}</span><span>${j+1}. ${esc(t[0])}</span></div>`).join('')}</div>
+ <h2><b>ตอนที่ 3</b> เลือกคำตอบที่ถูกที่สุด <small>วงกลมล้อมรอบตัวอักษร (3 คะแนน)</small></h2>
+ ${Q.map((m,j)=>`<div class="ws-q">${j+1}. ${esc(m.text)}<div class="o">${m.opts.map((o,k)=>`<span>${key&&k===m.ans?'<span class="ans okc">'+TH[k]+'</span>':TH[k]}. ${esc(o)}</span>`).join('')}</div></div>`).join('')}
+ <h2><b>ตอนที่ 4</b> ${young?'วาดและเขียน':'คิด วิเคราะห์ และเขียน'} <small>(กิจกรรมสร้างสรรค์)</small></h2>
+ <div>${esc(u.act)}</div><div class="ws-a">${key?`<div style="padding:10px 14px;color:#E0245E;font-size:12pt">แนวการประเมิน: ตรงประเด็น ครบถ้วน ถูกต้องตามสาระสำคัญ และสร้างสรรค์ (ครูให้คะแนนตามเกณฑ์ของโรงเรียน)</div>`:''}</div>
+ <div class="ws-f"><span>${young?'วันนี้หนูเข้าใจเรื่องนี้':'ประเมินตนเอง'}: <span class="face"><span>😀 มาก</span><span>🙂 พอใช้</span><span>😐 ยังไม่เข้าใจ</span></span></span><b>คะแนน ______ / 13</b></div></div>`;
+}
+function doPrint(html,msg){
+ $('#printArea').innerHTML=html;
+ let ok=true;try{window.print()}catch(e){ok=false}
+ if(msg){msg.textContent='ถ้าไม่มีหน้าต่างพิมพ์ขึ้นมา แสดงว่ากำลังเปิดในหน้าตัวอย่างที่ห้ามพิมพ์ ให้เปิดไฟล์ .html ที่บันทึกไว้ในเครื่องแล้วกดพิมพ์ หรือใช้ไฟล์ใบงาน Word ที่แนบมา'}
+}
+function tSheet(g,u,i){
+ let key=false;
+ const re=()=>{$('#tab').innerHTML=`<div class="wsbar"><button class="btn" id="pw">🖨️ พิมพ์ใบงาน</button><button class="btn ghost" id="pk">🖨️ พิมพ์ฉบับเฉลย</button><button class="btn ghost" id="tk">${key?'🙈 ซ่อนเฉลย':'👁️ ดูเฉลยบนจอ'}</button><button class="btn ghost" id="pa">🖨️ พิมพ์ใบงานทั้งชั้น (${DATA[g.id].length} แผ่น)</button></div><div class="saved" id="pm" style="color:var(--mut)"></div><div class="paper">${sheet(g,u,i,key)}</div>
+ <div class="note">✨ อยากได้ใบงานภาพประกอบสวยกว่านี้? ไปที่แท็บ <b>Prompt GPT</b> คัดลอกคำสั่งไปวางใน ChatGPT ให้ออกแบบใบงานภาพการ์ตูนเต็มแผ่น</div>`;
+  $('#pw').onclick=()=>doPrint(`<div class="pg">${sheet(g,u,i,false)}</div>`,$('#pm'));
+  $('#pk').onclick=()=>doPrint(`<div class="pg">${sheet(g,u,i,true)}</div>`,$('#pm'));
+  $('#pa').onclick=()=>doPrint(DATA[g.id].map((uu,j)=>`<div class="pg">${sheet(g,uu,j,false)}</div>`).join(''),$('#pm'));
+  $('#tk').onclick=()=>{key=!key;re()};
+ };re();
+}
+
+/* ---------- VIDEO ---------- */
+function ytId(url){const m=String(url).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null}
+function tVideo(g,u,i){
+ const sk='vid:'+g.id+':'+i;
+ const re=()=>{const mine=store.get(sk,[]);
+ $('#tab').innerHTML=`<div class="grid2"><div class="card"><h3>🔎 คลิปแนะนำสำหรับหน่วยนี้</h3><p style="margin-top:0;color:var(--mut)">กดเพื่อค้นหาบน YouTube แล้วเลือกคลิปยาว 3–8 นาที ตรวจเนื้อหาก่อนฉายทุกครั้ง แล้วนำลิงก์มาบันทึกไว้ด้านขวา</p><div class="vlist">
+ ${u.vq.map(q=>`<a class="vrow" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener"><span>▶️ ${esc(q)}</span><b>ค้นหา ↗</b></a>`).join('')}
+ <a class="vrow" href="https://www.youtube.com/results?search_query=${encodeURIComponent('DLTV สุขศึกษา '+g.s+' '+u.t)}" target="_blank" rel="noopener"><span>📺 DLTV สุขศึกษา ${g.s} เรื่อง${esc(u.t)} (คลิปการสอนจากมูลนิธิการศึกษาทางไกลฯ)</span><b>ค้นหา ↗</b></a></div>
+ <h3 style="margin-top:18px">💾 เปิดไฟล์วิดีโอจากเครื่อง</h3><p style="margin-top:0;color:var(--mut)">ใช้ได้แม้ไม่มีอินเทอร์เน็ต เช่น คลิปที่ครูทำเองด้วย Google Flow หรือคลิปที่ดาวน์โหลดเก็บไว้</p><input type="file" id="vf" accept="video/*"></div>
+ <div class="card"><h3>📌 คลิปของฉัน (หน่วยที่ ${i+1})</h3><form id="vform" class="field"><input id="vt" placeholder="ชื่อคลิป เช่น การ์ตูนล้างมือ 7 ขั้นตอน" required><input id="vu" placeholder="วางลิงก์ YouTube หรือเว็บไซต์" required><button class="btn sm" type="submit">+ บันทึกคลิป</button></form>
+ <div class="vlist" style="margin-top:14px">${mine.length?mine.map((v,k)=>`<div class="vrow"><span>🎬 ${esc(v.t)}</span>${ytId(v.u)?`<button class="btn sm" data-play="${k}">▶ ฉายบนจอ</button>`:''}<a class="btn sm ghost" href="${esc(v.u)}" target="_blank" rel="noopener">เปิดลิงก์ ↗</a><button class="btn sm ghost" data-del="${k}" aria-label="ลบ">🗑</button></div>`).join(''):'<p style="color:var(--mut)">ยังไม่มีคลิป — คลิปที่บันทึกจะอยู่ในเบราว์เซอร์ของเครื่องนี้</p>'}</div></div></div>`;
+ $('#vform').onsubmit=e=>{e.preventDefault();const t=$('#vt').value.trim(),url=$('#vu').value.trim();if(!/^https?:\/\//.test(url)){$('#vu').value='https://'+url}const m=store.get(sk,[]);m.push({t,u:$('#vu').value.trim()});store.set(sk,m);re()};
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const m=store.get(sk,[]);m.splice(+b.dataset.del,1);store.set(sk,m);re()});
+ document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const v=store.get(sk,[])[+b.dataset.play];openOv('🎬 '+esc(v.t),`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(v.u)}?rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(v.t)}"></iframe><p style="color:#C9CCE6">ถ้าคลิปไม่แสดง ให้กด "เปิดลิงก์" แทน</p></div>`,g.c)});
+ $('#vf').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);openOv('🎬 '+esc(f.name),`<div class="vid"><video src="${url}" controls autoplay></video></div>`,g.c);ovClean.push(()=>URL.revokeObjectURL(url))};
+ };re();
+}
+
+/* ---------- GPT PROMPTS ---------- */
+function prompts(g,u,i){
+ const style=['ภาพการ์ตูนน่ารัก สีสดใส ตัวละครเด็กไทยในชุดนักเรียนประถม ตัวอักษรใหญ่ อ่านง่าย','ภาพการ์ตูนกึ่งอินโฟกราฟิก สีสดใส ตัวละครเด็กไทยวัยประถมปลาย','อินโฟกราฟิกสไตล์โมเดิร์น มินิมอล โทนสีวัยรุ่น ตัวละครนักเรียนมัธยมไทย'][g.b];
+ const base=`ชั้น${g.n} วิชาสุขศึกษา หน่วยการเรียนรู้ที่ ${i+1} เรื่อง "${u.t}"`;
+ return [
+ ['🖼️ ใบงานภาพสวยเต็มแผ่น (A4)',`ออกแบบใบงานสำหรับนักเรียน${base} ขนาด A4 แนวตั้ง พร้อมพิมพ์
+สไตล์: ${style} โทนสีหลัก ${g.c} พื้นหลังขาวเพื่อประหยัดหมึก
+ส่วนหัว: "ใบงานที่ ${i+1} เรื่อง ${u.t}" และช่องเขียน ชื่อ–สกุล ชั้น เลขที่
+ตอนที่ 1 จับคู่ (ลากเส้นโยง): ${u.pr.map(p=>p[0]+' — '+p[1]).join(' / ')} (สลับลำดับฝั่งขวา)
+ตอนที่ 2 ถูกหรือผิด มีช่องสี่เหลี่ยมให้ขีด: ${u.tf.map((t,j)=>(j+1)+') '+t[0]).join(' ')}
+ตอนที่ 3 ${u.act} (เว้นกรอบว่างให้นักเรียนทำ)
+ภาพประกอบเล็ก ๆ ข้างหัวข้อ สื่อถึง: ${u.key.map(k=>k[1]).join(', ')}
+ข้อกำหนด: สะกดภาษาไทยให้ถูกต้องทุกตัวอักษร ใช้ฟอนต์ไทยอ่านง่าย เว้นที่ว่างให้เขียนตอบเพียงพอ ขอบกระดาษ 1 ซม.`],
+ ['🎨 กรอบและภาพประกอบ (ไม่มีตัวหนังสือ)',`สร้างภาพกรอบใบงาน A4 แนวตั้งสำหรับ${base}
+สไตล์: ${style} โทนสีหลัก ${g.c}
+ประกอบด้วยแถบหัวกระดาษว่าง ๆ กรอบเนื้อหาว่าง 3 กรอบ และภาพตกแต่งตามมุมกระดาษที่สื่อถึง: ${u.key.map(k=>k[1]).join(', ')}
+สำคัญ: ไม่ต้องใส่ตัวหนังสือใด ๆ ในภาพ เว้นพื้นที่กลางกระดาษให้โล่งและเป็นสีขาว (ครูจะพิมพ์ข้อความทับเอง)`],
+ ['📊 โปสเตอร์สรุปความรู้ (อินโฟกราฟิก)',`ออกแบบโปสเตอร์อินโฟกราฟิกแนวตั้งสำหรับติดป้ายนิเทศ${base}
+สไตล์: ${style} โทนสีหลัก ${g.c}
+หัวเรื่อง: "${u.t}"
+แบ่งเป็น ${u.key.length} ช่อง แต่ละช่องมีภาพประกอบ 1 ภาพ และข้อความสั้น:
+${u.key.map((k,j)=>(j+1)+') '+k[1]+': '+k[2]).join('\n')}
+ข้อกำหนด: สะกดภาษาไทยให้ถูกต้องทุกตัวอักษร ข้อความสั้น อ่านได้จากระยะ 3 เมตร`],
+ ['🃏 บัตรภาพสำหรับเกมจับคู่',`สร้างภาพบัตรคำ ${u.pr.length*2} ใบ จัดเรียงเป็นตาราง บนกระดาษ A4 สำหรับเกมจับคู่ ${base}
+สไตล์: ${style} โทนสีหลัก ${g.c}
+บัตรคำ (มีภาพประกอบ): ${u.pr.map(p=>p[0]).join(', ')}
+บัตรความหมาย (ตัวหนังสือเป็นหลัก): ${u.pr.map(p=>p[1]).join(', ')}
+มีเส้นประรอบบัตรแต่ละใบสำหรับตัด สะกดภาษาไทยให้ถูกต้องทุกตัวอักษร`]];
+}
+function copyText(t,btn){const ok=()=>{btn.textContent='✓ คัดลอกแล้ว';setTimeout(()=>btn.textContent='📋 คัดลอก',1800)};
+ try{navigator.clipboard.writeText(t).then(ok,()=>fallback())}catch(e){fallback()}
+ function fallback(){const ta=btn.closest('.card').querySelector('textarea');ta.focus();ta.select();try{document.execCommand('copy');ok()}catch(e){btn.textContent='เลือกข้อความแล้ว กด Ctrl+C'}}}
+function tGpt(g,u,i){
+ const P=prompts(g,u,i);
+ $('#tab').innerHTML=`<div class="note">✨ วิธีใช้: กด "คัดลอก" → เปิด ChatGPT (บัญชีที่สร้างภาพได้) → วางข้อความแล้วส่ง → ถ้าตัวอักษรไทยในภาพเพี้ยน ให้ใช้ Prompt "กรอบและภาพประกอบ" แล้วพิมพ์ใบงานจากแท็บใบงานทับลงไป <a href="https://chatgpt.com/" target="_blank" rel="noopener"><b>เปิด ChatGPT ↗</b></a></div>
+ <div class="grid2">${P.map(([t,p],k)=>`<div class="card prompt"><h3>${t}</h3><textarea readonly id="pt${k}">${esc(p)}</textarea><div style="display:flex;gap:10px;margin-top:10px"><button class="btn sm" data-cp="${k}">📋 คัดลอก</button></div></div>`).join('')}</div>`;
+ document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copyText(P[+b.dataset.cp][1],b));
+}
+
+/* ---------- TOOLS ---------- */
+function tPick(){
+ let N=store.get('classN',30),used=[],noRep=true;
+ openOv('🎲 สุ่มเลขที่','');
+ const re=(num)=>{$('#ovb').innerHTML=`<div class="tool"><div class="gctl"><label>จำนวนนักเรียน <input id="pn" type="number" min="2" max="60" value="${N}"></label><label style="display:flex;gap:8px;align-items:center"><input id="nr" type="checkbox" ${noRep?'checked':''} style="width:24px;min-height:24px"> ไม่ซ้ำคนเดิม</label><button class="ob" id="rs">เริ่มใหม่</button></div>
+ <div class="bigtxt" id="bn">${num||'?'}</div><div style="color:#C9CCE6">สุ่มแล้ว ${used.length} คน${used.length?': '+used.join(', '):''}</div><button class="btn" id="go" style="--c:#E84393;font-size:28px;min-height:76px;padding:10px 40px">🎲 สุ่ม!</button></div>`;
+  $('#pn').onchange=e=>{N=Math.max(2,Math.min(60,+e.target.value||30));store.set('classN',N);used=[];re()};
+  $('#nr').onchange=e=>{noRep=e.target.checked};$('#rs').onclick=()=>{used=[];re()};$('#go').onclick=roll};
+ function roll(){let pool=[];for(let j=1;j<=N;j++)if(!noRep||!used.includes(j))pool.push(j);if(!pool.length){used=[];pool=Array.from({length:N},(_,j)=>j+1)}
+  const pick=pool[Math.floor(Math.random()*pool.length)];let t=0;const bn=$('#bn');const id=setInterval(()=>{bn.textContent=1+Math.floor(Math.random()*N);if(++t>(reduce()?1:16)){clearInterval(id);used.push(pick);re(pick)}},70);ovClean.push(()=>clearInterval(id))}
+ ovKey=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();roll()}};re();
+}
+function tTimer(){
+ let total=180,left=180,run=null;
+ openOv('⏱️ จับเวลา','');
+ const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+ const re=()=>{$('#ovb').innerHTML=`<div class="tool"><div class="gctl">${[1,2,3,5,10,15].map(m=>`<button class="ob" data-m="${m}">${m} นาที</button>`).join('')}</div><div class="bigtxt" id="td" style="${left===0?'color:#FF5C7A':''}">${left===0?'หมดเวลา!':fmt(left)}</div><div class="gctl"><button class="btn" id="ts" style="--c:#1FA85B;font-size:24px">${run?'⏸ หยุด':'▶ เริ่ม'}</button><button class="btn ghost" id="tr">↺ เริ่มใหม่</button></div></div>`;
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{stop();total=left=+b.dataset.m*60;re()});
+  $('#ts').onclick=()=>{run?stop():start();re()};$('#tr').onclick=()=>{stop();left=total;re()}};
+ const start=()=>{if(left<=0)left=total;run=setInterval(()=>{left--;const d=$('#td');if(d)d.textContent=fmt(left);if(left<=0){stop();beep();re()}},1000)};
+ const stop=()=>{clearInterval(run);run=null};ovClean.push(stop);re();
+}
+function tCards(){
+ openOv('🖨️ บัตรตอบสำหรับห้องเรียนไม่มีมือถือ',`<div class="setup" style="padding:30px 16px"><h2>พิมพ์บัตรตอบ คนละ 1 ชุด</h2><p>พิมพ์ครั้งเดียวใช้ได้ทั้งปี แนะนำพิมพ์บนกระดาษแข็งหรือเคลือบพลาสติก ให้นักเรียนพับหรือตัดแล้วชูตอบพร้อมกัน</p>
+ <div class="gctl"><button class="ob hi" id="c1" style="font-size:22px">⭕❌ บัตร O / X</button><button class="ob hi" id="c2" style="font-size:22px">ก ข ค ง บัตร 4 ตัวเลือก</button></div><p id="cm"></p></div>`);
+ $('#c1').onclick=()=>doPrint(`<div class="pg card2"><div style="color:#1FA85B">O</div><div style="color:#E5484D">X</div></div>`,$('#cm'));
+ $('#c2').onclick=()=>doPrint(`<div class="pg card4">${TH.slice(0,4).map((t,k)=>`<div style="background:${OPC[k]}">${t}</div>`).join('')}</div>`,$('#cm'));
+}
+let deferredPrompt=null;
+const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;const b=$('#instBtn');if(b)b.hidden=true});
+if(standalone()){const b=$('#instBtn');if(b)b.hidden=true}
+function tInstall(){
+ if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null});return}
+ const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+ const web=location.protocol==='https:'||location.hostname==='localhost';
+ openOv('⬇️ ติดตั้งแอพ ห้องเรียนสุขภาพดี',`<div class="setup" style="padding:24px 16px;max-width:760px">
+ ${web?'':`<div class="note" style="color:#1D2348;text-align:left">ตอนนี้แอพเปิดจากไฟล์ในเครื่องหรือหน้าตัวอย่าง จึงติดตั้งไม่ได้ ต้องเปิดจากเว็บที่ครูอัปโหลดชุดติดตั้งไว้ (ลิงก์ https://…) ก่อน แล้วทำตามขั้นตอนด้านล่าง</div>`}
+ <h2>เลือกตามเครื่องที่ใช้</h2>
+ <div class="steps">
+ <div class="${ios?'cur':''}"><b>📱 iPhone / iPad (Safari)</b><br>1) เปิดลิงก์แอพด้วย Safari  2) แตะปุ่มแชร์ ⬆️  3) เลือก "เพิ่มไปยังหน้าจอโฮม"  4) แตะ "เพิ่ม"</div>
+ <div class="${and?'cur':''}"><b>🤖 Android (Chrome)</b><br>1) เปิดลิงก์แอพด้วย Chrome  2) แตะ ⋮ มุมขวาบน  3) เลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"</div>
+ <div class="${!ios&&!and?'cur':''}"><b>💻 คอมพิวเตอร์ Windows / Mac (Chrome หรือ Edge)</b><br>1) เปิดลิงก์แอพ  2) คลิกไอคอนติดตั้ง ⊕ ท้ายช่องที่อยู่เว็บ  3) กด "ติดตั้ง" แอพจะมีไอคอนบนเดสก์ท็อปและเมนูเริ่ม</div>
+ </div><p>ติดตั้งแล้วเปิดใช้ได้แม้ไม่มีอินเทอร์เน็ต (ยกเว้นคลิป YouTube) · บันทึกของครูเก็บแยกในแต่ละเครื่อง</p></div>`);
+}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>({pick:tPick,timer:tTimer,cards:tCards,fs,install:tInstall})[b.dataset.tool]());
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}
+
+function render(){const v=view;if(v.v==='grade')vGrade(v.g);else if(v.v==='unit')vUnit(v.g,v.i,v.t||'plan');else vHome()}
+render();
+}
+</script>
+</body>
+</html>
