@@ -328,6 +328,51 @@ body{-webkit-tap-highlight-color:transparent}
 .sl .case{margin-top:18px;background:color-mix(in srgb,var(--c) 8%,#fff);border-left:10px solid var(--c);border-radius:18px;padding:22px 28px;font-size:32px;line-height:1.5}.sl .caseq{margin-top:20px;font-size:32px;font-weight:700;font-family:Mitr}
 .oxl{display:grid;gap:14px;margin-top:18px}.oxl div{display:flex;align-items:center;gap:18px;background:#F6F7FB;border-radius:18px;padding:12px 20px;font-size:28px;cursor:pointer}.oxl b{flex:none;width:48px;height:48px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:24px}.oxl span{flex:1}.oxl .oxa{font-style:normal;font-size:36px;visibility:hidden}.stage.rev .oxl .oxa{visibility:visible}.oxh{color:#8A8FB0;font-size:20px;margin-top:10px}
 .ws-ln{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 9mm,#bbb 9mm,#bbb calc(9mm + 1px));background-position:0 4mm}
+/* score (v9) */
+.sc-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.scstat{display:inline-flex;align-items:center;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;background:#E7F8EE;color:#137A43;min-height:36px}
+.scstat.warn{background:#FFF1E0;color:#9A5200}.scstat.busy{background:#EEF2FF;color:#3346A8}.scstat.off{background:#F1F1F4;color:#5E6488}
+.ghead .scstat{background:#fff}
+.ghead .btn[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.fchips button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:600}
+.fchips button small{font-weight:400;color:var(--mut)}
+.fchips button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.fchips button[aria-pressed=true] small{color:#fff}
+.fchips button:disabled{opacity:.5;cursor:not-allowed}
+.linkb{background:none;border:0;padding:0;color:var(--c);text-decoration:underline;font:inherit;cursor:pointer}
+.sct{overflow:auto;max-height:72vh;border:2px solid var(--line);border-radius:16px;background:#fff;margin:8px 0}
+.sct table{border-collapse:separate;border-spacing:0;font-size:15px;min-width:100%}
+.sct th,.sct td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:4px 6px;text-align:center;white-space:nowrap}
+.sct thead th{position:sticky;top:0;background:#F7F2EA;z-index:2;font-weight:700;line-height:1.3}
+.sct th small{font-weight:400;color:var(--mut)}
+.sct .s1{position:sticky;left:0;background:#fff;z-index:1;width:52px;min-width:52px}
+.sct .s2{position:sticky;left:52px;background:#fff;z-index:1;text-align:left;min-width:210px;max-width:280px;overflow:hidden;text-overflow:ellipsis;box-shadow:2px 0 0 var(--line)}
+.sct thead .s1,.sct thead .s2{z-index:3;background:#F7F2EA}
+.sct input{width:56px;min-height:40px;border:1.5px solid var(--line);border-radius:8px;text-align:center;font-size:17px;background:#FFFCF7}
+.sct input:focus{outline:none;border-color:var(--c);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,#fff)}
+.sct input.bad{border-color:#E5484D;background:#FFF0F0;color:#C21F2A}
+.sct td.cur,.sct th.cur{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.sct .att{width:46px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:17px;color:#9AA0B8}
+.sct .att.a-ม{background:#E7F8EE;color:#137A43;border-color:#9AD9B3}.sct .att.a-ข{background:#FFE8E8;color:#C21F2A;border-color:#F3A9A9}.sct .att.a-ล{background:#EEF2FF;color:#3346A8;border-color:#B5C0F2}.sct .att.a-ส{background:#FFF4D6;color:#8A5A00;border-color:#EBCB7A}
+.sct .fill{font-size:12px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;margin-top:3px;font-weight:400;min-height:28px}
+.sct tr.out td{opacity:.45}
+.sct .tot{font-weight:700;color:var(--c)}
+.sct td.low{color:#C21F2A;font-weight:700}
+.pinbox{max-width:440px;margin:10px auto;text-align:center;display:grid;gap:6px}
+.pinbox input{font-size:26px;letter-spacing:8px;text-align:center}
+.scgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 40px}
+.scgrid .wide{grid-column:1/-1}
+.row-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kv{display:grid;grid-template-columns:1fr 110px;gap:8px 12px;align-items:center}
+.kv input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;width:100%;text-align:center;font-size:17px;background:#FFFCF7}
+.kv input:disabled{background:#F1F1F4;color:var(--mut)}
+.glinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.glinks button{border:0;border-radius:16px;padding:12px 14px;color:#fff;background:var(--c);font-family:Mitr;font-size:22px;text-align:left;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 68%,#000)}
+.glinks small{display:block;font-family:Sarabun;font-size:14px;opacity:.95}
+.sumprint h2{font-size:16pt;margin:0 0 4px}.sumprint p{font-size:10pt;margin:0 0 6px}
+.sumprint table{border-collapse:collapse;width:100%;font-size:10.5pt;font-family:Sarabun,sans-serif}.sumprint th,.sumprint td{border:1px solid #555;padding:2px 4px;text-align:center}.sumprint td.l{text-align:left}.sumprint th{background:#eee}
+@media (max-width:900px){.scgrid{grid-template-columns:1fr}.glinks{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.sct .s2{min-width:150px;max-width:170px}.kv{grid-template-columns:1fr 90px}}
 </style>
 </head>
 <body>
@@ -336,11 +381,12 @@ body{-webkit-tap-highlight-color:transparent}
  <button class="tbtn" data-tool="pick">🎲 <span>สุ่มเลขที่</span></button>
  <button class="tbtn" data-tool="timer">⏱️ <span>จับเวลา</span></button>
  <button class="tbtn" data-tool="cards">🖨️ <span>บัตรตอบ O/X</span></button>
+ <button class="tbtn" data-tool="score">📊 <span>คะแนน</span></button>
  <button class="tbtn" data-tool="fs">⛶ <span>เต็มจอ</span></button>
  <button class="tbtn inst" data-tool="install" id="instBtn">⬇️ <span>ติดตั้งแอพ</span></button>
 </header>
 <main id="app"></main>
-<div class="footer">เนื้อหาเรียบเรียงใหม่ตามสาระและมาตรฐานการเรียนรู้ หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) จัดโครงสร้างหน่วย เรื่องย่อย ชั่วโมง และเลขหน้าตามหนังสือเรียน ป.1–ป.6 (ประกันฯ) และ ม.1–ม.3 (สมฐ.) · ป.1–ป.6 ปีละ 40 ชั่วโมง · ม.1–ม.3 ภาคเรียนละ 20 ชั่วโมง — ครูควรตรวจทานก่อนใช้สอน</div>
+<div class="footer">เนื้อหาเรียบเรียงใหม่ตามสาระและมาตรฐานการเรียนรู้ หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) จัดโครงสร้างหน่วย เรื่องย่อย ชั่วโมง และเลขหน้าตามหนังสือเรียน ป.1–ป.6 (ประกันฯ) และ ม.1–ม.3 (สมฐ.) · ป.1–ป.6 ปีละ 40 ชั่วโมง · ม.1–ม.3 ภาคเรียนละ 20 ชั่วโมง — ครูควรตรวจทานก่อนใช้สอน · <b>รุ่น v9 (6 ธ.ค. 2569) · เพิ่มระบบบันทึกคะแนน</b></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"></div>
 <div id="printArea"></div>
 <script>
@@ -26687,7 +26733,7 @@ function vGrade(gid){
  const g=G(gid),U=DATA[gid];
  let h=`<div class="wrap" style="--c:${g.c}"><div class="crumb"><button data-home>หน้าแรก</button> › <span>${g.n}</span></div>
  <section class="ghead"><div class="big">${g.s}</div><div><h2>สุขศึกษา ${g.n}</h2><p>${MS(g)?`${U.length} ${U[0].u?'เรื่อง':'หน่วยการเรียนรู้'} · 2 ภาคเรียน (ภาคเรียนละ ${TERMH(U,1)} ชั่วโมง)`:`${U.length} หน่วยการเรียนรู้ · ${U.reduce((a,u)=>a+u.h,0)} ชั่วโมง/ปี`} · ${U.length*5} คำถามเกม<br><small>${BOOK(g)}</small></p></div>
- <div class="acts"><button class="btn sm" data-all="quiz">🏆 เกมทบทวนทั้งชั้น</button><button class="btn sm" data-all="ox">⭕ O/X ทั้งชั้น</button></div></section>
+ <div class="acts"><button class="btn sm" data-all="quiz">🏆 เกมทบทวนทั้งชั้น</button><button class="btn sm" data-all="ox">⭕ O/X ทั้งชั้น</button><button class="btn sm" data-sc>📊 สรุปคะแนน</button></div></section>
  ${structTable(g,U)}`;
  let lastT=0;h+=MS(g)?'':'<div class="units">';
  U.forEach((u,i)=>{if(MS(g)&&u.term!==lastT){if(lastT)h+='</div>';lastT=u.term;h+=`<div class="termh"><b>ภาคเรียนที่ ${u.term}</b><span>${U.filter(x=>x.term===u.term).length} ${u.u?'เรื่อง':'หน่วย'} · ${TERMH(U,u.term)} ชั่วโมง</span></div><div class="units">`}
@@ -26700,11 +26746,12 @@ function vGrade(gid){
  $('[data-home]').onclick=()=>go({v:'home'});
  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const[i,t]=b.dataset.u.split('|');go({v:'unit',g:gid,i:+i,t})});
  const allQ=()=>shuffle(U.flatMap(u=>u.G.q)).slice(0,20),allT=()=>shuffle(U.flatMap(u=>u.G.tf)).slice(0,20);
+ {const sb=document.querySelector('[data-sc]');if(sb)sb.onclick=()=>go({v:'sum',g:gid})}
  document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>b.dataset.all==='quiz'?gQuiz(g,'ทบทวนทั้งชั้น '+g.s,allQ()):gOX(g,'O/X ทั้งชั้น '+g.s,allT()));
 }
 
 /* ---------- UNIT ---------- */
-const TABS=[['plan','📖 แผนการสอน'],['slides','🖥️ สไลด์'],['games','🎮 เกม'],['sheet','📝 ใบกิจกรรม/ใบงาน'],['video','🎬 คลิป'],['gpt','✨ Prompt GPT']];
+const TABS=[['plan','📖 แผนการสอน'],['slides','🖥️ สไลด์'],['games','🎮 เกม'],['sheet','📝 ใบกิจกรรม/ใบงาน'],['score','📊 คะแนน'],['video','🎬 คลิป'],['gpt','✨ Prompt GPT']];
 function vUnit(gid,i,t){
  const g=G(gid),u=DATA[gid][i],j=HN(u,view.hr);
  let h=`<div class="wrap" style="--c:${g.c}"><div class="crumb"><button data-home>หน้าแรก</button> › <button data-grade>${g.n}</button> › <span>${u.u?'เรื่องที่':'หน่วยที่'} ${UN(u,i)}</span></div>
@@ -26717,7 +26764,7 @@ function vUnit(gid,i,t){
  $('[data-grade]').onclick=()=>go({v:'grade',g:gid});
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{view.t=b.dataset.t;vUnit(gid,i,b.dataset.t)});
  document.querySelectorAll('[data-hr],[data-hn]').forEach(b=>b.onclick=()=>{const k=+(b.dataset.hr??b.dataset.hn);view.hr=k<0?null:k;vUnit(gid,i,view.t||t);window.scrollTo({top:0})});
- if(j!=null&&t==='plan')tPlanH(g,u,i,j);else ({plan:tPlan,slides:tSlides,games:tGames,sheet:tSheet,video:tVideo,gpt:tGpt})[t](g,u,i,j);
+ if(j!=null&&t==='plan')tPlanH(g,u,i,j);else ({plan:tPlan,slides:tSlides,games:tGames,sheet:tSheet,score:tScore,video:tVideo,gpt:tGpt})[t](g,u,i,j);
 }
 function tPlan(g,u,i){
  const S=slides(g.id,i).length;const nk='note:'+g.id+':'+i;const note=store.get(nk,{p:'',a:''});const SR=subRows(u);
@@ -27145,10 +27192,244 @@ function tInstall(){
  <div class="${!ios&&!and?'cur':''}"><b>💻 คอมพิวเตอร์ Windows / Mac (Chrome หรือ Edge)</b><br>1) เปิดลิงก์แอพ  2) คลิกไอคอนติดตั้ง ⊕ ท้ายช่องที่อยู่เว็บ  3) กด "ติดตั้ง" แอพจะมีไอคอนบนเดสก์ท็อปและเมนูเริ่ม</div>
  </div><p>ติดตั้งแล้วเปิดใช้ได้แม้ไม่มีอินเทอร์เน็ต (ยกเว้นคลิป YouTube) · บันทึกของครูเก็บแยกในแต่ละเครื่อง</p></div>`);
 }
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>({pick:tPick,timer:tTimer,cards:tCards,fs,install:tInstall})[b.dataset.tool]());
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>({pick:tPick,timer:tTimer,cards:tCards,fs,install:tInstall,score:()=>go({v:'score'})})[b.dataset.tool]());
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{try{const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})}catch(e){}})}
 
-function render(){const v=view;if(v.v==='grade')vGrade(v.g);else if(v.v==='unit')vUnit(v.g,v.i,v.t||'plan');else vHome()}
+/* ---------- SCORE: ระบบบันทึกคะแนน (v9) — รายชื่อ/คะแนนอยู่ใน Google Sheet ของครูและในเครื่องนี้เท่านั้น ---------- */
+const SF=[['ws','ใบงาน ตอน 1–3','ws_max'],['w4','ตอนที่ 4 เขียนตอบ','w4_max'],['act','ใบกิจกรรม','act_max'],['bh','พฤติกรรม','bh_max'],['att','เวลาเรียน',null]];
+const SDEF={ws_max:13,w4_max:5,act_max:null,bh_max:null,keep_pct:70,exam_pct:30};
+const ATT=['ม','ข','ล','ส'],ATTN={'ม':'มา','ข':'ขาด','ล':'ลา','ส':'สาย'};
+const SCD={},scPulled={};let scF='ws',scHide=false,scBusy=false,scErr='',scTm=0;
+let scU=false;try{scU=sessionStorage.getItem('hedu:sc:u')==='1'}catch(e){}
+const scCfg=()=>store.get('sc:cfg',{url:'',key:''});
+const scSet=()=>Object.assign({},SDEF,store.get('sc:set',{}));
+const scRoster=gs=>{const r=store.get('sc:roster',[]);return gs?r.filter(x=>x.g===gs).sort((a,b)=>a.no-b.no||String(a.sid).localeCompare(String(b.sid))):r};
+const scData=gs=>SCD[gs]||(SCD[gs]=store.get('sc:d:'+gs,{}));
+const scQ=()=>store.get('sc:q',[]);
+const scV=(gs,sub)=>{const x=scData(gs)[sub];return x?x[0]:''};
+const scNum=v=>typeof v==='number'&&isFinite(v);
+const thd=s=>String(s==null?'':s).replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).trim();
+const scOkNum=(t,max)=>/^\d+(\.\d+)?$/.test(t)&&+t<=max;
+const scGrade=p=>p>=80?'4':p>=75?'3.5':p>=70?'3':p>=65?'2.5':p>=60?'2':p>=55?'1.5':p>=50?'1':'0';
+const pinH=p=>{let h=2166136261;for(const ch of 'hedu-pin:'+p)h=Math.imul(h^ch.charCodeAt(0),16777619);return (h>>>0).toString(36)};
+function scMsg(e){const m=String(e&&e.message||e);return /Failed to fetch|NetworkError|Load failed/i.test(m)?'เชื่อมต่อ Google Sheet ไม่ได้':m}
+function scSave(gs,stu,sub,meta,v){
+ const D=scData(gs),t=Date.now();D[sub]=[v,t];
+ if(!store.set('sc:d:'+gs,D))scErr='พื้นที่เก็บในเครื่องเต็ม';
+ const k=gs+'|'+sub;const q=scQ().filter(x=>x.k!==k);q.push(Object.assign({k,g:gs,sid:stu.sid,name:stu.name,v,t},meta));store.set('sc:q',q);
+ scBadge();clearTimeout(scTm);scTm=setTimeout(scPush,1200);
+}
+async function scApi(action,data,cfg){
+ const c=cfg||scCfg();if(!c.url)throw new Error('ยังไม่ได้เชื่อม Google Sheet');
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
+ try{const r=await fetch(c.url,{method:'POST',body:JSON.stringify(Object.assign({key:c.key,action},data||{})),signal:ac.signal,redirect:'follow'});
+  const tx=await r.text();let j;try{j=JSON.parse(tx)}catch(e){throw new Error('ลิงก์เว็บแอปไม่ถูกต้อง หรือยังไม่ได้ตั้งสิทธิ์ผู้เข้าถึงเป็น "ทุกคน"')}
+  if(!j.ok)throw new Error(j.error||'เกิดข้อผิดพลาด');return j}
+ catch(e){if(e.name==='AbortError')throw new Error('หมดเวลาเชื่อมต่อ');throw e}finally{clearTimeout(to)}
+}
+async function scPush(){
+ if(scBusy)return;const c=scCfg();if(!c.url||!navigator.onLine){scBadge();return}
+ if(!scQ().length){scErr='';scBadge();return}
+ scBusy=true;scBadge();
+ try{for(let round=0;round<50;round++){const q=scQ();if(!q.length)break;const b=q.slice(0,300);await scApi('push',{items:b});
+   const done=new Map(b.map(x=>[x.k,x.t]));store.set('sc:q',scQ().filter(x=>done.get(x.k)!==x.t))}scErr=''}
+ catch(e){scErr=scMsg(e)}finally{scBusy=false;scBadge()}
+}
+async function scPull(gs,force){
+ const c=scCfg();if(!c.url||!navigator.onLine)return false;
+ if(!force&&scPulled[gs]&&Date.now()-scPulled[gs]<60000)return false;
+ const j=await scApi('pull',{g:gs});scPulled[gs]=Date.now();
+ const D=scData(gs),pend=new Set(scQ().map(x=>x.k));let ch=false;
+ (j.rows||[]).forEach(([sub,v,t])=>{if(pend.has(gs+'|'+sub))return;const L=D[sub];if(!L||L[1]<t){if(!L||L[0]!==v)ch=true;D[sub]=[v,t]}});
+ if(ch)store.set('sc:d:'+gs,D);return ch;
+}
+async function scSync(){
+ const r=await scApi('roster');store.set('sc:roster',r.students||[]);
+ const s=await scApi('settings');const ns={};Object.keys(SDEF).forEach(k=>{if(s.settings&&k in s.settings)ns[k]=s.settings[k]});
+ store.set('sc:set',Object.assign(store.get('sc:set',{}),ns));return (r.students||[]).length;
+}
+function scState(){const c=scCfg(),n=scQ().length;
+ if(!c.url)return['off','⚪ ยังไม่เชื่อม Google Sheet'+(n?` · เก็บไว้ในเครื่อง ${n} รายการ`:'')];
+ if(scBusy)return['busy','⏳ กำลังบันทึกขึ้น Google Sheet…'];
+ if(!navigator.onLine)return['warn',`📴 ออฟไลน์ · รอส่ง ${n} รายการ (ส่งเองเมื่อมีเน็ต)`];
+ if(scErr)return['warn',`⚠️ ${scErr}${n?` · รอส่ง ${n} รายการ`:''}`];
+ if(n)return['busy',`⏳ รอส่ง ${n} รายการ`];return['ok','✓ บันทึกขึ้น Google Sheet แล้ว']}
+function scBadge(){const[c,t]=scState();document.querySelectorAll('.scstat').forEach(e=>{e.className='scstat '+c;e.textContent=t})}
+function scClearAll(){
+ try{Object.keys(localStorage).filter(k=>k.startsWith('hedu:sc:')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ Object.keys(SCD).forEach(k=>delete SCD[k]);Object.keys(scPulled).forEach(k=>delete scPulled[k]);
+ scU=false;try{sessionStorage.removeItem('hedu:sc:u')}catch(e){}
+}
+function scLock(){scU=false;try{sessionStorage.removeItem('hedu:sc:u')}catch(e){}render()}
+function scGate(el,after){
+ const P=store.get('sc:pin','');if(scU&&P){after();return}
+ el.innerHTML=`<div class="card pinbox">${P?`<h3>🔒 ใส่รหัส PIN เพื่อเปิดหน้าคะแนน</h3><p class="src">หน้านี้มีชื่อนักเรียน จึงล็อกไว้ไม่ให้ขึ้นจอโดยไม่ตั้งใจ</p>`:`<h3>🔐 ตั้งรหัส PIN ก่อนใช้งานครั้งแรก</h3><p class="src">ตัวเลข 4–6 หลัก ใช้ปลดล็อกหน้าคะแนนในเครื่องนี้ ปิดแอพแล้วต้องใส่ใหม่</p>`}
+ <div class="field"><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="รหัส PIN" placeholder="รหัส PIN"></div>${P?'':'<div class="field"><input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="พิมพ์ซ้ำอีกครั้ง" aria-label="ยืนยันรหัส PIN"></div>'}
+ <p class="saved" id="pinmsg" style="color:#C21F2A"></p><button class="btn" id="pinok">${P?'ปลดล็อก':'ตั้งรหัส PIN'}</button>${P?'<p class="src"><button class="linkb" id="pinlost">ลืมรหัส PIN?</button></p>':''}</div>`;
+ const ok=()=>{const a=thd($('#pin').value),m=$('#pinmsg');if(!/^\d{4,6}$/.test(a)){m.textContent='ใส่ตัวเลข 4–6 หลัก';return}
+  if(P){if(pinH(a)!==P){m.textContent='รหัสไม่ถูกต้อง';$('#pin').value='';$('#pin').focus();return}}
+  else{if(thd($('#pin2').value)!==a){m.textContent='รหัสสองช่องไม่ตรงกัน';return}store.set('sc:pin',pinH(a))}
+  scU=true;try{sessionStorage.setItem('hedu:sc:u','1')}catch(e){}after()};
+ $('#pinok').onclick=ok;el.querySelectorAll('input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')ok()});
+ const lost=$('#pinlost');if(lost)lost.onclick=()=>{const n=scQ().length;if(confirm(`ล้างรายชื่อ คะแนน และการเชื่อมต่อในเครื่องนี้ แล้วตั้ง PIN ใหม่?\nข้อมูลใน Google Sheet ไม่หาย${n?`\n⚠️ มีคะแนนที่ยังไม่ได้ส่งขึ้น Sheet ${n} รายการ จะหายไปด้วย`:''}`)){scClearAll();render()}};
+ setTimeout(()=>{const p=$('#pin');if(p)p.focus()},50);
+}
+function scNoRoster(el){el.innerHTML=`<div class="card"><h3>📋 ยังไม่มีรายชื่อนักเรียนในเครื่องนี้</h3><p>เชื่อมแอพกับ Google Sheet "แบบบันทึกคะแนนสุขศึกษา ป.1-ม.3" ก่อน แอพจะดึงรายชื่อนักเรียนมาให้เอง</p><button class="btn" data-goset>⚙️ ไปหน้าตั้งค่าการบันทึกคะแนน</button></div>`;el.querySelector('[data-goset]').onclick=()=>go({v:'score'})}
+/* คอลัมน์ที่นับ: (ชั่วโมง, รายการ) ที่มีนักเรียนในชั้นได้คะแนนอย่างน้อย 1 คน */
+function scCounted(gs,R,UI,nh,S){const C=[];SF.forEach(([f,,mk])=>{if(!mk||S[mk]==null)return;for(let h=0;h<nh;h++)if(R.some(s=>scNum(scV(gs,`${s.sid}|${UI}|${h}|${f}`))))C.push([h,f,S[mk]])});return C}
+function scGot(gs,sid,UI,C){let got=0,max=0;C.forEach(([h,f,m])=>{max+=m;const v=scV(gs,`${sid}|${UI}|${h}|${f}`);if(scNum(v))got+=v});return{got,max}}
+function scAtt(gs,sid,UI,nh){let p=0,n=0;for(let h=0;h<nh;h++){const v=scV(gs,`${sid}|${UI}|${h}|att`);if(v){n++;if(v==='ม'||v==='ส')p++}}return{p,n}}
+
+/* ---------- แท็บ 📊 คะแนน ในหน้าหน่วย ---------- */
+function tScore(g,u,i,j){scGate($('#tab'),()=>scUnit(g,u,i,j))}
+function scUnit(g,u,i,j){
+ const T=$('#tab'),gs=g.s,R=scRoster(gs);if(!R.length){scNoRoster(T);return}
+ const S=scSet(),UI=UN(u,i);
+ let fd=SF.find(x=>x[0]===scF);if(!fd||(fd[2]&&S[fd[2]]==null)){fd=SF[0];scF='ws'}
+ const f=fd[0],max=fd[2]?S[fd[2]]:null,isA=f==='att',H=[...Array(u.h).keys()];
+ const sub=(sid,h,ff)=>`${sid}|${UI}|${h}|${ff||f}`,meta=h=>({ul:UI,hn:h+1,f});
+ const stuOf=sid=>R.find(x=>String(x.sid)===String(sid));
+ const attLab=(s,h,v)=>`เลขที่ ${s.no} ชั่วโมงที่ ${h+1}: ${ATTN[v]||'ยังไม่บันทึก'}`;
+ const cell=(s,h)=>{const v=scV(gs,sub(s.sid,h)),c=h===j?' class="cur"':'';
+  return isA?`<td${c}><button class="att a-${v||'x'}" data-s="${esc(s.sid)}" data-h="${h}" aria-label="${esc(attLab(s,h,v))}">${v||'·'}</button></td>`
+   :`<td${c}><input data-s="${esc(s.sid)}" data-h="${h}" value="${v===''?'':esc(v)}" inputmode="decimal" autocomplete="off" aria-label="${esc(`เลขที่ ${s.no} ชั่วโมงที่ ${h+1}`)}"></td>`};
+ T.innerHTML=`<div class="sc-top"><span class="scstat"></span><button class="btn sm ghost" id="scr">🔄 ดึงคะแนนล่าสุด</button><button class="btn sm ghost" id="scsum">📋 สรุปทั้งชั้น ${g.s}</button><button class="btn sm ghost" id="schide">${scHide?'👁️ แสดงชื่อ':'🙈 ซ่อนชื่อ'}</button><button class="btn sm ghost" id="sclock">🔒 ล็อก</button></div>
+ <div class="fchips" role="group" aria-label="เลือกรายการที่จะบันทึก">${SF.map(([k,l,mk])=>{const m=mk?S[mk]:null,dis=mk&&m==null;return `<button data-f="${k}" aria-pressed="${k===f}"${dis?' disabled':''}>${l}${mk?` <small>${m==null?'(ยังไม่ตั้งคะแนนเต็ม)':'(เต็ม '+m+')'}</small>`:''}</button>`}).join('')}</div>
+ <p class="src">${isA?'แตะช่องเพื่อเปลี่ยน: · → ม มา → ข ขาด → ล ลา → ส สาย → ว่าง':`พิมพ์คะแนน 0–${max} แล้วกด Enter เพื่อลงไปคนถัดไป · ช่องว่าง = ยังไม่ให้คะแนน · ปุ่ม "เต็มทั้งห้อง" เติมเฉพาะช่องว่างและข้ามคนที่ขาด/ลา`}${j!=null?` · กำลังสอนชั่วโมงที่ ${j+1} (คอลัมน์สีอ่อน)`:''}${SF.some(x=>x[2]&&S[x[2]]==null)?' · ตั้งคะแนนเต็มใบกิจกรรมและพฤติกรรมได้ที่ <button class="linkb" data-goset>หน้าตั้งค่า</button>':''}</p>
+ <div class="sct"><table><thead><tr><th class="s1">เลขที่</th><th class="s2">ชื่อ-สกุล</th>${H.map(h=>`<th${h===j?' class="cur"':''} title="${esc(u.hrs[h]?u.hrs[h].t:'')}">ชม.${h+1}<br><button class="fill" data-fill="${h}">${isA?'มาทั้งห้อง':'เต็มทั้งห้อง'}</button></th>`).join('')}<th>${isA?'มาเรียน':'รวมทั้งหน่วย'}</th></tr></thead>
+ <tbody>${R.map(s=>`<tr${s.st==='ย้ายออก'?' class="out"':''}><td class="s1">${esc(s.no)}</td><td class="s2">${scHide?'• • •':esc(s.name)}${s.st&&s.st!=='ปกติ'?` <span class="ptag">${esc(s.st)}</span>`:''}</td>${H.map(h=>cell(s,h)).join('')}<td class="tot" data-tot="${esc(s.sid)}"></td></tr>`).join('')}</tbody></table></div>
+ <p class="src">คะแนนบันทึกในเครื่องทันทีและส่งขึ้น Google Sheet อัตโนมัติ · ${isA?'มาเรียน = มา + สาย':'"รวมทั้งหน่วย" นับทุกรายการและทุกชั่วโมงที่ครูให้คะแนนแล้ว'}</p>`;
+ const upd=()=>{const C=isA?null:scCounted(gs,R,UI,u.h,S);R.forEach(s=>{const e=T.querySelector(`[data-tot="${CSS.escape(String(s.sid))}"]`);if(!e)return;
+  if(isA){const a=scAtt(gs,s.sid,UI,u.h);e.textContent=a.n?`${a.p}/${a.n}`:''}else{const r=scGot(gs,s.sid,UI,C);e.textContent=r.max?`${r.got}/${r.max}`:''}})};
+ const refresh=()=>{T.querySelectorAll('input[data-s]').forEach(x=>{if(x===document.activeElement)return;const v=scV(gs,sub(x.dataset.s,+x.dataset.h));x.value=v===''?'':v;x.classList.remove('bad')});
+  T.querySelectorAll('button.att').forEach(b=>{const s=stuOf(b.dataset.s),h=+b.dataset.h,v=scV(gs,sub(b.dataset.s,h));b.textContent=v||'·';b.className='att a-'+(v||'x');b.setAttribute('aria-label',attLab(s,h,v))});upd()};
+ T.querySelectorAll('input[data-s]').forEach(inp=>{
+  inp.onfocus=()=>inp.select();
+  inp.oninput=()=>{const t=thd(inp.value);inp.classList.toggle('bad',t!==''&&!scOkNum(t,max))};
+  inp.onchange=()=>{const t=thd(inp.value),s=stuOf(inp.dataset.s),h=+inp.dataset.h;
+   if(t===''){scSave(gs,s,sub(s.sid,h),meta(h),'');inp.classList.remove('bad')}
+   else if(scOkNum(t,max)){inp.value=+t;inp.classList.remove('bad');scSave(gs,s,sub(s.sid,h),meta(h),+t)}
+   else{inp.classList.add('bad');return}upd()};
+  inp.onkeydown=e=>{if(e.key==='Enter'||e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(e.key==='Enter')inp.onchange();const all=[...T.querySelectorAll(`input[data-h="${inp.dataset.h}"]`)],k=all.indexOf(inp)+(e.key==='ArrowUp'?-1:1);if(all[k])all[k].focus();else inp.blur()}};
+ });
+ T.querySelectorAll('button.att').forEach(b=>b.onclick=()=>{const s=stuOf(b.dataset.s),h=+b.dataset.h,cur=scV(gs,sub(s.sid,h)),nx=cur===''?'ม':(ATT[ATT.indexOf(cur)+1]||'');
+  scSave(gs,s,sub(s.sid,h),meta(h),nx);b.textContent=nx||'·';b.className='att a-'+(nx||'x');b.setAttribute('aria-label',attLab(s,h,nx));upd()});
+ T.querySelectorAll('[data-fill]').forEach(b=>b.onclick=()=>{const h=+b.dataset.fill;R.forEach(s=>{if(s.st==='ย้ายออก')return;const k=sub(s.sid,h);if(scV(gs,k)!=='')return;
+   if(!isA){const a=scV(gs,`${s.sid}|${UI}|${h}|att`);if(a==='ข'||a==='ล')return}scSave(gs,s,k,meta(h),isA?'ม':max)});refresh()});
+ T.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{scF=b.dataset.f;scUnit(g,u,i,j)});
+ T.querySelectorAll('[data-goset]').forEach(b=>b.onclick=()=>go({v:'score'}));
+ $('#scr').onclick=()=>{scErr='';scBadge();scPull(gs,true).then(refresh).then(scPush).catch(e=>{scErr=scMsg(e);scBadge()})};
+ $('#scsum').onclick=()=>go({v:'sum',g:g.id,term:u.term||0});
+ $('#schide').onclick=()=>{scHide=!scHide;scUnit(g,u,i,j)};
+ $('#sclock').onclick=scLock;
+ upd();scBadge();
+ scPull(gs).then(ch=>{if(ch&&T.isConnected)refresh()}).catch(e=>{scErr=scMsg(e);scBadge()});
+}
+
+/* ---------- สรุปคะแนนรายชั้น ---------- */
+function scSumCalc(g,term){
+ const U=DATA[g.id],S=scSet(),gs=g.s,R=scRoster(gs);
+ const L=U.map((u,i)=>({u,i,UI:UN(u,i)})).filter(x=>!term||x.u.term===term);
+ const C=L.map(x=>scCounted(gs,R,x.UI,x.u.h,S)),ek=sid=>`${sid}|สอบ|${term}|ex`,full=S.keep_pct+S.exam_pct;
+ const rows=R.map(s=>{let got=0,max=0,p=0,n=0;
+  const per=L.map((x,k)=>{const r=scGot(gs,s.sid,x.UI,C[k]);got+=r.got;max+=r.max;const a=scAtt(gs,s.sid,x.UI,x.u.h);p+=a.p;n+=a.n;return r});
+  const keep=max?Math.round(got/max*S.keep_pct*100)/100:null,ex=scV(gs,ek(s.sid)),exam=scNum(ex)?ex:null;
+  const total=keep!=null&&exam!=null?Math.round((keep+exam)*100)/100:null;
+  return{s,per,got,max,keep,exam,total,grade:total!=null&&full?scGrade(total/full*100):null,att:n?Math.round(p/n*100):null}});
+ return{L,C,rows,S,ek,R,nCols:C.reduce((a,c)=>a+c.length,0)};
+}
+function scSumTable(g,term,X){
+ const head=['เลขที่','เลขประจำตัว','ชื่อ-สกุล',...X.L.map(x=>`${x.u.u?'เรื่อง':'หน่วย'} ${x.UI} (%)`),'คะแนนเก็บดิบ',`คะแนนเก็บ (${X.S.keep_pct})`,`สอบ (${X.S.exam_pct})`,`รวม (${X.S.keep_pct+X.S.exam_pct})`,'เกรด','มาเรียน (%)'];
+ const rows=X.rows.map(r=>[r.s.no,r.s.sid,r.s.name+(r.s.st&&r.s.st!=='ปกติ'?` (${r.s.st})`:''),...r.per.map(p=>p.max?Math.round(p.got/p.max*100):''),r.max?`${r.got}/${r.max}`:'',r.keep??'',r.exam??'',r.total??'',r.grade??'',r.att??'']);
+ return{head,rows};
+}
+function scCSV(name,head,rows,pre){const q=v=>{const s=String(v??'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const txt='﻿'+[...(pre||[]).map(x=>[x]),head,...rows].map(r=>r.map(q).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+function vSum(gid,term){
+ const g=G(gid),ms=MS(g),S=scSet();term=ms?(+term||1):0;
+ $('#app').innerHTML=`<div class="wrap" style="--c:${g.c}"><div class="crumb"><button data-home>หน้าแรก</button> › <button data-grade>${g.n}</button> › <span>สรุปคะแนน</span></div>
+ <section class="ghead"><div class="big">${g.s}</div><div><h2>สรุปคะแนนสุขศึกษา ${g.n}</h2><p>${ms?`ภาคเรียนที่ ${term}`:'ทั้งปี (40 ชั่วโมง)'} · คะแนนเก็บ : สอบ = ${S.keep_pct} : ${S.exam_pct}</p></div>${ms?`<div class="acts">${[1,2].map(t=>`<button class="btn sm${t===term?'':' ghost'}" data-term="${t}" aria-pressed="${t===term}">ภาคเรียนที่ ${t}</button>`).join('')}</div>`:''}</section><div id="sum" style="margin:18px 0 40px"></div></div>`;
+ $('[data-home]').onclick=()=>go({v:'home'});$('[data-grade]').onclick=()=>go({v:'grade',g:gid});
+ document.querySelectorAll('[data-term]').forEach(b=>b.onclick=()=>go({v:'sum',g:gid,term:+b.dataset.term}));
+ scGate($('#sum'),()=>scSumBody(g,term));
+}
+function scSumBody(g,term){
+ const el=$('#sum'),gs=g.s;if(!scRoster(gs).length){scNoRoster(el);return}
+ const X=scSumCalc(g,term),{head,rows}=scSumTable(g,term,X),S=X.S;
+ const title=`สรุปคะแนนสุขศึกษา ชั้น${g.n} ${term?`ภาคเรียนที่ ${term} `:''}ปีการศึกษา 2569`;
+ const note=`คะแนนเก็บคิดจาก ${X.nCols} ช่องคะแนนที่ให้แล้ว (หน่วย × ชั่วโมง × รายการ) · ช่องที่ไม่มีนักเรียนคนใดได้คะแนนยังไม่นับ · เกรดคิดเมื่อมีคะแนนสอบแล้ว`;
+ el.innerHTML=`<div class="sc-top"><span class="scstat"></span><button class="btn sm ghost" id="sr">🔄 ดึงคะแนนล่าสุด</button><button class="btn sm" id="sx">📤 ส่งสรุปไป Google Sheet</button><button class="btn sm ghost" id="scsv">⬇️ ดาวน์โหลด CSV (เปิดใน Excel)</button><button class="btn sm ghost" id="spr">🖨️ พิมพ์</button><button class="btn sm ghost" id="sclock">🔒 ล็อก</button></div>
+ <p class="src" id="smsg">${esc(note)}</p>
+ <div class="sct"><table><thead><tr><th class="s1">เลขที่</th><th class="s2">ชื่อ-สกุล</th>${X.L.map(x=>`<th title="${esc(x.u.t)}"><button class="linkb" data-gu="${x.i}">${x.u.u?'เรื่อง':'หน่วย'} ${esc(x.UI)}</button><br><small>%</small></th>`).join('')}<th>เก็บดิบ</th><th>เก็บ<br><small>${S.keep_pct}</small></th><th>สอบ<br><small>${S.exam_pct}</small></th><th>รวม<br><small>${S.keep_pct+S.exam_pct}</small></th><th>เกรด</th><th>มาเรียน<br><small>%</small></th></tr></thead>
+ <tbody>${X.rows.map(r=>`<tr${r.s.st==='ย้ายออก'?' class="out"':''}><td class="s1">${esc(r.s.no)}</td><td class="s2">${esc(r.s.name)}${r.s.st&&r.s.st!=='ปกติ'?` <span class="ptag">${esc(r.s.st)}</span>`:''}</td>${r.per.map(p=>`<td>${p.max?Math.round(p.got/p.max*100):''}</td>`).join('')}<td>${r.max?`${r.got}/${r.max}`:''}</td><td>${r.keep??''}</td><td><input data-ex="${esc(r.s.sid)}" value="${r.exam??''}" inputmode="decimal" autocomplete="off" aria-label="${esc(`คะแนนสอบ เลขที่ ${r.s.no}`)}"></td><td class="tot">${r.total??''}</td><td class="tot">${r.grade??''}</td><td${r.att!=null&&r.att<80?' class="low" title="เวลาเรียนต่ำกว่าร้อยละ 80"':''}>${r.att??''}</td></tr>`).join('')}</tbody></table></div>
+ <p class="src">กดชื่อหน่วยเพื่อไปบันทึกคะแนนรายชั่วโมง · ช่อง "สอบ" กรอกคะแนนสอบรวม (เต็ม ${S.exam_pct}) · มาเรียนต่ำกว่าร้อยละ 80 แสดงสีแดง</p>`;
+ el.querySelectorAll('[data-gu]').forEach(b=>b.onclick=()=>go({v:'unit',g:g.id,i:+b.dataset.gu,t:'score'}));
+ el.querySelectorAll('input[data-ex]').forEach(inp=>{
+  inp.onfocus=()=>inp.select();
+  inp.oninput=()=>{const t=thd(inp.value);inp.classList.toggle('bad',t!==''&&!scOkNum(t,S.exam_pct))};
+  inp.onchange=()=>{const t=thd(inp.value),s=X.R.find(x=>String(x.sid)===inp.dataset.ex);if(t!==''&&!scOkNum(t,S.exam_pct)){inp.classList.add('bad');return}
+   scSave(gs,s,X.ek(s.sid),{ul:'สอบ',hn:term?'ภาค '+term:'ทั้งปี',f:'ex'},t===''?'':+t);const k=[...el.querySelectorAll('input[data-ex]')].indexOf(inp);scSumBody(g,term);const nx=el.querySelectorAll('input[data-ex]')[k+1];if(nx)nx.focus()};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();inp.blur()}};
+ });
+ $('#sr').onclick=()=>{scErr='';scPull(gs,true).then(()=>scSumBody(g,term)).then(scPush).catch(e=>{scErr=scMsg(e);scBadge()})};
+ $('#sx').onclick=async()=>{const m=$('#smsg');m.textContent='กำลังส่งสรุป…';try{await scPush();const r=await scApi('summary',{g:gs,term,title,note,header:head,rows});m.textContent=`✓ ส่งแล้ว ดูได้ที่แท็บ "${r.sheet}" ใน Google Sheet`}catch(e){m.textContent='✗ '+scMsg(e)}};
+ $('#scsv').onclick=()=>scCSV(`สรุปคะแนนสุขศึกษา_${gs}_${term?'ภาค'+term:'ทั้งปี'}_2569.csv`,head,rows,[title,note]);
+ $('#spr').onclick=()=>{$('#printArea').innerHTML=`<div class="sumprint"><h2>${esc(title)}</h2><p>${esc(note)}</p><table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,k)=>`<td${k===2?' class="l"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;try{window.print()}catch(e){}};
+ $('#sclock').onclick=scLock;
+ scBadge();
+ scPull(gs).then(ch=>{if(ch&&el.isConnected&&!el.contains(document.activeElement))scSumBody(g,term)}).catch(e=>{scErr=scMsg(e);scBadge()});
+}
+
+/* ---------- หน้าตั้งค่าระบบคะแนน ---------- */
+function vScore(){
+ $('#app').innerHTML=`<div class="wrap" style="--c:#1FA85B"><div class="crumb"><button data-home>หน้าแรก</button> › <span>ระบบบันทึกคะแนน</span></div>
+ <section class="ghead"><div class="big">📊</div><div><h2>ระบบบันทึกคะแนน ป.1–ม.3</h2><p>บันทึกรายชั่วโมงตามหน่วยในแอพ · เก็บใน Google Sheet ของครู</p></div><div class="acts"><span class="scstat"></span></div></section><div id="scs"></div></div>`;
+ $('[data-home]').onclick=()=>go({v:'home'});scBadge();scGate($('#scs'),scSettings);
+}
+function scSettings(){
+ const c=scCfg(),S=scSet(),All=scRoster(),n=scQ().length,cnt=gs=>All.filter(x=>x.g===gs).length;
+ const v=x=>x==null?'':x;
+ $('#scs').innerHTML=`<div class="scgrid">
+ <div class="card"><h3>🔗 เชื่อมต่อ Google Sheet</h3><p class="src">ใส่ลิงก์เว็บแอป (ลงท้ายด้วย /exec) และรหัสลับตามคู่มือ ใส่ครั้งเดียวต่อเครื่อง</p>
+  <div class="field"><label for="scu">ลิงก์เว็บแอป</label><input id="scu" value="${esc(c.url)}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="sck">รหัสลับ</label><input id="sck" value="${esc(c.key)}" autocomplete="off" spellcheck="false"></div>
+  <div class="row-b"><button class="btn sm" id="scconn">ทดสอบและบันทึก</button>${c.url?'<button class="btn sm ghost" id="scros">🔄 ดึงรายชื่อและค่าคะแนนใหม่</button>':''}</div><p class="saved" id="scmsg"></p></div>
+ <div class="card"><h3>🧮 คะแนนเต็มและสัดส่วน</h3><div class="kv">
+  <label>ใบงานตอนที่ 1–3 (ต่อชั่วโมง)</label><input value="13" disabled>
+  <label for="s_w4">ใบงานตอนที่ 4 เขียนตอบ (ต่อชั่วโมง)</label><input id="s_w4" inputmode="numeric" value="${v(S.w4_max)}">
+  <label for="s_act">ใบกิจกรรม (ต่อชั่วโมง)</label><input id="s_act" inputmode="numeric" value="${v(S.act_max)}" placeholder="ยังไม่ตั้ง">
+  <label for="s_bh">พฤติกรรม/จิตพิสัย (ต่อชั่วโมง)</label><input id="s_bh" inputmode="numeric" value="${v(S.bh_max)}" placeholder="ยังไม่ตั้ง">
+  <label for="s_keep">คะแนนเก็บ (ร้อยละ)</label><input id="s_keep" inputmode="numeric" value="${v(S.keep_pct)}">
+  <label for="s_exam">คะแนนสอบ (ร้อยละ)</label><input id="s_exam" inputmode="numeric" value="${v(S.exam_pct)}"></div>
+  <p class="src">ช่องว่าง = ยังไม่เปิดให้บันทึกรายการนั้น · ค่าที่บันทึกจะส่งไปแท็บ "ตั้งค่า" ใน Google Sheet ด้วย</p><button class="btn sm" id="scsave">บันทึกค่าคะแนน</button><p class="saved" id="scsmsg"></p></div>
+ <div class="card wide"><h3>📋 สรุปคะแนนรายชั้น</h3>${All.length?`<div class="glinks">${GR.map(g=>`<button style="--c:${g.c}" data-sum="${g.id}">${g.s}<small>${cnt(g.s)} คน · ดูสรุปคะแนน</small></button>`).join('')}</div>`:'<p>ยังไม่มีรายชื่อในเครื่องนี้ ให้เชื่อมต่อ Google Sheet ก่อน</p>'}<p class="src">บันทึกคะแนนรายชั่วโมง: เปิดหน่วยการเรียนรู้ แล้วกดแท็บ "📊 คะแนน"</p></div>
+ <div class="card"><h3>🔒 รหัส PIN</h3><p class="src">ปิดแอพแล้วต้องใส่ PIN ใหม่ทุกครั้ง ควรกดล็อกก่อนฉายจอ</p><div class="row-b"><button class="btn sm ghost" id="sclk">🔒 ล็อกตอนนี้</button><button class="btn sm ghost" id="scpin">เปลี่ยนรหัส PIN</button></div></div>
+ <div class="card"><h3>💾 ส่งข้อมูลและล้างเครื่อง</h3><p class="src">รอส่งขึ้น Google Sheet: ${n} รายการ</p><div class="row-b"><button class="btn sm ghost" id="scpush">⬆️ ส่งตอนนี้</button><button class="btn sm ghost" id="scbak">⬇️ ไฟล์สำรอง</button><button class="btn sm ghost" id="scclr">🧹 ล้างข้อมูลในเครื่องนี้</button></div><p class="src">ไฟล์สำรองมีชื่อนักเรียน เก็บไว้ในเครื่องครูเท่านั้น ห้ามอัปโหลดขึ้น GitHub · กด "ล้างข้อมูล" เมื่อใช้เครื่องส่วนกลาง (ข้อมูลใน Google Sheet ไม่หาย)</p></div></div>`;
+ $('#scconn').onclick=async()=>{const m=$('#scmsg'),nc={url:$('#scu').value.trim(),key:$('#sck').value.trim()};
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(nc.url)){m.textContent='✗ ลิงก์ต้องเป็นแบบ https://script.google.com/macros/s/…/exec';return}
+  if(!nc.key){m.textContent='✗ ใส่รหัสลับด้วย';return}
+  m.textContent='กำลังทดสอบ…';try{await scApi('ping',{},nc);store.set('sc:cfg',nc);m.textContent='เชื่อมต่อได้ กำลังดึงรายชื่อ…';const k=await scSync();scErr='';scSettings();$('#scmsg').textContent=`✓ เชื่อมต่อสำเร็จ ดึงรายชื่อ ${k} คน`;scPush()}catch(e){m.textContent='✗ '+scMsg(e)}};
+ const ros=$('#scros');if(ros)ros.onclick=async()=>{const m=$('#scmsg');m.textContent='กำลังดึง…';try{const k=await scSync();scSettings();$('#scmsg').textContent=`✓ ดึงรายชื่อ ${k} คน และค่าคะแนนล่าสุดแล้ว`}catch(e){m.textContent='✗ '+scMsg(e)}};
+ $('#scsave').onclick=async()=>{const m=$('#scsmsg'),rd=id=>{const t=thd($(id).value);return t===''?null:(/^\d+(\.\d+)?$/.test(t)?+t:NaN)};
+  const ns={w4_max:rd('#s_w4'),act_max:rd('#s_act'),bh_max:rd('#s_bh'),keep_pct:rd('#s_keep'),exam_pct:rd('#s_exam')};
+  if(Object.values(ns).some(x=>Number.isNaN(x))){m.textContent='✗ ใส่เป็นตัวเลขเท่านั้น';return}
+  if(ns.keep_pct==null||ns.exam_pct==null){m.textContent='✗ สัดส่วนคะแนนเก็บและสอบต้องไม่ว่าง';return}
+  store.set('sc:set',Object.assign(store.get('sc:set',{}),ns));const warn=ns.keep_pct+ns.exam_pct!==100?' (หมายเหตุ: เก็บ + สอบ ไม่เท่ากับ 100)':'';m.textContent='✓ บันทึกในเครื่องแล้ว'+warn;
+  if(scCfg().url){try{await scApi('setSettings',{settings:ns});m.textContent='✓ บันทึกแล้วทั้งในเครื่องและ Google Sheet'+warn}catch(e){m.textContent='บันทึกในเครื่องแล้ว แต่ส่งขึ้น Sheet ไม่ได้: '+scMsg(e)}}};
+ $('#scs').querySelectorAll('[data-sum]').forEach(b=>b.onclick=()=>go({v:'sum',g:b.dataset.sum}));
+ $('#sclk').onclick=scLock;
+ $('#scpin').onclick=()=>{store.set('sc:pin','');scLock()};
+ $('#scpush').onclick=()=>{scErr='';scPush().then(scSettings)};
+ $('#scbak').onclick=()=>{const d={};GR.forEach(g=>{const x=store.get('sc:d:'+g.s,null);if(x)d[g.s]=x});const o={app:'ห้องเรียนสุขภาพดี',ver:9,at:new Date().toISOString(),settings:scSet(),roster:scRoster(),scores:d,pending:scQ()};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=`สำรองคะแนนสุขศึกษา_${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)};
+ $('#scclr').onclick=()=>{const q=scQ().length;if(confirm(`ล้างรายชื่อ คะแนน PIN และการเชื่อมต่อในเครื่องนี้?\nข้อมูลใน Google Sheet ไม่หาย${q?`\n⚠️ มีคะแนนที่ยังไม่ได้ส่งขึ้น Sheet ${q} รายการ จะหายไปด้วย`:''}`)){scClearAll();go({v:'home'})}};
+ scBadge();
+}
+window.addEventListener('online',()=>{scErr='';scPush()});window.addEventListener('offline',scBadge);
+setTimeout(scPush,2500);
+
+function render(){const v=view;if(v.v==='grade')vGrade(v.g);else if(v.v==='unit')vUnit(v.g,v.i,v.t||'plan');else if(v.v==='score')vScore();else if(v.v==='sum')vSum(v.g,v.term);else vHome()}
 render();
 }
 </script>
