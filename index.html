@@ -386,7 +386,7 @@ body{-webkit-tap-highlight-color:transparent}
  <button class="tbtn inst" data-tool="install" id="instBtn">⬇️ <span>ติดตั้งแอพ</span></button>
 </header>
 <main id="app"></main>
-<div class="footer">เนื้อหาเรียบเรียงใหม่ตามสาระและมาตรฐานการเรียนรู้ หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) จัดโครงสร้างหน่วย เรื่องย่อย ชั่วโมง และเลขหน้าตามหนังสือเรียน ป.1–ป.6 (ประกันฯ) และ ม.1–ม.3 (สมฐ.) · ป.1–ป.6 ปีละ 40 ชั่วโมง · ม.1–ม.3 ภาคเรียนละ 20 ชั่วโมง — ครูควรตรวจทานก่อนใช้สอน · <b>รุ่น v10 (21 ธ.ค. 2569) · คะแนนสอบเชื่อมกับแอปตรวจข้อสอบ</b></div>
+<div class="footer">เนื้อหาเรียบเรียงใหม่ตามสาระและมาตรฐานการเรียนรู้ หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พ.ศ. 2551 (ฉบับปรับปรุง พ.ศ. 2560) จัดโครงสร้างหน่วย เรื่องย่อย ชั่วโมง และเลขหน้าตามหนังสือเรียน ป.1–ป.6 (ประกันฯ) และ ม.1–ม.3 (สมฐ.) · ป.1–ป.6 ปีละ 40 ชั่วโมง · ม.1–ม.3 ภาคเรียนละ 20 ชั่วโมง — ครูควรตรวจทานก่อนใช้สอน · <b>รุ่น v10.1 (21 ธ.ค. 2569) · คะแนนสอบเชื่อมกับแอปตรวจข้อสอบ</b></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"></div>
 <div id="printArea"></div>
 <script>
@@ -27348,18 +27348,20 @@ function scSumCalc(g,term){
  const mW=ms?Math.min(S.mid_pct||0,S.keep_pct):0,kW=S.keep_pct-mW,eW=mW+S.exam_pct;
  const A=R.filter(s=>s.st!=='ย้ายออก');
  const X=scSlots(ms,term).map(x=>{const f=scV(gs,exK(0,x,1));return Object.assign(x,{full:scNum(f)&&f>0?f:ms?(x.f==='mid'?20:30):15,used:A.some(s=>scNum(scV(gs,exK(s.sid,x)))),w:x.f==='mid'?mW:S.exam_pct})});
- const need=ms?X.filter(x=>x.w>0):X.filter(x=>x.used),fin=X[X.length-1];
+ /* ป.: กลางภาคเป็นคะแนนเก็บ (รวมคะแนนดิบกับใบงาน) · ปลายภาคเป็นคะแนนสอบ  ม.: กลางภาคกับปลายภาคมีน้ำหนักของตัวเอง */
+ const need=X.filter(x=>ms?x.w>0:x.f==='fin'&&x.used),kx=ms?[]:X.filter(x=>x.f==='mid'&&x.used),fin=X[X.length-1];
  const rows=R.map(s=>{let got=0,max=0,p=0,n=0;
   const per=L.map((x,k)=>{const r=scGot(gs,s.sid,x.UI,C[k]);got+=r.got;max+=r.max;const a=scAtt(gs,s.sid,x.UI,x.u.h);p+=a.p;n+=a.n;return r});
-  const keep=max?r2(got/max*kW):null,ex=X.map(x=>{const v=scV(gs,exK(s.sid,x));return scNum(v)?v:null});
+  const ex=X.map(x=>{const v=scV(gs,exK(s.sid,x));return scNum(v)?v:null});kx.forEach(x=>{got+=ex[X.indexOf(x)]||0;max+=x.full});got=r2(got);
+  const keep=max?r2(got/max*kW):null;
   const has=x=>ex[X.indexOf(x)]!=null,ok=need.length>0&&need.every(has);
   const exam=!ok?null:ms?r2(need.reduce((a,x)=>a+ex[X.indexOf(x)]/x.full*x.w,0)):r2(need.reduce((a,x)=>a+ex[X.indexOf(x)],0)/need.reduce((a,x)=>a+x.full,0)*eW);
   const total=keep!=null&&exam!=null&&has(fin)?r2(keep+exam):null;
   return{s,per,got,max,keep,ex,exam,total,grade:total!=null&&full?scGrade(total/full*100):null,att:n?Math.round(p/n*100):null}});
- return{L,C,rows,S,R,X,kW,eW,mW,ms,nCols:C.reduce((a,c)=>a+c.length,0)};
+ return{L,C,rows,S,R,X,kx,eL:ms?'รวมสอบ':'รวมปลายภาค',kW,eW,mW,ms,nCols:C.reduce((a,c)=>a+c.length,0)};
 }
 function scSumTable(g,term,X){
- const head=['เลขที่','เลขประจำตัว','ชื่อ-สกุล',...X.L.map(x=>`${x.u.u?'เรื่อง':'หน่วย'} ${x.UI} (%)`),'คะแนนเก็บดิบ',`คะแนนเก็บ (${X.kW})`,...X.X.map(x=>`สอบ${x.l} (เต็ม ${x.full})`),`รวมสอบ (${X.eW})`,`รวม (${X.S.keep_pct+X.S.exam_pct})`,'เกรด','มาเรียน (%)'];
+ const head=['เลขที่','เลขประจำตัว','ชื่อ-สกุล',...X.L.map(x=>`${x.u.u?'เรื่อง':'หน่วย'} ${x.UI} (%)`),'คะแนนเก็บดิบ',`คะแนนเก็บ (${X.kW})`,...X.X.map(x=>`สอบ${x.l} (เต็ม ${x.full})`),`${X.eL} (${X.eW})`,`รวม (${X.S.keep_pct+X.S.exam_pct})`,'เกรด','มาเรียน (%)'];
  const rows=X.rows.map(r=>[r.s.no,r.s.sid,r.s.name+(r.s.st&&r.s.st!=='ปกติ'?` (${r.s.st})`:''),...r.per.map(p=>p.max?Math.round(p.got/p.max*100):''),r.max?`${r.got}/${r.max}`:'',r.keep??'',...r.ex.map(v=>v??''),r.exam??'',r.total??'',r.grade??'',r.att??'']);
  return{head,rows};
 }
@@ -27369,7 +27371,7 @@ function scCSV(name,head,rows,pre){const q=v=>{const s=String(v??'');return /[",
 function vSum(gid,term){
  const g=G(gid),ms=MS(g),S=scSet();term=ms?(+term||1):0;
  $('#app').innerHTML=`<div class="wrap" style="--c:${g.c}"><div class="crumb"><button data-home>หน้าแรก</button> › <button data-grade>${g.n}</button> › <span>สรุปคะแนน</span></div>
- <section class="ghead"><div class="big">${g.s}</div><div><h2>สรุปคะแนนสุขศึกษา ${g.n}</h2><p>${ms?`ภาคเรียนที่ ${term}`:'ทั้งปี (40 ชั่วโมง)'} · ${ms&&S.mid_pct?`เก็บ ${S.keep_pct-S.mid_pct} · กลางภาค ${S.mid_pct} · ปลายภาค ${S.exam_pct}`:`คะแนนเก็บ : สอบ = ${S.keep_pct} : ${S.exam_pct}`}</p></div>${ms?`<div class="acts">${[1,2].map(t=>`<button class="btn sm${t===term?'':' ghost'}" data-term="${t}" aria-pressed="${t===term}">ภาคเรียนที่ ${t}</button>`).join('')}</div>`:''}</section><div id="sum" style="margin:18px 0 40px"></div></div>`;
+ <section class="ghead"><div class="big">${g.s}</div><div><h2>สรุปคะแนนสุขศึกษา ${g.n}</h2><p>${ms?`ภาคเรียนที่ ${term}`:'ทั้งปี (40 ชั่วโมง)'} · ${ms&&S.mid_pct?`เก็บ ${S.keep_pct-S.mid_pct} · กลางภาค ${S.mid_pct} · ปลายภาค ${S.exam_pct}`:ms?`คะแนนเก็บ : สอบ = ${S.keep_pct} : ${S.exam_pct}`:`เก็บ (รวมกลางภาค) ${S.keep_pct} · ปลายภาค ${S.exam_pct}`}</p></div>${ms?`<div class="acts">${[1,2].map(t=>`<button class="btn sm${t===term?'':' ghost'}" data-term="${t}" aria-pressed="${t===term}">ภาคเรียนที่ ${t}</button>`).join('')}</div>`:''}</section><div id="sum" style="margin:18px 0 40px"></div></div>`;
  $('[data-home]').onclick=()=>go({v:'home'});$('[data-grade]').onclick=()=>go({v:'grade',g:gid});
  document.querySelectorAll('[data-term]').forEach(b=>b.onclick=()=>go({v:'sum',g:gid,term:+b.dataset.term}));
  scGate($('#sum'),()=>scSumBody(g,term));
@@ -27378,10 +27380,10 @@ function scSumBody(g,term){
  const el=$('#sum'),gs=g.s;if(!scRoster(gs).length){scNoRoster(el);return}
  const X=scSumCalc(g,term),{head,rows}=scSumTable(g,term,X),S=X.S;
  const title=`สรุปคะแนนสุขศึกษา ชั้น${g.n} ${term?`ภาคเรียนที่ ${term} `:''}ปีการศึกษา 2569`;
- const note=`คะแนนเก็บคิดจาก ${X.nCols} ช่องคะแนนที่ให้แล้ว (หน่วย × ชั่วโมง × รายการ) · ช่องที่ไม่มีนักเรียนคนใดได้คะแนนยังไม่นับ · ${X.ms?'รวมและเกรดคิดเมื่อมีคะแนนสอบครบ':`คะแนนสอบ ${X.eW} คิดตามสัดส่วนคะแนนเต็มของทุกชุดที่มีคะแนนแล้ว · รวมและเกรดคิดเมื่อมีคะแนนปลายภาค 2`}`;
+ const note=`คะแนนเก็บคิดจาก ${X.nCols} ช่องคะแนนที่ให้แล้ว (หน่วย × ชั่วโมง × รายการ)${X.kx.length?` รวมกับสอบ${X.kx.map(x=>x.l).join(' และ ')}`:''} · ช่องที่ไม่มีนักเรียนคนใดได้คะแนนยังไม่นับ · ${X.ms?'รวมและเกรดคิดเมื่อมีคะแนนสอบครบ':`คะแนนสอบ ${X.eW} คิดจากสอบปลายภาค 1 และ 2 ที่มีคะแนนแล้ว · รวมและเกรดคิดเมื่อมีคะแนนปลายภาค 2`}`;
  el.innerHTML=`<div class="sc-top"><span class="scstat"></span><button class="btn sm ghost" id="sr">🔄 ดึงคะแนนล่าสุด</button><button class="btn sm" id="sx">📤 ส่งสรุปไป Google Sheet</button><button class="btn sm ghost" id="scsv">⬇️ ดาวน์โหลด CSV (เปิดใน Excel)</button><button class="btn sm ghost" id="spr">🖨️ พิมพ์</button><button class="btn sm ghost" id="sclock">🔒 ล็อก</button></div>
  <p class="src" id="smsg">${esc(note)}</p>
- <div class="sct"><table><thead><tr><th class="s1">เลขที่</th><th class="s2">ชื่อ-สกุล</th>${X.L.map(x=>`<th title="${esc(x.u.t)}"><button class="linkb" data-gu="${x.i}">${x.u.u?'เรื่อง':'หน่วย'} ${esc(x.UI)}</button><br><small>%</small></th>`).join('')}<th>เก็บดิบ</th><th>เก็บ<br><small>${X.kW}</small></th>${X.X.map((x,k)=>`<th>${x.l}<br><small>เต็ม <input data-full="${k}" value="${x.full}" inputmode="decimal" autocomplete="off" style="width:46px;min-height:32px;font-size:15px" aria-label="คะแนนเต็มสอบ${x.l}"></small></th>`).join('')}<th>รวมสอบ<br><small>${X.eW}</small></th><th>รวม<br><small>${S.keep_pct+S.exam_pct}</small></th><th>เกรด</th><th>มาเรียน<br><small>%</small></th></tr></thead>
+ <div class="sct"><table><thead><tr><th class="s1">เลขที่</th><th class="s2">ชื่อ-สกุล</th>${X.L.map(x=>`<th title="${esc(x.u.t)}"><button class="linkb" data-gu="${x.i}">${x.u.u?'เรื่อง':'หน่วย'} ${esc(x.UI)}</button><br><small>%</small></th>`).join('')}<th>เก็บดิบ</th><th>เก็บ<br><small>${X.kW}</small></th>${X.X.map((x,k)=>`<th>${x.l}<br><small>เต็ม <input data-full="${k}" value="${x.full}" inputmode="decimal" autocomplete="off" style="width:46px;min-height:32px;font-size:15px" aria-label="คะแนนเต็มสอบ${x.l}"></small></th>`).join('')}<th>${X.eL}<br><small>${X.eW}</small></th><th>รวม<br><small>${S.keep_pct+S.exam_pct}</small></th><th>เกรด</th><th>มาเรียน<br><small>%</small></th></tr></thead>
  <tbody>${X.rows.map(r=>`<tr${r.s.st==='ย้ายออก'?' class="out"':''}><td class="s1">${esc(r.s.no)}</td><td class="s2">${esc(r.s.name)}${r.s.st&&r.s.st!=='ปกติ'?` <span class="ptag">${esc(r.s.st)}</span>`:''}</td>${r.per.map(p=>`<td>${p.max?Math.round(p.got/p.max*100):''}</td>`).join('')}<td>${r.max?`${r.got}/${r.max}`:''}</td><td>${r.keep??''}</td>${X.X.map((x,k)=>`<td><input data-ex="${esc(r.s.sid)}" data-k="${k}" value="${r.ex[k]??''}" inputmode="decimal" autocomplete="off" aria-label="${esc(`สอบ${x.l} เลขที่ ${r.s.no}`)}"></td>`).join('')}<td>${r.exam??''}</td><td class="tot">${r.total??''}</td><td class="tot">${r.grade??''}</td><td${r.att!=null&&r.att<80?' class="low" title="เวลาเรียนต่ำกว่าร้อยละ 80"':''}>${r.att??''}</td></tr>`).join('')}</tbody></table></div>
  <p class="src">กดชื่อหน่วยเพื่อไปบันทึกคะแนนรายชั่วโมง · คะแนนสอบเข้ามาเองเมื่อส่งจากแอปตรวจข้อสอบ หรือกรอกเองเป็นคะแนนดิบตามคะแนนเต็มที่หัวคอลัมน์ · มาเรียนต่ำกว่าร้อยละ 80 แสดงสีแดง</p>`;
  el.querySelectorAll('[data-gu]').forEach(b=>b.onclick=()=>go({v:'unit',g:g.id,i:+b.dataset.gu,t:'score'}));
@@ -27428,9 +27430,9 @@ function scSettings(){
   <label for="s_w4">ใบงานตอนที่ 4 เขียนตอบ (ต่อชั่วโมง)</label><input id="s_w4" inputmode="numeric" value="${v(S.w4_max)}">
   <label for="s_act">ใบกิจกรรม (ต่อชั่วโมง)</label><input id="s_act" inputmode="numeric" value="${v(S.act_max)}" placeholder="ยังไม่ตั้ง">
   <label for="s_bh">พฤติกรรม/จิตพิสัย (ต่อชั่วโมง)</label><input id="s_bh" inputmode="numeric" value="${v(S.bh_max)}" placeholder="ยังไม่ตั้ง">
-  <label for="s_keep">คะแนนเก็บ/ระหว่างเรียน (ร้อยละ)</label><input id="s_keep" inputmode="numeric" value="${v(S.keep_pct)}">
-  <label for="s_mid">↳ ในจำนวนนี้เป็นสอบกลางภาค เฉพาะ ม.1–ม.3 (ร้อยละ)</label><input id="s_mid" inputmode="numeric" value="${v(S.mid_pct)}" placeholder="0">
-  <label for="s_exam">คะแนนสอบ (ม. = ปลายภาค, ป. = สอบทุกชุดรวมกัน) (ร้อยละ)</label><input id="s_exam" inputmode="numeric" value="${v(S.exam_pct)}"></div>
+  <label for="s_keep">คะแนนเก็บ/ระหว่างเรียน รวมสอบกลางภาค (ร้อยละ)</label><input id="s_keep" inputmode="numeric" value="${v(S.keep_pct)}">
+  <label for="s_mid">↳ น้ำหนักสอบกลางภาค ม.1–ม.3 (ร้อยละ) ส่วน ป. รวมคะแนนดิบกับใบงาน</label><input id="s_mid" inputmode="numeric" value="${v(S.mid_pct)}" placeholder="0">
+  <label for="s_exam">คะแนนสอบปลายภาค (ร้อยละ)</label><input id="s_exam" inputmode="numeric" value="${v(S.exam_pct)}"></div>
   <p class="src">ช่องว่าง = ยังไม่เปิดให้บันทึกรายการนั้น · ค่าที่บันทึกจะส่งไปแท็บ "ตั้งค่า" ใน Google Sheet ด้วย</p><button class="btn sm" id="scsave">บันทึกค่าคะแนน</button><p class="saved" id="scsmsg"></p></div>
  <div class="card wide"><h3>📋 สรุปคะแนนรายชั้น</h3>${All.length?`<div class="glinks">${GR.map(g=>`<button style="--c:${g.c}" data-sum="${g.id}">${g.s}<small>${cnt(g.s)} คน · ดูสรุปคะแนน</small></button>`).join('')}</div>`:'<p>ยังไม่มีรายชื่อในเครื่องนี้ ให้เชื่อมต่อ Google Sheet ก่อน</p>'}<p class="src">บันทึกคะแนนรายชั่วโมง: เปิดหน่วยการเรียนรู้ แล้วกดแท็บ "📊 คะแนน"</p></div>
  <div class="card"><h3>🔒 รหัส PIN</h3><p class="src">ปิดแอพแล้วต้องใส่ PIN ใหม่ทุกครั้ง ควรกดล็อกก่อนฉายจอ</p><div class="row-b"><button class="btn sm ghost" id="sclk">🔒 ล็อกตอนนี้</button><button class="btn sm ghost" id="scpin">เปลี่ยนรหัส PIN</button></div></div>
